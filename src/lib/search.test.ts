@@ -12,6 +12,9 @@ describe('搜索', () => {
     expect(matchesQuery(fold('大灯 / 金属 抛光修复'), '大灯发黄 皮革')).toBe(false);
     expect(matchesQuery(fold('玻璃水斑去除剂'), '水印')).toBe(true);
     expect(matchesQuery(fold('飞虫鸟粪清洁剂'), '鸟屎')).toBe(true);
+    expect(matchesQuery(fold('高透玻璃清洁剂'), '玻清')).toBe(true);
+    expect(matchesQuery(fold('即用型轮胎上光凝胶'), '胎油')).toBe(true);
+    expect(matchesQuery(fold('烤漆轮毂陶瓷镀膜'), '镀晶')).toBe(true);
   });
 
   it('全角冒号等同半角', () => {

@@ -13,7 +13,7 @@ export const products: Product[] = [
 // ───────────────────────── 预洗 ─────────────────────────
 {
  sds:{"url":"https://sds.kokoda.fun/P-bug-off.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/F30_Bug_Off_NA_SDS_EN_12-25.pdf?v=1785872981","checkedAt":"2026-11-27","sha256":"bc52bc4e1b83fc3ef9236fffc6bf0c65288ae5257ef37feba3a6c694fccb51ef"},
- id:'P-bug-off',brand:'P',category:'pre',ph:{"category":"alk","value":"12.4","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-bug-off.pdf","section":9},"evidence":[],"conflict":false},name:'Bug Off',type:'虫尸去除剂（洗车前预处理）',sizes:'16 oz · 32 oz · 1 gal · 5 gal',materials:'前格栅 · 饰条 · 车漆 · 保险杠',
+ id:'P-bug-off',brand:'P',category:'bug',ph:{"category":"alk","value":"12.4","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-bug-off.pdf","section":9},"evidence":[],"conflict":false},name:'Bug Off',type:'虫尸去除剂（洗车前预处理）',sizes:'16 oz · 32 oz · 1 gal · 5 gal',materials:'前格栅 · 饰条 · 车漆 · 保险杠',
  dilutions:[['重度虫尸','原液','喷雾壶'],['一般虫尸','1:5','喷雾壶']],
  steps:['戴好防护用品。','原液使用，或最多按 1:5 兑水。','喷在要清洁的部位，停留 1 分钟以上，让虫尸软化、松脱。','之后正常洗车，冲掉虫尸残渣。'],
  cautions:['sun','hot','dry','test'],notes:['除虫剂较强，部分表面可能不耐受，每次使用前都要测试。','标签：Pro Series F30。'],url:PS+'bug-off-insect-remover'},
@@ -55,14 +55,14 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/P-absolute.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Absolute_Rinseless.pdf?v=1662675339","checkedAt":"2026-11-27","sha256":"60a4b5c86f07a23a3f247ea2f5895cfff338ab9a042971705ddf16b785857bbb"},
- id:'P-absolute',brand:'P',category:'wash',ph:{"category":"neu","value":"6.0","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-absolute.pdf","section":9},"evidence":[],"conflict":false},name:'Absolute Rinseless Wash',type:'聚合物免冲洗洗车液（软化水质，可多用途稀释）',sizes:'32 oz · 1 gal',materials:'车漆 · 镀膜 · 改色膜 · PPF · 饰条 · 塑料 · 皮革 · 织物',
+ id:'P-absolute',brand:'P',category:'rinseless',ph:{"category":"neu","value":"6.0","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-absolute.pdf","section":9},"evidence":[],"conflict":false},name:'Absolute Rinseless Wash',type:'聚合物免冲洗洗车液（软化水质，可多用途稀释）',sizes:'32 oz · 1 gal',materials:'车漆 · 镀膜 · 改色膜 · PPF · 饰条 · 塑料 · 皮革 · 织物',
  dilutions:[['免冲洗（水桶）','1:256','桶洗'],['黏土润滑液','1:128','喷雾壶'],['快速美容剂','1:64','喷雾壶'],['玻璃 / 内饰清洁','1:256','喷雾壶']],
  steps:['水桶里每 2 加仑（约 7.6 L）水加 1 oz（约 30 ml）。','很脏的地方先用同样比例装进压力喷壶预喷，减少摩擦。','用洗车手套或毛巾逐块清洗，洗完马上擦干，不需要冲水。','其他用途按比例装进喷雾壶使用。'],
  cautions:['sunOk'],notes:['官方说明：聚合物包裹并乳化污垢，加进水里立刻软化水质，减少水斑；车外车内各表面都能用。','比例来自经销商 Car Supplies Warehouse 的商品页，官方商城没有写比例。'],url:PS+'absolute-rinseless-wash'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/P-epic.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Epic_Waterless_Wash_-_NA_9aa794cf-5c10-45e7-a9c8-291c40b74b1c.pdf?v=1744646193","checkedAt":"2026-11-27","sha256":"0d3cdb652bb7f3a795a6c1b6196c075ac74accc9824ee4eae102ec0636f87b75"},
- id:'P-epic',brand:'P',category:'wash',ph:{"category":"alk","value":"8.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-epic.pdf","section":9},"evidence":[],"conflict":false},name:'Epic Waterless Wash',type:'无水洗 / 快速美容（聚合物增光）',sizes:'16 oz · 1 gal · 5 gal',materials:'车漆 · 金属 · 玻璃',
+ id:'P-epic',brand:'P',category:'rinseless',ph:{"category":"alk","value":"8.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-epic.pdf","section":9},"evidence":[],"conflict":false},name:'Epic Waterless Wash',type:'无水洗 / 快速美容（聚合物增光）',sizes:'16 oz · 1 gal · 5 gal',materials:'车漆 · 金属 · 玻璃',
  dilutions:[['无水洗 / 快速美容','即用','喷雾壶']],
  steps:['在阴凉处、车身冷却且干燥时施工。','准备两块干净超纤布：一块擦拭，一块抛亮。','每次在约 60 × 60 cm 的范围喷一层薄雾。','用超纤布轻轻擦过喷涂区域，擦到雾膜消失。'],
  notes:['也可以当快速美容剂，或在冲洗后、擦干前喷在湿车上一起擦干。','标签：Eco-Detail Products EC37。'],url:PS+'epic-rinseless-and-waterless-wash'},
@@ -85,21 +85,21 @@ export const products: Product[] = [
 // ───────────────────────── 除染 ─────────────────────────
 {
  sds:{"url":"https://sds.kokoda.fun/P-iron-buster.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Iron_Buster_NA_SDS_EN_fa4a3c3f-f8c3-4de0-b799-41c32d5aa0c5.pdf?v=1727973279","checkedAt":"2026-11-27","sha256":"af614ab8d272d6d20c18fcdb23a0273b06be64de43fc56addf971d4f83d2758a"},
- id:'P-iron-buster',brand:'P',category:'deco',ph:{"category":"acid","value":"5.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-iron-buster.pdf","section":9},"evidence":[],"conflict":false},name:'Iron Buster',type:'铁粉去除剂（轮毂 + 车漆，变紫）',sizes:'16 oz · 1 gal · 5 gal',materials:'车漆 · 轮毂',
+ id:'P-iron-buster',brand:'P',category:'iron',ph:{"category":"acid","value":"5.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-iron-buster.pdf","section":9},"evidence":[],"conflict":false},name:'Iron Buster',type:'铁粉去除剂（轮毂 + 车漆，变紫）',sizes:'16 oz · 1 gal · 5 gal',materials:'车漆 · 轮毂',
  dilutions:[['车漆 / 轮毂除铁','即用','喷雾壶']],
  steps:['车漆：先洗车并擦干，效果最好；轮毂不需要先洗。','大量喷在车漆或轮毂上。','停留 2–5 分钟，有铁粉的地方会变紫。','不要让它在表面完全干掉。','用水管或高压水彻底冲净，需要时重复。'],
  cautions:['test'],notes:['官网称 pH 平衡；SDS 第 9 节写原液 pH 5.5。见效快。','每次使用前都要在轮毂上测试。'],url:PS+'iron-buster-doubleblack-collection'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/P-crystal-wash.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Crystal_Wash_NA_SDS_EN.pdf?v=1781810313","checkedAt":"2026-11-27","sha256":"f53440732e265c8075709042b48a9bf5dc7fd24ee1022476ccc1a29508940dd5"},
- id:'P-crystal-wash',brand:'P',category:'deco',ph:{"category":"acid","value":"1.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-crystal-wash.pdf","section":9},"evidence":[],"conflict":false},name:'Crystal Wash',type:'有机酸除染剂（工业落尘、铁路粉尘、锈斑；干燥时结晶）',sizes:'1 gal · 5 gal',materials:'车漆 · 轮毂',
+ id:'P-crystal-wash',brand:'P',category:'iron',ph:{"category":"acid","value":"1.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-crystal-wash.pdf","section":9},"evidence":[],"conflict":false},name:'Crystal Wash',type:'有机酸除染剂（工业落尘、铁路粉尘、锈斑；干燥时结晶）',sizes:'1 gal · 5 gal',materials:'车漆 · 轮毂',
  dilutions:[['车漆 / 轮毂除染','即用','喷雾壶']],
  steps:['在阴凉处、车身冷却时施工，不要在阳光直射下用。','用喷雾壶喷在车漆上，避开饰条和哑光表面，以免染色。','停留让产品开始结晶。','车漆用洗车液清洗后冲净；轮毂刷洗后冲净。'],
  cautions:['test','ppe'],notes:['官方用途：镀膜施工前和轮毂清洁的预处理。','酸性清洁剂较强，部分表面不耐受。','危险提示：可能造成严重皮肤灼伤和眼睛损伤。','标签：Pro Series K35；标签较模糊，以实物为准。'],url:PS+'crystal-wash-fallout-remover-and-surface-cleaner'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/P-tree-sap.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Tree_Sap_Remover_NA-en_SDS_06-26.pdf?v=1781810313","checkedAt":"2026-11-27","sha256":"51905cea985052c765793402afc0e4ea7158bd2197e7bbb057f13df2a4f09de8"},
- id:'P-tree-sap',brand:'P',category:'deco',ph:{"category":"neu","value":"6.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-tree-sap.pdf","section":9},"evidence":[],"conflict":false},name:'Speedy Tree Sap Remover',type:'树脂去除剂（不溶于水的树胶）',sizes:'32 oz',materials:'车漆 · 玻璃',
+ id:'P-tree-sap',brand:'P',category:'tar',ph:{"category":"neu","value":"6.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-tree-sap.pdf","section":9},"evidence":[],"conflict":false},name:'Speedy Tree Sap Remover',type:'树脂去除剂（不溶于水的树胶）',sizes:'32 oz',materials:'车漆 · 玻璃',
  dilutions:[['树脂点','即用','—']],
  steps:['倒在超纤布上，轻轻擦拭树脂。','擦掉后用快速美容剂或洗车清洁残留。'],
  notes:['适合最后的细节处理。'],url:PS+'tree-sap-remover-fallout-remover-and-surface-cleaner'},
@@ -219,7 +219,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/P-vue.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Inspiration_Vue.pdf?v=1631822782","checkedAt":"2026-11-27","sha256":"e001667fd199f7e8b4eb666c72e4634863b28b32fd8fecf2a229bf8e36f62c09"},
- id:'P-vue',brand:'P',category:'coat',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-vue.pdf","section":9},"evidence":[],"conflict":false},name:'Inspiration VUE',type:'玻璃镀膜（6 个月以上）',sizes:'30 ml',materials:'车外玻璃',
+ id:'P-vue',brand:'P',category:'glass',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-vue.pdf","section":9},"evidence":[],"conflict":false},name:'Inspiration VUE',type:'玻璃镀膜（6 个月以上）',sizes:'30 ml',materials:'车外玻璃',
  dilutions:[['玻璃镀膜（施工块）','即用','—']],
  steps:['用 Clarity Creme 研磨玻璃。','用 Paint Coating Surface Prep 清洁玻璃。','用附带的施工块涂 VUE。'],
  cautions:['pro'],notes:['一瓶 30 ml 可做 10 块以上前挡。','需按规范施工。'],url:PS+'inspiration-vue-glass-coating-doubleblack-collection'},
@@ -290,7 +290,7 @@ export const products: Product[] = [
 // ───────────────────────── 塑料 / 轮胎养护 ─────────────────────────
 {
  sds:{"url":"https://sds.kokoda.fun/P-shine-all.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Shine_All_81b32979-671f-4e6c-b3a0-f3896c2f3baa.pdf?v=1678488513","checkedAt":"2026-11-27","sha256":"8e16e6bd675f57391795b3cb198116de25ed22933ead2d25b7bf34286b73a3a2"},
- id:'P-shine-all',brand:'P',category:'trim',ph:{"category":"neu","value":"8.0","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-shine-all.pdf","section":9},"evidence":[],"conflict":false},name:'Shine All',type:'水性高光轮胎油（也可用于内饰）',sizes:'16 oz · 1 gal · 5 gal',materials:'轮胎 · 橡胶 · 人造革 · 皮革',
+ id:'P-shine-all',brand:'P',category:'tyre',ph:{"category":"neu","value":"8.0","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-shine-all.pdf","section":9},"evidence":[],"conflict":false},name:'Shine All',type:'水性高光轮胎油（也可用于内饰）',sizes:'16 oz · 1 gal · 5 gal',materials:'轮胎 · 橡胶 · 人造革 · 皮革',
  dilutions:[['高光','即用','—'],['降低光泽 / 节省用量','兑水（比例自定）','—']],
  steps:['先把要上油的部位清洁、擦干。','喷涂或用施工块手涂，用量看效果需要。','等它干成光亮效果，擦掉多余的。'],
  notes:['主要是即用产品；想降低光泽或节省用量时可以兑水，标签没有给固定比例。','虽然主要用于外饰，也可以保养内饰的橡胶、人造革和皮革。'],url:PS+'shine-all-doubleblack-collection'},
@@ -322,14 +322,14 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/P-dressed.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Dressed.pdf?v=1648488530","checkedAt":"2026-11-27","sha256":"f03215080588e2534d467c1867db34abddc76bece2f6e0652627a93e3416c62f"},
- id:'P-dressed',brand:'P',category:'trim',ph:{"category":"neu","value":"6.8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-dressed.pdf","section":9},"evidence":[],"conflict":false},name:'Dressed',type:'聚合物水性轮胎油（缎面到高光）',sizes:'1 gal · 5 gal',materials:'轮胎',
+ id:'P-dressed',brand:'P',category:'tyre',ph:{"category":"neu","value":"6.8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-dressed.pdf","section":9},"evidence":[],"conflict":false},name:'Dressed',type:'聚合物水性轮胎油（缎面到高光）',sizes:'1 gal · 5 gal',materials:'轮胎',
  dilutions:[['轮胎','即用','—']],
  steps:['先用 Undressed 清洁轮胎并擦干。','用刷子（效果最好）或喷雾壶涂在轮胎上。'],
  notes:['100 % 水性、不属于危险品，用聚合物模拟溶剂型硅油轮胎油的效果，只用于轮胎。','即用产品；5 加仑桶背标的用法文字与 Undressed 相同，以实际用途为准。','标签：Pro Series L14。'],url:PS+'dressed-tire-finish'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/P-island-shine.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_Island_Shine_50b3f8ee-de45-40ec-88e0-d24a24ca466a.pdf?v=1667929796","checkedAt":"2026-11-27","sha256":"ae6728229f97327b9a4806d429aabcc29420d471615e675dec56c84d6bf935bd"},
- id:'P-island-shine',brand:'P',category:'trim',ph:{"category":"neu","value":"8.0","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-island-shine.pdf","section":9},"evidence":[],"conflict":false},name:'Island Shine',type:'高性能水性轮胎 / 饰件保养剂（Pro Series）',sizes:'1 gal · 5 gal',materials:'轮胎 · 外饰 · 内饰皮革 / 橡胶 / 乙烯基',
+ id:'P-island-shine',brand:'P',category:'tyre',ph:{"category":"neu","value":"8.0","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-island-shine.pdf","section":9},"evidence":[],"conflict":false},name:'Island Shine',type:'高性能水性轮胎 / 饰件保养剂（Pro Series）',sizes:'1 gal · 5 gal',materials:'轮胎 · 外饰 · 内饰皮革 / 橡胶 / 乙烯基',
  dilutions:[],steps:[],
  notes:['为洗车房的工业化轮胎上光开发，让轮胎呈亮光；也可用于内外饰件，可调理、软化并保护皮革、橡胶和乙烯基。','可按需要加水稀释（官方未给比例）。官方商城未给出施工步骤。'],url:PS+'island-shine-dressings-interior-exterior'},
 
@@ -341,7 +341,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/P-wipe-n-shine.pdf","source":"ps","language":"英文","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0317/0631/6932/files/SDS_WNS.pdf?v=1631822783","checkedAt":"2026-11-27","sha256":"14968d582274211a81522d6cecde59f515eddbd89315d6cc771a299d69cfc823"},
- id:'P-wipe-n-shine',brand:'P',category:'trim',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-wipe-n-shine.pdf","section":9},"evidence":[],"conflict":false},name:'Wipe N Shine',type:'凝胶型轮胎 / 饰件保养剂（Pro Series）',sizes:'16 oz · 1 gal · 5 gal',materials:'轮胎 · 外饰 · 内饰乙烯基与橡胶',
+ id:'P-wipe-n-shine',brand:'P',category:'tyre',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/P-wipe-n-shine.pdf","section":9},"evidence":[],"conflict":false},name:'Wipe N Shine',type:'凝胶型轮胎 / 饰件保养剂（Pro Series）',sizes:'16 oz · 1 gal · 5 gal',materials:'轮胎 · 外饰 · 内饰乙烯基与橡胶',
  dilutions:[['轮胎 / 饰件','即用','施工块 / 毛巾']],
  steps:['直接擦涂在要保养的表面上，不需要喷雾壶；干、湿状态都可以施工。'],
  notes:['光泽在擦上后很快显现并逐渐变好；用于轮胎时不会流挂、不会甩到地上。'],url:PS+'wipe-n-shie-dressings-interior-exterior'},

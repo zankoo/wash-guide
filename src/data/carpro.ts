@@ -21,7 +21,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-bugout.pdf","source":"carpro-ws","language":"英文","hosting":"r2","version":"2018","provenanceNote":"旧合集转存文件；历史记录未保存原始下载地址。","sha256":"9a4b17bcb8e36a41dd3cba0f7a5317ef1b6d990945aaf2267618866937b70445"},
- id:'C-bugout',brand:'C',category:'pre',ph:{"category":"alk","value":"≥ 11","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-bugout.pdf","section":9},"evidence":[],"conflict":false},name:'BugOut',type:'即用型虫尸清洁泡沫',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 镀膜表面 · 玻璃 · PPF',
+ id:'C-bugout',brand:'C',category:'bug',ph:{"category":"alk","value":"≥ 11","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-bugout.pdf","section":9},"evidence":[],"conflict":false},name:'BugOut',type:'即用型虫尸清洁泡沫',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 镀膜表面 · 玻璃 · PPF',
  dilutions:[['虫尸污渍','即用','喷雾壶']],
  steps:['充分摇匀。','把泡沫喷在虫尸污渍上。','等待 5–30 秒，让污渍开始溶解。','需要时用超纤布轻轻擦拭。','用 CARPRO Reset 洗车或 ECH2O 去除全部残留。'],
  cautions:['sun'],notes:['在表面停留不要超过 5 分钟。','不飞溅的泡沫配方，对镀膜、玻璃和 PPF 安全。','虫尸留得太久可能永久损伤车漆；硬壳虫子要先软化再擦，不要干擦。'],url:CARPRO+'bugout/'},
@@ -43,14 +43,14 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-ech2o.pdf","source":"carpro-ws","language":"英文","hosting":"r2","version":"2019","provenanceNote":"旧合集转存文件；历史记录未保存原始下载地址。","sha256":"6a632ba3b663983961809bd4d4d7e0300e476c9c08ec328931515832e8f8102e"},
- id:'C-ech2o',brand:'C',category:'wash',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-ech2o.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GA24-01-0064）：原液弱碱性。","registration":"GA24-01-0064"},{"kind":"resolution","rule":"sds-overrides-category","previousCategory":"alk"}],"conflict":true},name:'ECH2O',type:'无水洗车 / 增光剂',sizes:'—',materials:'车身外部各表面 · 镀膜 · 打蜡表面',
+ id:'C-ech2o',brand:'C',category:'rinseless',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-ech2o.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GA24-01-0064）：原液弱碱性。","registration":"GA24-01-0064"},{"kind":"resolution","rule":"sds-overrides-category","previousCategory":"alk"}],"conflict":true},name:'ECH2O',type:'无水洗车 / 增光剂',sizes:'—',materials:'车身外部各表面 · 镀膜 · 打蜡表面',
  dilutions:[['无水洗','1:10 – 1:15','喷雾壶'],['快速美容剂','1:15','喷雾壶']],
  steps:['按 1:10–1:15 加水稀释。','在一个完整板块上充分喷洒。','用 BOA 超纤布轻擦，经常翻到干净面。','再喷一次。','换一块干净的 BOA 超纤布再擦，去除剩余污垢。','换下一个板块，重复以上步骤绕车一圈。','最后用一块全新干净的毛巾轻擦收尾。'],
  notes:["专为陶瓷镀膜设计，也可清洁未镀膜或打蜡的表面。","作快速美容剂时 1:15 稀释，喷上擦掉即可。"],url:CARPRO+'echo/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-rinsex.pdf","source":"bb-carcare","language":"荷兰文","version":"2026-06-30","hosting":"r2","originalUrl":"https://www.bb-carcare.be/wp-content/uploads/2026/10/Rinse.X_NL-nl_10.pdf","checkedAt":"2026-11-27","sha256":"4fb20820c23de7cb5bb96b48ec570abca621619a70ccdab260f9437c5e0efbe6"},
- id:'C-rinsex',brand:'C',category:'wash',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-rinsex.pdf","section":9},"evidence":[],"conflict":false},name:'RinseX',type:'高浓缩免冲洗洗车液',sizes:'500 ml · 1 L',materials:'车身外部各表面',
+ id:'C-rinsex',brand:'C',category:'rinseless',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-rinsex.pdf","section":9},"evidence":[],"conflict":false},name:'RinseX',type:'高浓缩免冲洗洗车液',sizes:'500 ml · 1 L',materials:'车身外部各表面',
  dilutions:[['预浸（压力喷壶）','1:300 – 1:150（5–10 ml / 1.5 L）','喷雾壶'],['免冲洗洗车（水桶）','1:400 – 1:300（30–40 ml / 12 L）','桶洗']],
  steps:['预浸：按 1:300 – 1:150 稀释，大量喷在表面上停留，软化污垢、分解油污，再进行水桶清洗。','水桶清洗：按脏污程度 1:400 – 1:300 稀释，把免冲洗专用洗车媒介浸透。','拧到湿润但不滴水。','在选定区域用最小压力轻擦一遍。','翻到干净的一面，在同一区域再擦一遍。','擦干整个板块后再做下一块。'],
  notes:['分解交通膜和油污，安全带走附着的污垢，不会损伤已有的漆面保护。','一瓶可兼作预浸、免冲洗洗车、清洁泥毛巾润滑和抛光后残留清除（后两种官方未给比例）。','适合没法好好冲水或追求速度的日常维护。'],url:CARPRO+'rinsex/'},
@@ -80,59 +80,59 @@ export const products: Product[] = [
 // ───────────────────────── 除染 / 去水垢 ─────────────────────────
 {
  sds:{"url":"https://sds.kokoda.fun/C-ironx.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/carpro-ironx/sds.pdf","checkedAt":"2026-11-27","version":"2023","sha256":"6c9bc1e50b9a26ef8d6aa95c76c711c77d5da228166bcecfca5f4ea0477a9608"},
- id:'C-ironx',brand:'C',category:'deco',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"product-page","url":"https://carpro.global/product/ironx/"},"evidence":[],"conflict":false},name:'IronX',type:'中性铁粉去除剂',sizes:'50 ml · 500 ml · 1 L · 4 L',materials:'车漆 · 塑料 · 镀铬 · 玻璃 · 合金轮毂',
+ id:'C-ironx',brand:'C',category:'iron',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"product-page","url":"https://carpro.global/product/ironx/"},"evidence":[],"conflict":false},name:'IronX',type:'中性铁粉去除剂',sizes:'50 ml · 500 ml · 1 L · 4 L',materials:'车漆 · 塑料 · 镀铬 · 玻璃 · 合金轮毂',
  dilutions:[['车漆、轮毂','即用','喷雾壶']],
  steps:['先洗车。','充分摇匀。','喷上后等待 3–5 分钟，铁粉污染会变成紫红色。','用湿的软海绵揉开；避免在阳光直射下干掉。','用水彻底冲洗。'],
  notes:['新配方气味更小，有原味和柠檬味。','官方维护指南（轮毂）：喷上停留约 2 分钟 → 刷洗 → 再停 2 分钟 → 冲洗。已镀膜的车漆和轮毂每 6 个月做一次，未镀膜轮毂每 1–2 个月一次。','哑光或磨砂轮毂：先用 Lift 或 MultiX 预喷并冲洗，再用 IronX。'],url:CARPRO+'ironx/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-ironx-paste.pdf","source":"carpro-ws","language":"英文","hosting":"r2","version":"2017","provenanceNote":"旧合集转存文件；历史记录未保存原始下载地址。","sha256":"41316f5c2a315d12dd3f59be7e24ada096ab0d6a5ff18c61e0b1811e30c9503e"},
- id:'C-ironx-paste',brand:'C',category:'deco',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"product-page","url":"https://carpro.global/product/ironxpaste/"},"evidence":[],"conflict":false},name:'IronX Paste',type:'膏状铁粉去除剂（附着更久）',sizes:'—',materials:'车漆 · 塑料 · 镀铬 · 玻璃 · 合金轮毂',
+ id:'C-ironx-paste',brand:'C',category:'iron',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"product-page","url":"https://carpro.global/product/ironxpaste/"},"evidence":[],"conflict":false},name:'IronX Paste',type:'膏状铁粉去除剂（附着更久）',sizes:'—',materials:'车漆 · 塑料 · 镀铬 · 玻璃 · 合金轮毂',
  dilutions:[['局部污染区','即用（原膏）','—']],
  steps:['把产品涂在污染区域。','让其反应 5–6 分钟，必要时搅动刷洗。','用水彻底冲洗。'],
  cautions:['sun','dry'],notes:['IronX 的膏状版本，在表面附着时间更长，适合轮毂等立面。'],url:CARPRO+'ironxpaste/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-ironx-ss.pdf","source":"carpro-ws","language":"英文","hosting":"r2","version":"2017","provenanceNote":"旧合集转存文件；历史记录未保存原始下载地址。","sha256":"321b978c7aecdeb99c1f6a5039bfa83358067c9cbf0b51d96095171520711516"},
- id:'C-ironx-ss',brand:'C',category:'deco',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-ironx-ss.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB21-01-0254）：原液中性。","registration":"FB21-01-0254"}],"conflict":false},name:'IronX Snow Soap',type:'除铁泡沫 / 洗车香波',sizes:'500 ml · 1 L',materials:'整车 · CQUARTZ / DQUARTZ 镀膜',
+ id:'C-ironx-ss',brand:'C',category:'iron',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-ironx-ss.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB21-01-0254）：原液中性。","registration":"FB21-01-0254"}],"conflict":false},name:'IronX Snow Soap',type:'除铁泡沫 / 洗车香波',sizes:'500 ml · 1 L',materials:'整车 · CQUARTZ / DQUARTZ 镀膜',
  dilutions:[['PA壶（阀门关闭）','原液','PA壶'],['手套 / 预洗 / 水桶','1:8','桶洗']],
  steps:['PA壶：不稀释，关闭 PA壶调节阀，覆盖整车。','手套 / 预洗 / 水桶：按 1:8 加水稀释，覆盖整车。','停留至铁粉反应变色，不要让它干在表面。','彻底冲洗。'],
  notes:["对所有 CQUARTZ 和 DQUARTZ 镀膜安全；薄荷香味。","改变稀释比例还可作维护用轮毂清洁剂或黏土 / 聚合物除染的润滑剂，但官方未给出具体比例。"],url:CARPRO+'ironxss/'},
 
-{id:'C-ironx-limescale',brand:'C',category:'deco',ph:{"category":"acid","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GB25-01-0118）：原液弱酸性。","registration":"GB25-01-0118"}],"conflict":false},name:'IronX LimeScale',type:'弱酸性铁粉 + 水垢一步除染',sizes:'50 ml · 500 ml · 1 L · 4 L',materials:'车漆 · 玻璃 · 轮毂 · 其他外部表面',
+{id:'C-ironx-limescale',brand:'C',category:'iron',ph:{"category":"acid","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GB25-01-0118）：原液弱酸性。","registration":"GB25-01-0118"}],"conflict":false},name:'IronX LimeScale',type:'弱酸性铁粉 + 水垢一步除染',sizes:'50 ml · 500 ml · 1 L · 4 L',materials:'车漆 · 玻璃 · 轮毂 · 其他外部表面',
  dilutions:[['全车除染','即用','喷雾壶']],
  steps:['先洗车。','充分摇匀。','喷上后等待 3–5 分钟，铁粉会变成紫红色。','用湿软海绵或 CARPRO 超纤布揉开；避免在阳光直射下干掉。','用水彻底冲洗。'],
  notes:["可能损伤陶瓷镀膜：定位为抛光、镀膜或封体前的处理步骤，不用于镀膜车日常维护。","同时去除铁粉和矿物沉积（水垢）。"],url:CARPRO+'ironxlimescale/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-trix.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/carpro-trix-tar-iron-remover/sds.pdf","checkedAt":"2026-11-27","version":"2023","sha256":"13826d69a4dca03c1d54af7a18b9a6752f6aad90e1b7f1c721db01f87df1dd86"},
- id:'C-trix',brand:'C',category:'deco',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"product-page","url":"https://carpro.global/product/trix/"},"evidence":[{"kind":"statement","source":"sds","text":"SDS 第 9 节写「N/A」，未给出数值。"}],"conflict":false},name:'TriX',type:'中性铁粉 + 柏油二合一去除剂',sizes:'500 ml · 1 L',materials:'大部分车身表面 · 合金轮毂',
+ id:'C-trix',brand:'C',category:'iron',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"product-page","url":"https://carpro.global/product/trix/"},"evidence":[{"kind":"statement","source":"sds","text":"SDS 第 9 节写「N/A」，未给出数值。"}],"conflict":false},name:'TriX',type:'中性铁粉 + 柏油二合一去除剂',sizes:'500 ml · 1 L',materials:'大部分车身表面 · 合金轮毂',
  dilutions:[['车身、轮毂','即用','喷雾壶']],
  steps:['每次喷之前充分摇匀。','喷在表面上停留 5–7 分钟，污染物会变色。','用湿软海绵或细节刷搅动。','用洗车香波彻底清洗，再用水冲洗。'],
  notes:['结合 IronX 的除铁能力和 TarX 的溶柏油能力。','常用于快速深度清洁合金轮毂。'],url:CARPRO+'trix/'},
 
-{id:'C-tarx',brand:'C',category:'deco',name:'TarX LowVOC',type:'柏油 / 胶渍去除剂（低 VOC 新配方）',sizes:'500 ml · 1 L · 4 L',materials:'大部分车身表面',
+{id:'C-tarx',brand:'C',category:'tar',name:'TarX LowVOC',type:'柏油 / 胶渍去除剂（低 VOC 新配方）',sizes:'500 ml · 1 L · 4 L',materials:'大部分车身表面',
  dilutions:[['柏油、橡胶、虫尸、胶渍','即用','喷雾壶']],
  steps:['充分摇匀。','喷在干燥表面上。','反应 2–3 分钟，或直接刷涂 / 擦涂。','用洗车香波清洗。'],
  notes:['停留不要超过 7–10 分钟。','TarX 的重新配方版本，以满足环保法规且保持清洁力；以天然活性成分为基础，不含氯化溶剂。','可减少对密集黏土处理的需要。'],url:CARPRO+'tarx-low-voc/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-tarx-original.pdf","source":"carpro-ws","language":"英文","hosting":"r2","version":"2017","provenanceNote":"旧合集转存文件；历史记录未保存原始下载地址。","sha256":"9e224256b86b419e2a9b23fd5119ad9bd38beac0e57035b067c3531b06de43f4"},
- id:'C-tarx-original',brand:'C',category:'deco',ph:{"category":"acid","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GB25-02-0019）：原液弱酸性。","registration":"GB25-02-0019"}],"conflict":false},name:'TarX',type:'柏油 / 橡胶 / 虫尸去除剂（原版）',sizes:'—',materials:'大部分车身表面',
+ id:'C-tarx-original',brand:'C',category:'tar',ph:{"category":"acid","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GB25-02-0019）：原液弱酸性。","registration":"GB25-02-0019"}],"conflict":false},name:'TarX',type:'柏油 / 橡胶 / 虫尸去除剂（原版）',sizes:'—',materials:'大部分车身表面',
  dilutions:[['柏油、橡胶、虫尸','即用','喷雾壶']],
  steps:['充分摇匀。','喷在干燥表面上。','反应 2–3 分钟，或直接刷涂 / 擦涂。','用洗车香波清洗。'],
  notes:["停留不要超过 7–10 分钟。","以天然活性成分为基础，不含氯化溶剂等刺激性化学品，接触即开始溶解，无需用力擦洗。","有的地区已改售符合新环保法规的 TarX LowVOC。"],url:CARPRO+'tarx/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-spotless.pdf","source":"autonablask","language":"波兰文","hosting":"r2","version":"2023-04-04","originalUrl":"https://autonablask.pl/app/uploads/2026/02/spotless-2.0_pl-pl_33.pdf","checkedAt":"2026-11-10","sha256":"aae67da469ad530c7cc8dbeb79004b9405c012d3d3efc16e4775b64b75934737"},
- id:'C-spotless',brand:'C',category:'deco',ph:{"category":"acid","value":"2","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-spotless.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB22-01-0660）：原液弱酸性。","registration":"FB22-01-0660"}],"conflict":false},name:'Spotless 2.0',type:'酸性水垢 / 水斑去除剂',sizes:'50 ml · 500 ml · 1 L · 4 L',materials:'车漆（含哑光） · 车标 · 轮毂 · 纹理塑料 · 玻璃 · CQUARTZ 镀膜',
+ id:'C-spotless',brand:'C',category:'waterspot',ph:{"category":"acid","value":"2","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-spotless.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB22-01-0660）：原液弱酸性。","registration":"FB22-01-0660"}],"conflict":false},name:'Spotless 2.0',type:'酸性水垢 / 水斑去除剂',sizes:'50 ml · 500 ml · 1 L · 4 L',materials:'车漆（含哑光） · 车标 · 轮毂 · 纹理塑料 · 玻璃 · CQUARTZ 镀膜',
  dilutions:[['车漆、车标、轮毂、塑料（超纤布）','即用','—'],['玻璃（不要直接喷）（超纤布）','即用','—']],
  steps:['车漆：用 Reset 洗车后冲洗并擦干；在室内或阴凉处、冷却的板块上施工，准备两条湿的 Terry Weave 毛巾。','把 Spotless 2.0 喷在板块上或其中一条湿毛巾上，涂抹在受影响区域。','停留 30 秒–1 分钟后擦拭，松动沉积物；不要让它干掉，用第二条湿毛巾擦掉或再补喷。','需要时重复；每个板块用流动清水冲洗并擦干后再做下一块。','车标 / 轮毂：先在不显眼处测试，涂在施工棉、超纤布或刷子上，一次一个区域，停留 30 秒–1 分钟后搅动。','玻璃：涂在 Terry Weave 毛巾上抹开，停留 30 秒–1 分钟后用同一条毛巾擦拭；顽固水斑可涂在抛光盘上用机器或手工抛光，然后彻底冲洗玻璃及相邻板块并擦干。'],
  cautions:['sun','hot'],notes:['不要直接喷在玻璃上：擦入后立即擦掉并中和。','可能影响玻璃镀膜、传统封体和蜡。','所有表面停留时间均为 30 秒–1 分钟。'],url:CARPRO+'spotless/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-claylube.pdf","source":"autonablask","language":"波兰文","hosting":"r2","version":"2023-04-06","originalUrl":"https://autonablask.pl/app/uploads/2026/02/carpro-claylube.pdf","checkedAt":"2026-11-10","sha256":"fd115994b6afc2aad9d2ff1b2f67f426dc459c7e26eedee5ed9981eb1be82cab"},
- id:'C-claylube',brand:'C',category:'deco',ph:{"category":"neu","value":"8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-claylube.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB21-01-0253）：原液中性。","registration":"FB21-01-0253"}],"conflict":false},name:'Claylube',type:'黏土 / 打磨 / 抛光润滑剂',sizes:'—',materials:'车漆',
+ id:'C-claylube',brand:'C',category:'waterspot',ph:{"category":"neu","value":"8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-claylube.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB21-01-0253）：原液中性。","registration":"FB21-01-0253"}],"conflict":false},name:'Claylube',type:'黏土 / 打磨 / 抛光润滑剂',sizes:'—',materials:'车漆',
  dilutions:[['黏土、砂纸、抛光盘润滑','即用','喷雾壶']],
  steps:['充分摇匀。','喷在砂纸、抛光盘或黏土上，同时喷在车漆上。','抛光或磨泥过程中保持表面润滑。','完成后擦掉产品并洗车。'],
  notes:["不含保护聚合物或增光剂，不会带来保护或光泽。","可减少咬漆和划痕；适合局部修补、点磨（denibbing）和抛光盘预湿。","易于通过简单清洗或擦拭去除。"],url:CARPRO+'claylube/'},
@@ -254,7 +254,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-dq-gforce.pdf","source":"bb-carcare","language":"荷兰文","version":"2023-10-12","hosting":"r2","originalUrl":"https://www.bb-carcare.be/wp-content/uploads/2024/01/DQ-G-Force_B-nl_10.pdf","checkedAt":"2026-11-27","sha256":"c643336b02479f2fdabd64130e7d033714724eee65e0e2f7d0397ccbcb7aa7cc"},
- id:'C-dq-gforce',brand:'C',category:'coat',name:'DQUARTZ GForce',type:'纳米钻石玻璃镀膜',sizes:'10 ml 套装 · 50 ml',materials:'玻璃',
+ id:'C-dq-gforce',brand:'C',category:'glass',name:'DQUARTZ GForce',type:'纳米钻石玻璃镀膜',sizes:'10 ml 套装 · 50 ml',materials:'玻璃',
  dilutions:[['镀膜（随附棉片）','即用','—']],
  steps:['可选抛光：未抛光的玻璃需 2 层，抛光过的玻璃 1 层。','用 CARPRO Eraser 彻底清洁玻璃。','在随附棉片上滴几滴，每个区域（如半块前挡）不超过 3–4 滴，过多会拖花。','有条理地以画圈方式施工，尽量均匀覆盖。','立即擦掉多余产品和雾影；发雾的地方可再加少量液体擦除。','侧窗只需 1 层；前挡（未抛光）等待 30 分钟后再施工第 2 层。','保持干燥 4 小时；24 小时内不要使用雨刷。'],
  cautions:['ventilate','flammable'],notes:['避免涂到橡胶条或车漆上，如有接触立即用湿超纤布擦掉。','施工时做好皮肤和呼吸防护。','高透明、超耐久、极强疏水和耐磨。'],url:CARPRO+'dq_gforce/'},
@@ -370,7 +370,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-darkside.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/carpro-darkside-tire-and-rubber-sealant/sds.pdf","checkedAt":"2026-11-27","version":"2023","sha256":"75a7e98a0572643855dc58244bbcdc559b8902fc75d982a7b732b9dcb6d64f61"},
- id:'C-darkside',brand:'C',category:'trim',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GA23-06-0040）：不适用。","registration":"GA23-06-0040"}],"conflict":false},name:'DarkSide',type:'即用型高浓缩轮胎 / 橡胶封体',sizes:'50 ml · 500 ml · 1 L · 4 L',materials:'轮胎 · 橡胶',
+ id:'C-darkside',brand:'C',category:'tyre',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GA23-06-0040）：不适用。","registration":"GA23-06-0040"}],"conflict":false},name:'DarkSide',type:'即用型高浓缩轮胎 / 橡胶封体',sizes:'50 ml · 500 ml · 1 L · 4 L',materials:'轮胎 · 橡胶',
  dilutions:[['轮胎（轮胎海绵）','即用','—']],
  steps:['彻底清洗并擦干轮胎（推荐 ReTyre）。','在施工海绵上挤 2–3 下，均匀抹满胎壁。','让轮胎远离水，晾干 1–2 小时。'],
  notes:["60% 聚二甲基硅氧烷；高疏水、缎面黑、抗 UV、低 VOC。","每次施工最长可维持约 3 个月。","可用专用轮胎刷 DarkSide BRUSH 或 CARPRO MF 施工棉施工。"],url:CARPRO+'darkside/'},

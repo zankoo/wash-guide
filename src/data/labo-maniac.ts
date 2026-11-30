@@ -90,28 +90,28 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-idrosave.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/IDROSAVE_2231_NO_1.pdf","checkedAt":"2026-11-27","sha256":"fd2a41ddc4c41c8f110c0819a56f85802da782eadb7d2dad7a2bdf739bffdd13"},
- id:'L-idrosave',brand:'L',category:'wash',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/L-idrosave.pdf","section":9},"evidence":[],"conflict":false},name:'IDROSAVE',type:'中性聚合物免冲洗洗车液',sizes:'250 ml · 1000 ml · 4.5 L',materials:'车身外部各表面',
+ id:'L-idrosave',brand:'L',category:'rinseless',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/L-idrosave.pdf","section":9},"evidence":[],"conflict":false},name:'IDROSAVE',type:'中性聚合物免冲洗洗车液',sizes:'250 ml · 1000 ml · 4.5 L',materials:'车身外部各表面',
  dilutions:[['水桶（免冲洗）（隔砂网）','1:250（20 ml / 5 L）','桶洗'],['无水洗 / 干燥辅助','1:100（10 ml / 1 L）','喷雾壶']],
  steps:['带隔砂网的水桶中按 1:250 稀释。','另装一个喷雾壶，先把溶液喷在待清洗的板块上软化污垢；有机污垢（虫尸、刹车粉）配合碱性产品、无机污垢（水垢）配合酸性产品，停留不超过 2 分钟，不要干在表面。','软超纤手套浸入水桶，拧到不滴水。','轻轻划过车身，不加压。','软超纤布擦干。','一次一个板块，重复直到全车完成。'],
  notes:['无水洗用法：1:100 喷在板块上，用软超纤布擦过，必要时第二块布再擦一遍。','可与 PRELUDIO 碱性/酸性配合使用。'],url:LABO+'idrosave-polymer-rinseless-wash-neutral-ph/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-preludio-alkaline.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/PRELUDIO-ALKALINE_2368_NO_1_1_.pdf","checkedAt":"2026-11-27","sha256":"c5db3d591e5679155918e6837913ddc1126b2dad9286868438f7bf7c27f01a34"},
- id:'L-preludio-alkaline',brand:'L',category:'wash',ph:{"category":"alk","value":"10.8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/L-preludio-alkaline.pdf","section":9},"evidence":[],"conflict":false},name:'PRELUDIO ALKALINE',type:'碱性预浸液（免冲洗 / 无水洗体系）',sizes:'1000 ml',materials:'车漆 · 塑料 · 玻璃 · PPF · 轮毂 · 轮胎',
+ id:'L-preludio-alkaline',brand:'L',category:'rinseless',ph:{"category":"alk","value":"10.8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/L-preludio-alkaline.pdf","section":9},"evidence":[],"conflict":false},name:'PRELUDIO ALKALINE',type:'碱性预浸液（免冲洗 / 无水洗体系）',sizes:'1000 ml',materials:'车漆 · 塑料 · 玻璃 · PPF · 轮毂 · 轮胎',
  dilutions:[['新鲜污垢','1:20','喷雾壶'],['PPF 清洁 / 白车','1:15','喷雾壶'],['重度污垢','1:10','喷雾壶'],['严重污垢','1:5','喷雾壶']],
  steps:['按处理目的稀释。','均匀施于污染区域。','停留约 1 分钟，随后用无水洗或免冲洗方式去除污垢。'],
  notes:['针对有机污垢：轮毂刹车粉、虫尸、尾气、交通膜、PPF 发雾、白车发黄。'],url:LABO+'preludio-alkaline/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-preludio-acidic.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/PRELUDIO-ACIDIC_2378_NO_1.pdf","checkedAt":"2026-11-27","sha256":"851939d5ec0b5a6187c3275928bf6f66858d754de56f50f0237af0215d121fb0"},
- id:'L-preludio-acidic',brand:'L',category:'wash',ph:{"category":"acid","value":"< 3","basis":"raw","source":{"kind":"unrecorded"},"evidence":[],"conflict":false},name:'PRELUDIO ACIDIC',type:'酸性预浸液（免冲洗 / 无水洗体系）',sizes:'1000 ml',materials:'车漆 · 塑料 · 玻璃 · PPF · 轮毂 · 轮胎',
+ id:'L-preludio-acidic',brand:'L',category:'rinseless',ph:{"category":"acid","value":"< 3","basis":"raw","source":{"kind":"unrecorded"},"evidence":[],"conflict":false},name:'PRELUDIO ACIDIC',type:'酸性预浸液（免冲洗 / 无水洗体系）',sizes:'1000 ml',materials:'车漆 · 塑料 · 玻璃 · PPF · 轮毂 · 轮胎',
  dilutions:[['镀膜焕新 / 车身和塑料维护','1:50','喷雾壶'],['沙尘雨后、重度矿物污染','1:10','喷雾壶'],['轮毂、明显水垢','1:5','喷雾壶']],
  steps:['按处理目的稀释。','均匀施于污染区域。','停留约 1 分钟，随后用无水洗或免冲洗方式去除。'],
  notes:['1:5 处理后水垢仍在，改用 ÈNERGO 等专用去水斑产品。','溶解并封闭水垢矿物，无需用布用力擦拭，更安全。','SDS 原文写「< -3」，应为「< 3」的笔误。'],url:LABO+'preludio-acidic/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-sidero.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/labocosmetica-sidero-iron-remover-gel/sds.pdf","checkedAt":"2026-11-27","version":"2024","sha256":"f2da668acb4e8e62d92a2ed9aa693a0e93b5d6224beb7d225ec78e689715ad3f"},
- id:'L-sidero',brand:'L',category:'deco',ph:{"category":"acid","value":"5.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-SIDERO-1.pdf"},"evidence":[],"conflict":false},name:'SIDERO',type:'铁粉去除凝胶（兼去水垢）',sizes:'500 ml · 4.5 L',materials:'车漆 · 铝 · 玻璃 · 轮毂',
+ id:'L-sidero',brand:'L',category:'iron',ph:{"category":"acid","value":"5.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-SIDERO-1.pdf"},"evidence":[],"conflict":false},name:'SIDERO',type:'铁粉去除凝胶（兼去水垢）',sizes:'500 ml · 4.5 L',materials:'车漆 · 铝 · 玻璃 · 轮毂',
  dilutions:[['日常维护（最高稀释）','1:4','喷雾壶'],['重度污染（锈斑、轨道铁粉、轮毂内圈深度清洁）','原液','喷雾壶']],
  steps:['官网未列出文字步骤。要点：干燥慢，可在阳光下更安全地作用；润滑性高，可用刷子清洁喷漆轮毂缝隙。'],
  notes:['遇铁粉变紫；如有水垢，颜色会由紫转为深绿至青铜色，表示钙质已被去除。','对车漆、保险杠、塑料安全，可恢复原有保护的拨水效果；也可溶解锈斑（适用于船舶）。','施工镀膜前清洁轮毂内圈必备。'],url:LABO+'sidero-500ml-iron-remover-gel-anti-limescale-action/'},
@@ -119,28 +119,28 @@ export const products: Product[] = [
 {
  sds:{"url":"https://sds.kokoda.fun/L-energo.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/_ENERGO_788_NO_5_2.pdf","checkedAt":"2026-11-27","sha256":"310951025df07d366b6e9e8f7eebf1385c75d9f6a1e70929492f056bf5ea8c5c"},
  hazard:{"ingredient":"氟化氢铵 3–5%","sdsSection":3,"siteWarning":true},
- id:'L-energo',brand:'L',category:'deco',ph:{"category":"acid","value":"1","basis":"raw","source":{"kind":"technical-sheet","url":"https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-ENERGO-1.pdf"},"evidence":[],"conflict":false},name:'ÈNERGO',type:'矿物水斑去除剂',sizes:'—',materials:'车漆 · 玻璃 · 发动机舱 · 排气',
+ id:'L-energo',brand:'L',category:'waterspot',ph:{"category":"acid","value":"1","basis":"raw","source":{"kind":"technical-sheet","url":"https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-ENERGO-1.pdf"},"evidence":[],"conflict":false},name:'ÈNERGO',type:'矿物水斑去除剂',sizes:'—',materials:'车漆 · 玻璃 · 发动机舱 · 排气',
  dilutions:[['轻度','1:10','喷雾壶'],['中度','1:5','喷雾壶'],['重度（棉片）','原液','喷雾壶']],
  steps:['按污垢程度加水稀释。','喷在需要的区域，用施工棉或软毛刷涂开，作用 2–3 分钟。','清水冲洗。'],
  notes:['PURÌFICA 去不掉的大面积水垢：原液至 1:5 倒在手套上，在湿车上逐板擦拭（避开阳光），随即冲洗。','仍有残留：原液点涂，或浸湿棉片贴在车身上作用 5 分钟并打圈按摩，再用湿超纤布擦去。','软漆、单工序漆须谨慎，避免用原液以防出现光晕。'],url:LABO+'energo-clean-acid-rain-water-stain-mineral-remover-car-detailing/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-lubrifica.pdf","source":"washme","language":"英文","version":"2022-03-17","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0409/2021/9812/files/LubrificaMSDS.pdf?v=1724876883","checkedAt":"2026-11-27","sha256":"cf0f5388ee0d3525408909628e2f81ca6d279bc878fc8f3ea2bd726361119166"},
- id:'L-lubrifica',brand:'L',category:'deco',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"technical-sheet","url":"https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-LUBIRIFCA-3.pdf"},"evidence":[],"conflict":false},name:'LUBRIFICA',type:'粘土 / 打磨 / 抛光润滑液',sizes:'500 ml · 4.5 L',materials:'车漆 · 玻璃 · PPF · 改色膜',
+ id:'L-lubrifica',brand:'L',category:'waterspot',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"technical-sheet","url":"https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-LUBIRIFCA-3.pdf"},"evidence":[],"conflict":false},name:'LUBRIFICA',type:'粘土 / 打磨 / 抛光润滑液',sizes:'500 ml · 4.5 L',materials:'车漆 · 玻璃 · PPF · 改色膜',
  dilutions:[['粘土棒（Clay Bar）','1:10','喷雾壶'],['粘土块（Clay Block）','1:5','喷雾壶'],['PPF 施工','1:15','喷雾壶'],['玻璃隔热膜 / 贴纸','1:20','喷雾壶']],
  steps:['直接喷在需要过泥或打磨的表面，或抛光前喷在抛光盘上。','过泥时持续喷洒，保持表面润滑。','用后以布擦净，无需冲洗。','贴 PPF 或隔热膜：表面和膜的胶面都要喷。'],
  notes:['掉在地上的粘土必须丢弃。','过泥时不要加压，避免阳光直射（润滑液干得太快）。'],url:LABO+'lubricant-for-claying-and-sanding-500ml/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-cronos.pdf","source":"washme","language":"英文","version":"2023-07-07","hosting":"r2","originalUrl":"https://cdn.shopify.com/s/files/1/0409/2021/9812/files/CronosSDS.pdf?v=1724874813","checkedAt":"2026-11-27","sha256":"3a4a3694dcd176fa0e570150dcbbf66e574aeabd45696a4f46cd06f66816e64e"},
- id:'L-cronos',brand:'L',category:'deco',ph:{"category":"alk","value":"> 12.0","basis":"raw","source":{"kind":"technical-sheet","url":"https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-CRONOS-3.pdf"},"evidence":[],"conflict":false},name:'CRÒNOS',type:'排气尾喉除碳剂',sizes:'250 ml',materials:'排气尾喉（金属）',
+ id:'L-cronos',brand:'L',category:'waterspot',ph:{"category":"alk","value":"> 12.0","basis":"raw","source":{"kind":"technical-sheet","url":"https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-CRONOS-3.pdf"},"evidence":[],"conflict":false},name:'CRÒNOS',type:'排气尾喉除碳剂',sizes:'250 ml',materials:'排气尾喉（金属）',
  dilutions:[['尾喉（中软毛刷 / 超纤）','即用','—']],
  steps:['少量 CRÒNOS 倒在中软毛刷上清洁尾喉。','冲水并擦干。残留处把少量产品倒在超纤块上反复擦，直至完全去除。','再冲水，用超纤布擦干。'],
  notes:[],url:LABO+'cronos-rapid-decarbonizer-exhaust-tailpipes-car-detailing/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-limpia.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/LIMPIA_2543_NO_1.pdf","checkedAt":"2026-11-27","sha256":"a09b751e6ea3cffb4d35aaff7cdf280f8de2290b3c08c90992511d79dc765881"},
- id:'L-limpia',brand:'L',category:'deco',ph:{"category":"alk","value":"10","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/L-limpia.pdf","section":9},"evidence":[],"conflict":false},name:'LIMPIA',type:'PPF / 改色膜深层清洁剂',sizes:'500 ml 喷雾壶',materials:'PPF · 改色膜',
+ id:'L-limpia',brand:'L',category:'waterspot',ph:{"category":"alk","value":"10","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/L-limpia.pdf","section":9},"evidence":[],"conflict":false},name:'LIMPIA',type:'PPF / 改色膜深层清洁剂',sizes:'500 ml 喷雾壶',materials:'PPF · 改色膜',
  dilutions:[['PPF / 改色膜（超纤布）','即用','喷雾壶']],
  steps:['喷在膜面上。','用超纤布擦拭并带走污垢，无需冲水。'],
  notes:['适用时机：季节性除染（膜孔内积累的环境污垢）；PPF 发灰发闷时恢复光泽；定期维护以保持透明度、弹性和自修复反应。','可用于已有纳米保护、蜡或镀膜的表面。'],url:LABO+'limpia/'},
@@ -263,7 +263,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-nero.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/labocosmetica-nero-tire-dressing-gel/sds.pdf","checkedAt":"2026-11-27","version":"2023","sha256":"7edccb5c778a6dec76276d65b4d537842a3e684d020b3cd77a5b704d83d9363a"},
- id:'L-nero',brand:'L',category:'trim',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB23-06-0179）：不适用。","registration":"EB23-06-0179"}],"conflict":false},name:'NERO',type:'即用型轮胎上光凝胶',sizes:'500 ml',materials:'轮胎',
+ id:'L-nero',brand:'L',category:'tyre',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB23-06-0179）：不适用。","registration":"EB23-06-0179"}],"conflict":false},name:'NERO',type:'即用型轮胎上光凝胶',sizes:'500 ml',materials:'轮胎',
  dilutions:[['轮胎（超纤施工棉）','即用','—']],
  steps:['把产品挤在超纤施工棉上。','在轮胎表面均匀涂开。','让产品在表面自然干燥。'],
  notes:["不油腻。"],url:LABO+'nero/'},
@@ -376,7 +376,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/M-insect-remover.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/ManiacLine/INSECT-REMOVER_2319_NO_2.pdf","checkedAt":"2026-11-27","sha256":"422c89c3ec5fed110c4ea99c5a517038ac203a710543ca9148efc7972c1a5ab9"},
- id:'M-insect-remover',brand:'M',category:'pre',ph:{"category":"alk","value":"11.8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-insect-remover.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB25-01-0020）：原液弱碱性。","registration":"EB25-01-0020"}],"conflict":false},name:'Insect Remover',type:'虫尸去除凝胶',sizes:'—',materials:'车漆 · 塑料 · 玻璃 · 后视镜 · 镀铬 · 铝',
+ id:'M-insect-remover',brand:'M',category:'bug',ph:{"category":"alk","value":"11.8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-insect-remover.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB25-01-0020）：原液弱碱性。","registration":"EB25-01-0020"}],"conflict":false},name:'Insect Remover',type:'虫尸去除凝胶',sizes:'—',materials:'车漆 · 塑料 · 玻璃 · 后视镜 · 镀铬 · 铝',
  dilutions:[['虫尸','即用','喷雾壶']],
  steps:['有高压清洗机：均匀喷在表面，停留 30 秒，高压水冲掉虫尸；残留处喷少量在 Comfort Car Wash Pad 上再擦一遍；之后用 Neutral Foam Shampoo 洗车。','手工：均匀喷涂，视温度和表面敏感度停留 30 秒–2 分钟，用浸湿产品的超纤布擦去虫尸，然后冲洗。'],
  notes:["对各类封体和镀膜安全。"],url:MANIAC+'products-professional-cleaning-auto-exterior/prewash/insect-remover/'},
@@ -411,7 +411,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/M-waterless.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/ManiacLine/WATERLESS_2321_NO_1_2.pdf","checkedAt":"2026-11-27","sha256":"369907500bce493d9bd1fccf9339cd4e6031be5116265cf1e601cab599bd828f"},
- id:'M-waterless',brand:'M',category:'wash',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-waterless.pdf","section":9},"evidence":[],"conflict":false},name:'Waterless',type:'无水洗车液',sizes:'1000 ml · 5 L',materials:'车漆 · 镀铬 · 车身外部各表面',
+ id:'M-waterless',brand:'M',category:'rinseless',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-waterless.pdf","section":9},"evidence":[],"conflict":false},name:'Waterless',type:'无水洗车液',sizes:'1000 ml · 5 L',materials:'车漆 · 镀铬 · 车身外部各表面',
  dilutions:[['无水洗','1:5 – 1:15','喷雾壶']],
  steps:['稀释 1:5–1:15。','一次一小块（如一个板块）均匀喷涂。','让产品湿润表面、软化污垢。','超纤布折成四折，第一面朝一个方向擦过，边擦边逐渐抬起带走污垢。','用另一块干净干布收尾。','每一步换用布的干净面。'],
  cautions:['sunOk'],notes:['高温下也可以施工。','不能完全替代传统洗车，尤其是泥浆和结块污垢。','全车建议准备 6–12 块高质量超纤布。'],url:MANIAC+'products-professional-cleaning-auto-exterior/wash/waterless/'},
@@ -437,14 +437,14 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/M-iron-remover.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/ManiacLine/IRON-REMOVER_1859_NO_2.pdf","checkedAt":"2026-11-27","sha256":"676e2dcac25b605fe82c787c5cd8a919a0f503a518c3836b7c1b88363429d5c3"},
- id:'M-iron-remover',brand:'M',category:'deco',ph:{"category":"acid","value":"5.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-iron-remover.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB23-01-0704）：原液弱酸性。","registration":"EB23-01-0704"},{"kind":"resolution","rule":"sds-overrides-category","previousCategory":"neu"}],"conflict":true,"claim":"官方称中性"},name:'Iron Remover',type:'铁粉去除剂',sizes:'1000 ml · 5 L',materials:'钢 / 铝合金 / 喷漆 / 镀铬 / 抛光轮毂 · 车漆 · 玻璃',
+ id:'M-iron-remover',brand:'M',category:'iron',ph:{"category":"acid","value":"5.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-iron-remover.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB23-01-0704）：原液弱酸性。","registration":"EB23-01-0704"},{"kind":"resolution","rule":"sds-overrides-category","previousCategory":"neu"}],"conflict":true,"claim":"官方称中性"},name:'Iron Remover',type:'铁粉去除剂',sizes:'1000 ml · 5 L',materials:'钢 / 铝合金 / 喷漆 / 镀铬 / 抛光轮毂 · 车漆 · 玻璃',
  dilutions:[['轮毂维护（每洗 3 次做一次）（软毛刷）','1:1（最高稀释）','喷雾壶'],['轮毂深度除铁（软毛刷）','原液','喷雾壶'],['车身除铁（距离约 40 cm）','原液','喷雾壶']],
  steps:['阴凉处，确认表面冷却。','轮毂：喷上后停留 3–4 分钟（不要干），变紫说明在溶解铁粉；用刷子清理辐条间和缝隙，彻底冲洗后用超纤布擦干。','车身：洗车擦干后，距离约 40 cm 均匀喷原液，停留 3–5 分钟，彻底冲洗。'],
  notes:['不要用于未涂装或无保护的金属、未喷漆卡钳和摩托车。','上蜡或做保护前必做，以提升附着。'],url:MANIAC+'products-professional-cleaning-auto-exterior/decontamination/iron-remover/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/M-water-spot-mineral-remover.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/ManiacLine/WATER-SPOT-MINERAL-REMOVER_1855_NO_3.pdf","checkedAt":"2026-11-27","sha256":"4eef26d2e08c7f9fc577041e65c92e491500af44c4282c4dc64eb007b911648f"},
- id:'M-water-spot-mineral-remover',brand:'M',category:'deco',ph:{"category":"acid","value":"1","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-water-spot-mineral-remover.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB21-01-1187）：原液酸性。","registration":"EB21-01-1187"}],"conflict":false},name:'Water Spot Mineral Remover',type:'水斑 / 矿物去除剂',sizes:'—',materials:'玻璃 · 车漆 · 镀铬 · 塑料',
+ id:'M-water-spot-mineral-remover',brand:'M',category:'waterspot',ph:{"category":"acid","value":"1","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-water-spot-mineral-remover.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB21-01-1187）：原液酸性。","registration":"EB21-01-1187"}],"conflict":false},name:'Water Spot Mineral Remover',type:'水斑 / 矿物去除剂',sizes:'—',materials:'玻璃 · 车漆 · 镀铬 · 塑料',
  dilutions:[['水斑（超纤施工棉 / 软毛刷）','即用','—']],
  steps:['先完成轮毂轮胎、预洗和香波手洗。','局部斑点：直接施于表面，停留 30 秒，用湿超纤布擦去，再用干布收尾；顽固处最多停留 60 秒，不要干在车身上。','前后挡风玻璃：一次处理一半，充分冲洗。','整车大面积污染：用 Microfiber Pad 均匀涂开，处理完一个区域冲洗后再做下一个；车标、饰条用软毛刷。'],
  notes:['建议用 Exterior Quick Detailer 辅助安全冲洗/擦拭。','不要用于摩托车；注意敏感塑料。'],url:MANIAC+'products-professional-cleaning-auto-exterior/decontamination/water-spot-mineral-remover/'},

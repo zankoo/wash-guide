@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from 'react';
-import { BRAND, CAT_NAME, SDS_SOURCES, SUB_OF, cautionTexts, flowsUsing, imageSrc, phEvidenceNotes, PH_BASIS_LABEL, PH_SOURCE_LABEL, phDisplay, type Product } from '@/data';
+import { BRAND, CAT_NAME, SDS_SOURCES, SUBCATS, SUB_OF, cautionTexts, flowsUsing, imageSrc, phEvidenceNotes, PH_BASIS_LABEL, PH_SOURCE_LABEL, phDisplay, type Product } from '@/data';
 import { DilutionTable } from './dilution-table';
 import { FavButton } from './fav-button';
 import { Notes } from './notes';
@@ -10,6 +10,8 @@ import { ProductImage } from './product-image';
 /** 产品详情：弹出面板和独立页面共用 */
 export function ProductDetail({ p }: { p: Product }) {
   const used = flowsUsing(p.id);
+  const sub = SUB_OF.get(p.id);
+  const multiSub = SUBCATS.filter((s) => s.category === p.category).length > 1;
   return (
     <>
       <div className="sh-head">
@@ -27,7 +29,8 @@ export function ProductDetail({ p }: { p: Product }) {
           <div className="sh-tag">
             <span className={`br ${p.brand}`}>{BRAND[p.brand]}</span>
             <span>
-              {CAT_NAME[p.category]} / {SUB_OF.get(p.id)?.name}
+              {CAT_NAME[p.category]}
+              {multiSub && sub ? ` · ${sub.name}` : ''}
             </span>
           </div>
           <h2 className="sh-name" id={`d-name-${p.id}`}>

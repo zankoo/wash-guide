@@ -30,7 +30,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/F-killer.pdf","source":"car-wash-gr","language":"希腊文","version":"2023-05-12","hosting":"r2","originalUrl":"https://www.car-wash.gr/image/data/MSDS/Hobby/KILLER_193_GR_3.pdf","checkedAt":"2026-11-27","sha256":"67b8653fd55e213a58ca4fc75589a0109be45751f57311809a3edcd0180bcadf"},
- id:'F-killer',brand:'F',category:'pre',ph:{"category":"alk","value":"10","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0785_1.pdf"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB19-01-0428，见韩国官方商城 maframall.com 的安全标示）：弱碱性。","registration":"EB19-01-0428"}],"conflict":false},name:'Killer',type:'即用型虫尸 / 鸟粪去除剂',sizes:'250 ml · 500 ml',materials:'车漆 · 玻璃 · 保险杠 · 大灯',
+ id:'F-killer',brand:'F',category:'bug',ph:{"category":"alk","value":"10","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0785_1.pdf"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB19-01-0428，见韩国官方商城 maframall.com 的安全标示）：弱碱性。","registration":"EB19-01-0428"}],"conflict":false},name:'Killer',type:'即用型虫尸 / 鸟粪去除剂',sizes:'250 ml · 500 ml',materials:'车漆 · 玻璃 · 保险杠 · 大灯',
  dilutions:[['虫尸、鸟粪、树脂斑','即用','喷雾壶']],
  steps:['先冲洗车身，去掉粗大的污垢。','均匀喷在虫尸上，停留约 1 分钟。','用干燥超纤布擦掉（或用海绵 / 手套），再正常洗车。'],
  notes:["不需要刷洗，能溶解已经干掉的虫尸。","对车漆、塑料、玻璃和大灯安全。"],url:MAFRA+'togliere-moscerini-auto-killer/'},
@@ -57,7 +57,7 @@ export const products: Product[] = [
  steps:['按瓶身的稀释说明加水。','像香波一样手洗全车（套装附专用海绵）。','冲洗后擦干。'],
  notes:['凝胶状，官方称保护最长 6 周。','官方建议在黏土除染后用它做「封闭洗车」。'],url:MAFRA+'kit-polish-express/'},
 
-{id:'F-waterless',brand:'F',category:'wash',ph:{"category":"alk","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB24-02-0140，见韩国官方商城 maframall.com 的安全标示）：弱碱性。","registration":"EB24-02-0140"},{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB24-02-0140）：原液弱碱性。","registration":"EB24-02-0140"}],"conflict":false},name:'Waterless',type:'即用型无水洗车（润滑配方）',sizes:'750 ml',materials:'车身外部各表面',
+{id:'F-waterless',brand:'F',category:'rinseless',ph:{"category":"alk","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB24-02-0140，见韩国官方商城 maframall.com 的安全标示）：弱碱性。","registration":"EB24-02-0140"},{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB24-02-0140）：原液弱碱性。","registration":"EB24-02-0140"}],"conflict":false},name:'Waterless',type:'即用型无水洗车（润滑配方）',sizes:'750 ml',materials:'车身外部各表面',
  dilutions:[['无水洗','即用','喷雾壶']],
  steps:['一次处理一小块（例如一块板），均匀喷涂，让产品润湿、软化污垢。','超纤布折成四折，向一个方向擦，污垢擦下时逐渐抬起布面；每次换干净的一面。','清洁完用另一条干净的干超纤布收尾；逐块重复到全车完成。'],
  notes:["只直线擦拭，不要打圈。","按车大小准备 6–10 条超纤布；清洁和收尾时也可以往布上喷一点增加润滑。","有厚泥沙或层层积尘时先正常洗车，以免产生划痕。"],url:MAFRA+'waterless-750ml-lavaggio-a-secco-auto/'},
@@ -77,7 +77,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/F-fallout.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/mafra-fallout-iron-remover/sds.pdf","checkedAt":"2026-11-27","version":"2022","sha256":"5ce17d6fe81cd170ba81bb165bfd4925ec641a15e5de62b1c4af93ca03f042b4"},
- id:'F-fallout',brand:'F',category:'wheel',ph:{"category":"acid","value":"5.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H1112_1.pdf"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB20-01-0464，见韩国官方商城 maframall.com 的安全标示）：弱酸性。品牌官网（意大利）写「无酸、pH 平衡」，与韩国申报不一致。","registration":"EB20-01-0464"}],"conflict":true},name:'Fallout Iron Remover',type:'铁粉去除剂（变紫）',sizes:'500 ml · 1 L',materials:'钢 / 合金 / 镀铬 / 抛光轮毂 · 车漆',
+ id:'F-fallout',brand:'F',category:'iron',ph:{"category":"acid","value":"5.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H1112_1.pdf"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB20-01-0464，见韩国官方商城 maframall.com 的安全标示）：弱酸性。品牌官网（意大利）写「无酸、pH 平衡」，与韩国申报不一致。","registration":"EB20-01-0464"}],"conflict":true},name:'Fallout Iron Remover',type:'铁粉去除剂（变紫）',sizes:'500 ml · 1 L',materials:'钢 / 合金 / 镀铬 / 抛光轮毂 · 车漆',
  dilutions:[['轮毂','即用','喷雾壶'],['车身除铁','即用','喷雾壶']],
  steps:['轮毂：喷上后停留 3–4 分钟，不要让表面干掉；变紫后用刷子刷到辐条缝隙，再用大量清水冲洗，用超纤布擦干。','车身：先洗车擦干；在约 60 cm 外喷涂，逐块、每次半辆车，停留 2–3 分钟变紫后冲洗。'],
  cautions:['hot','ventilate'],notes:['不要接触铸铁刹车卡钳。','有硫磺味。','官方建议约每 3000 km 给轮毂除铁一次；轮毂很脏时先用 Pulitore Cerchi e Gomme 清洁、冲净擦干。'],url:MAFRA+'fallout-iron-remover-1l-decontaminante-rapido-cerchi-e-carrozzeria/'},
@@ -88,36 +88,36 @@ export const products: Product[] = [
  cautions:['hot'],notes:['不要用于阳极氧化铝轮毂；不要接触刹车卡钳。'],url:MAFRA+'kit-regenera-cerchi-trattamento-decontaminante/'},
 
 // ───────────────────────── 除染 ─────────────────────────
-{id:'F-pulismog',brand:'F',category:'deco',name:'Pulismog',type:'液体清洁泥（去油烟 / 锈斑 / 氧化斑）',sizes:'—',materials:'车漆 · 车窗 · 保险杠 · 塑料',
+{id:'F-pulismog',brand:'F',category:'iron',name:'Pulismog',type:'液体清洁泥（去油烟 / 锈斑 / 氧化斑）',sizes:'—',materials:'车漆 · 车窗 · 保险杠 · 塑料',
  dilutions:[['除蜡后整车处理','即用','海绵']],
  steps:['先完成除蜡。','用浸满 Pulismog 原液的海绵像用普通香波一样擦过要处理的部位。','用水冲洗车辆即可，不需要再冲第二遍。'],
  notes:['去除铁路运输或停在钢厂、火车站附近造成的油烟、锈斑和氧化斑，适合新车和二手车。','对车漆颜色呈惰性，不伤保险杠和塑料件（包括环保再生塑料）。'],url:MAFRA+'deceranti-copolimeri-pulismog/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/F-decaflash.pdf","source":"bricocenter","language":"意大利文","hosting":"r2","originalUrl":"https://www.bricocenter.it/prodotti/media/magma_akeneo_connector/media_files/5/a/4/c/5a4c400273f42e7ae5d968ca6bcf9318d826bcc4_H0065_IT_1.pdf","checkedAt":"2026-11-27","version":"2018","sha256":"1533478156c9ac834e037065fad1e7c119a32bbf1055f1ea28103f3aabdfa73a"},
- id:'F-decaflash',brand:'F',category:'deco',ph:{"category":"neu","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB22-02-0034，见韩国官方商城 maframall.com 的安全标示）：中性。","registration":"FB22-02-0034"},{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB22-02-0034）：原液中性。","registration":"FB22-02-0034"}],"conflict":false},name:'Deca Flash',type:'柏油 / 不干胶去除剂',sizes:'250 ml',materials:'车漆 · 玻璃',
+ id:'F-decaflash',brand:'F',category:'tar',ph:{"category":"neu","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB22-02-0034，见韩国官方商城 maframall.com 的安全标示）：中性。","registration":"FB22-02-0034"},{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB22-02-0034）：原液中性。","registration":"FB22-02-0034"}],"conflict":false},name:'Deca Flash',type:'柏油 / 不干胶去除剂',sizes:'250 ml',materials:'车漆 · 玻璃',
  dilutions:[['柏油、不干胶残留','即用','喷雾壶']],
  steps:['喷在柏油或胶痕上，停留几秒。','用干净超纤布擦掉残留。','彻底冲洗，再用另一条干净超纤布擦干。'],
  notes:["也适合去除撕掉车贴后留下的黏胶。"],url:MAFRA+'togliere-adesivi-auto-e-catrame-deca-flash/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/F-resinoff.pdf","source":"gesa","language":"意大利文","hosting":"r2","originalUrl":"https://shop.gruppogesa.it/media/attachment/79712/scheda%20sicurezza.pdf","checkedAt":"2026-11-27","sha256":"6cbc6267e05bf669076c1e9ca6525e6f3465a68cc9942fb9b7496405d46f50a3"},
- id:'F-resinoff',brand:'F',category:'deco',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB22-01-0293，见韩国官方商城 maframall.com 的安全标示）：弱碱性。","registration":"FB22-01-0293"}],"conflict":false},name:'Resin Off',type:'树脂 / 盐渍去除剂',sizes:'250 ml',materials:'车漆 · 车身外部各表面',
+ id:'F-resinoff',brand:'F',category:'tar',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB22-01-0293，见韩国官方商城 maframall.com 的安全标示）：弱碱性。","registration":"FB22-01-0293"}],"conflict":false},name:'Resin Off',type:'树脂 / 盐渍去除剂',sizes:'250 ml',materials:'车漆 · 车身外部各表面',
  dilutions:[['树脂、松脂、盐渍','即用','喷雾壶']],
  steps:['确认表面不热、不在阳光下，喷在树脂上。','停留 1 分钟后用软布擦掉，不要用力搓。','顽固树脂滴重复操作。'],
  notes:["也能去除已经结晶的松树树脂。"],url:MAFRA+'togliere-resina-auto-resin-off/'},
 
-{id:'F-clay-medium',brand:'F',category:'deco',name:'Clay Bar Medium Soft',type:'中软清洁泥（浅色车）',sizes:'100 g',materials:'车漆 · 镀铬 · 合金轮毂',
+{id:'F-clay-medium',brand:'F',category:'acc',name:'Clay Bar Medium Soft',type:'中软清洁泥（浅色车）',sizes:'100 g',materials:'车漆 · 镀铬 · 合金轮毂',
  dilutions:[],
  steps:['分成两块，用手揉成球再压扁。','在阴凉处、车身冷却时，用 Fast Cleaner 充分润滑车身，分小块施工。','轻压滑动，先横向再纵向，均匀处理，不要打圈。','一面脏了翻另一面，两面都脏就揉匀再用；多次后换新。','除染完用 Polish Express 做一次封闭洗车，用 Super Dryer 擦干。'],
  notes:['适合污染较重的浅色车。','可去除工业落尘、交通膜、鸟粪、虫尸、树脂、铁粉、轮毂刹车粉、水泥和酸雨斑。','抛光前做黏土，可以提升抛光效果的持久度和亮度。'],url:MAFRA+'clay-bar-medium-soft-pasta-argilla-decontaminante-auto-chiare/'},
 
-{id:'F-clay-soft',brand:'F',category:'deco',name:'Clay Bar Soft',type:'软质清洁泥（深色车）',sizes:'100 g',materials:'车漆 · 玻璃 · 保险杠 · 塑料 · 合金轮毂',
+{id:'F-clay-soft',brand:'F',category:'acc',name:'Clay Bar Soft',type:'软质清洁泥（深色车）',sizes:'100 g',materials:'车漆 · 玻璃 · 保险杠 · 塑料 · 合金轮毂',
  dilutions:[],
  steps:['分成两块或更多，揉成球后压成圆饼。','在阴凉处、车身冷却时施工，持续用 Fast Cleaner 润滑车身和泥块。','轻轻纵横滑动，直到表面不再粗糙、泥块滑动顺畅。','喷 Fast Cleaner，用超纤布擦掉残留并擦干。'],
  notes:['专为深色和黑色车设计。','可用于任何非多孔表面；车身和轮毂等「较硬」部位建议用不同的泥块，避免硬颗粒划伤车漆。','泥块可重复使用：脏了揉出新的干净面；收纳前润滑后放回原盒。'],url:MAFRA+'clay-bar-soft-pasta-argilla-decontaminante-auto-scure/'},
 
-{id:'F-regenera-body',brand:'F',category:'deco',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0946.pdf"},"evidence":[{"kind":"statement","source":"technical-sheet","text":"pH 数值取自套装内 Fast Cleaner 的厂商技术资料表。"}],"conflict":false},name:'Kit Regénera Carrozzeria',type:'漆面物理除染套装（Fast Cleaner + Clay Bar Soft + 超纤布）',sizes:'套装',materials:'车漆 · 玻璃 · 保险杠 · 塑料 · 合金轮毂',
+{id:'F-regenera-body',brand:'F',category:'waterspot',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0946.pdf"},"evidence":[{"kind":"statement","source":"technical-sheet","text":"pH 数值取自套装内 Fast Cleaner 的厂商技术资料表。"}],"conflict":false},name:'Kit Regénera Carrozzeria',type:'漆面物理除染套装（Fast Cleaner + Clay Bar Soft + 超纤布）',sizes:'套装',materials:'车漆 · 玻璃 · 保险杠 · 塑料 · 合金轮毂',
  dilutions:[],
  steps:['洗车后，把手指伸进薄塑料袋轻摸车漆，感觉粗糙就需要除染。','在室内或阴凉处、车身冷却时施工；把 Clay Bar 分成几块，揉成球再压成圆饼。','持续用 Fast Cleaner 润滑车身和泥块，纵横轻滑，直到表面不再粗糙。','喷 Fast Cleaner，用套装里的 Heavy Work 超纤布擦掉残留并擦干。'],
  notes:['除染前后都要彻底洗车。','完成后表面光滑，可以接着上保护蜡。'],url:MAFRA+'kit-regenera-carrozzeria-trattamento-decontaminante/'},
@@ -236,35 +236,35 @@ export const products: Product[] = [
  notes:['去除新鲜鸟粪、虫尸，也能去除洗车后的水斑和水垢。','留下丝滑抗静电的保护层，减少灰尘附着。','不含硅。'],url:MAFRA+'fast-cleaner-500-ml/'},
 
 // ───────────────────────── 轮胎 / 塑料养护 ─────────────────────────
-{id:'F-nerissimo',brand:'F',category:'trim',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0772_1.pdf"},"evidence":[],"conflict":false},name:'Nerissimo',type:'高浓缩轮胎上光剂（可调光泽）',sizes:'1000 ml',materials:'轮胎',
+{id:'F-nerissimo',brand:'F',category:'tyre',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0772_1.pdf"},"evidence":[],"conflict":false},name:'Nerissimo',type:'高浓缩轮胎上光剂（可调光泽）',sizes:'1000 ml',materials:'轮胎',
  dilutions:[['湿润光泽','原液','—'],['中等光泽','1:1（50 %）','—']],
  steps:['湿润光泽：用海绵把原液涂在轮胎上。','中等光泽：原液加等量水稀释后用海绵涂抹。'],
  notes:['不油腻、不黏手，防止轮胎龟裂和老化。'],url:MAFRA+'nerissimo-gomme-auto/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/F-nouveaunoir-spray.pdf","source":"car-wash-gr","language":"希腊文","version":"2025-03-25","hosting":"r2","originalUrl":"https://www.car-wash.gr/image/data/MSDS/Hobby/NOUVEAU_NOIR_196_GR_4.pdf","checkedAt":"2026-11-27","sha256":"d438d2754a14f8285d39da0ea046f93668fbecb938322a5fabb6a3b197c1dab5"},
- id:'F-nouveaunoir-spray',brand:'F',category:'trim',ph:{"category":"neu","value":"6","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0889_1.pdf"},"evidence":[],"conflict":false},name:'Nouveau Noir（500 ml 喷雾）',type:'即用型轮胎上光喷雾（零售装）',sizes:'500 ml',materials:'轮胎 · 橡胶',
+ id:'F-nouveaunoir-spray',brand:'F',category:'tyre',ph:{"category":"neu","value":"6","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0889_1.pdf"},"evidence":[],"conflict":false},name:'Nouveau Noir（500 ml 喷雾）',type:'即用型轮胎上光喷雾（零售装）',sizes:'500 ml',materials:'轮胎 · 橡胶',
  dilutions:[['轮胎','即用','喷雾壶']],
  steps:['彻底清洁要处理的橡胶或轮胎。','均匀喷在表面上。','用超纤施工块或软毛刷抹匀。'],
  notes:['上光成分来自植物、易生物降解，不含磷酸盐。','防止轮胎龟裂并保持胎侧弹性。','需要稀释使用的专业桶装见 Nouveau Noir。'],url:MAFRA+'pulire-e-lucidare-gomme-nouveau-noir/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/F-extremeblack.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/mafra-extreme-black/sds.pdf","checkedAt":"2026-11-27","version":"2022","sha256":"59ad95556b2f591c8e3aaa556f5ac4fd834c2deae80b31291cd30c537f438274"},
- id:'F-extremeblack',brand:'F',category:'trim',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/F-extremeblack.pdf","section":9},"evidence":[{"kind":"statement","source":"sds","text":"SDS 第 9 节写「混合物不溶于水」，不适用 pH。"}],"conflict":false},name:'Extreme Black',type:'湿润效果轮胎上光喷雾',sizes:'—',materials:'轮胎',
+ id:'F-extremeblack',brand:'F',category:'tyre',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/F-extremeblack.pdf","section":9},"evidence":[{"kind":"statement","source":"sds","text":"SDS 第 9 节写「混合物不溶于水」，不适用 pH。"}],"conflict":false},name:'Extreme Black',type:'湿润效果轮胎上光喷雾',sizes:'—',materials:'轮胎',
  dilutions:[['光亮','即用（喷一圈）','喷雾壶'],['超光亮','即用（喷两圈）','喷雾壶']],
  steps:['直接喷在轮胎上：喷一圈为光亮效果，喷两圈为超光亮效果。','10 分钟后用布擦掉多余。'],
  notes:['避免喷到轮毂上；喷到时在干掉前用干布擦掉。','形成抗静电保护层，抵抗潮湿和灰尘。'],url:MAFRA+'nero-gomme-auto-extreme-black/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/F-fastblack.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/mafra-fast-black/sds.pdf","checkedAt":"2026-11-27","version":"2021","sha256":"76334f74efaab26dbe64eaff5bee83c3aaa18da97ceaa506d85a4dd132b23ec9"},
- id:'F-fastblack',brand:'F',category:'trim',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB22-06-0259）：不适用。","registration":"EB22-06-0259"}],"conflict":false},name:'Fast & Black',type:'抗静电轮胎上光喷雾',sizes:'200 ml · 500 ml',materials:'轮胎 · 橡胶脚垫',
+ id:'F-fastblack',brand:'F',category:'tyre',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB22-06-0259）：不适用。","registration":"EB22-06-0259"}],"conflict":false},name:'Fast & Black',type:'抗静电轮胎上光喷雾',sizes:'200 ml · 500 ml',materials:'轮胎 · 橡胶脚垫',
  dilutions:[['轮胎','即用','喷雾壶']],
  steps:['均匀喷在轮胎上。','让它自然干燥。'],
  notes:["可耐 3 次洗车；不油腻、不黏手，也可用于橡胶脚垫。"],url:MAFRA+'rinnova-nero-gomme-fast-black/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/F-black3.pdf","source":"car-wash-gr","language":"希腊文","version":"2023-05-12","hosting":"r2","originalUrl":"https://www.car-wash.gr/image/data/MSDS/Hobby/BLACK_3_PLUS_945_GR_3.pdf","checkedAt":"2026-11-27","sha256":"b13e38a286f2a57f403e8b6515fb34b84483dd0acd8ffb4ad6f4f40399a744f0"},
- id:'F-black3',brand:'F',category:'trim',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0780_1.pdf"},"evidence":[],"conflict":false},name:'Black 3 Plus',type:'轮胎翻新软化喷雾',sizes:'500 ml',materials:'轮胎 · 橡胶',
+ id:'F-black3',brand:'F',category:'tyre',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://mafra.it/mafra/download/schede-tecniche/H0780_1.pdf"},"evidence":[],"conflict":false},name:'Black 3 Plus',type:'轮胎翻新软化喷雾',sizes:'500 ml',materials:'轮胎 · 橡胶',
  dilutions:[['轮胎胎侧和胎面','即用','喷雾壶']],
  steps:['喷在轮胎上。','用海绵把产品均匀抹遍整个橡胶面。','干透后再开车。'],
  notes:['换季收纳轮胎前使用，可防止龟裂；干爽不油腻。'],url:MAFRA+'nero-gomme-auto-black-3-plus/'},

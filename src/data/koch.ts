@@ -35,28 +35,28 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-green-star.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Green_Star_Art-__291999_291999_0006_EN.pdf","checkedAt":"2026-11-27","sha256":"eca48567e473ab582a332b283cf8198b1eda8d60938dbcb1aaecc92994ab5c6f"},
- id:'K-green-star',brand:'K',category:'pre',ph:{"category":"alk","value":"12.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Green_Star_en.pdf"},"evidence":[],"conflict":false},name:'Green Star',type:'浓缩碱性通用清洁剂（预洗 / APC）',sizes:'1 L · 5 L · 11 kg · 22 kg · 225 kg',materials:'车漆 · 塑料 · 轮毂 · 发动机舱 · 内饰织物 · 阳极氧化铝',
+ id:'K-green-star',brand:'K',category:'apc',ph:{"category":"alk","value":"12.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Green_Star_en.pdf"},"evidence":[],"conflict":false},name:'Green Star',type:'浓缩碱性通用清洁剂（预洗 / APC）',sizes:'1 L · 5 L · 11 kg · 22 kg · 225 kg',materials:'车漆 · 塑料 · 轮毂 · 发动机舱 · 内饰织物 · 阳极氧化铝',
  dilutions:[['车身外部、发动机（视脏污）','1:5 – 1:30','喷雾壶'],['内饰与织物','1:10 – 1:20','喷雾壶'],['镀膜 / 封体施工前预洗（官方）','1:10','喷雾壶'],['VDA A 级最高使用浓度','最浓 1:3（作用 ≤ 5 分钟）','—']],
  steps:['外部和发动机：整面喷涂，短暂作用后用高压水彻底冲洗。','内饰和织物：用湿布或干湿两用吸尘器去除残留。'],
  cautions:['hot','dry'],notes:['不含磷酸盐和溶剂，含缓蚀剂，可保护阳极氧化铝等敏感材料；VDA A 级。','用于喷抽机或地毯清洗机时，官方建议加入 KocEntschäumer 消泡剂。','也可加入 Gsf 溶液做活性泡沫（见 Gsf）。'],url:KOCH+'green_star'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-green-star-96.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Green_Star_96_Art-__308999_308999_0006_EN.pdf","checkedAt":"2026-11-27","sha256":"021570f7ebef412c8df90f13fcc0d5aee2995ea26981b83b91ebcf742bcc6eb6"},
- id:'K-green-star-96',brand:'K',category:'pre',ph:{"category":"alk","value":"12.4","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Green_Star_96_en.pdf"},"evidence":[],"conflict":false},name:'Green Star 96',type:'浓缩碱性通用清洁剂 96（预洗 / APC）',sizes:'11 kg · 22 kg · 225 kg',materials:'轿车 · 房车 · 商用车 · 发动机 · 内饰织物',
+ id:'K-green-star-96',brand:'K',category:'apc',ph:{"category":"alk","value":"12.4","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Green_Star_96_en.pdf"},"evidence":[],"conflict":false},name:'Green Star 96',type:'浓缩碱性通用清洁剂 96（预洗 / APC）',sizes:'11 kg · 22 kg · 225 kg',materials:'轿车 · 房车 · 商用车 · 发动机 · 内饰织物',
  dilutions:[['车身外部、发动机（视脏污）','1:4 – 1:20','喷雾壶'],['内饰与织物','1:7 – 1:15','喷雾壶'],['VDA A 级最高使用浓度','最浓 1:2（作用 ≤ 5 分钟）','—']],
  steps:['外部和发动机：整面喷涂，短暂作用后用高压水彻底冲洗。','内饰和织物：用湿布或干湿两用吸尘器去除残留。'],
  cautions:['hot','dry'],notes:['不含磷酸盐和溶剂，含缓蚀剂，可保护阳极氧化铝等敏感材料；也适合生物法循环水处理设备。','用于喷抽机或地毯清洗机时，官方建议加入 KocEntschäumer 消泡剂。','也可用于车间和工业地面（1:30 – 1:90）。'],url:KOCH+'green_star_96'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-green-star-bmp.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Green_Star_BMP_66999_1.0.0_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"d501744fa83de5c456793460e7a274864dafbd04a6c31d804ffa0f416dff2a4c"},
- id:'K-green-star-bmp',brand:'K',category:'pre',ph:{"category":"alk","value":"9.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Green_Star_BMP_en.pdf"},"evidence":[],"conflict":false},name:'Green Star BMP',type:'弱碱性通用清洁剂（低泡，可做预洗 / 洗发动机）',sizes:'1.05 kg · 11 kg · 21 kg · 225 kg',materials:'轿车 · 房车 · 商用车 · 发动机',
+ id:'K-green-star-bmp',brand:'K',category:'apc',ph:{"category":"alk","value":"9.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Green_Star_BMP_en.pdf"},"evidence":[],"conflict":false},name:'Green Star BMP',type:'弱碱性通用清洁剂（低泡，可做预洗 / 洗发动机）',sizes:'1.05 kg · 11 kg · 21 kg · 225 kg',materials:'轿车 · 房车 · 商用车 · 发动机',
  dilutions:[['车身外部预洗','1:5 – 1:30','喷雾壶'],['发动机','1:3 – 1:10','喷雾壶'],['VDA A 级最高使用浓度','最浓 1:2（作用 ≤ 5 分钟）','—']],
  steps:['按脏污程度稀释后喷涂。','短暂作用（VDA A 级最长 5 分钟）。','用高压水彻底冲洗。'],
  cautions:['hot','dry'],notes:['高浓缩、低泡，不含磷酸盐、溶剂和 NTA；材料兼容性高，含回脂成分和暂时防锈；Daimler 认可。','主要用途是车间、工业和办公室地面（1:40 – 1:300），也可清洗机器和零件。'],url:KOCH+'green_star_bmp'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-insect-dirt-remover.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Insect&Dirt_Remover_Art-__77701999_77701999_0003_EN.pdf","checkedAt":"2026-11-27","sha256":"50cc39689500a8f2d8cff44a41c80580b194b2432a63878a0ad1a8711080c575"},
- id:'K-insect-dirt-remover',brand:'K',category:'pre',ph:{"category":"alk","value":"10","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Insect_Dirt_Remover_en.pdf"},"evidence":[],"conflict":false},name:'Insect & Dirt Remover',type:'碱性去虫尸 / 环境污垢预处理',sizes:'10 kg（另有 Insect & DirtRemover 零售装）',materials:'车身外部各表面 · 发动机舱',
+ id:'K-insect-dirt-remover',brand:'K',category:'bug',ph:{"category":"alk","value":"10","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Insect_Dirt_Remover_en.pdf"},"evidence":[],"conflict":false},name:'Insect & Dirt Remover',type:'碱性去虫尸 / 环境污垢预处理',sizes:'10 kg（另有 Insect & DirtRemover 零售装）',materials:'车身外部各表面 · 发动机舱',
  dilutions:[['虫尸、油污等局部预处理','即用','喷雾壶']],
  steps:['原液直接喷在污染表面。','作用约 1–3 分钟。','需要时用洗车海绵/手套辅助。','彻底冲洗。','再用 NanoMagic Shampoo 手洗，或进洗车房。'],
  cautions:['hot','dry','test'],notes:[],url:KOCH+'insectdirt_remover'},
@@ -155,21 +155,21 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-active-foam.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Active_Foam_282999_1.1.0_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"83701eb1e0d7091f56f06bb3676ca1bbfc954f85f2643f0b11b61d1bdaae4cf8"},
- id:'K-active-foam',brand:'K',category:'wash',ph:{"category":"alk","value":"9.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Active_Foam_en.pdf"},"evidence":[],"conflict":false},name:'Active Foam',type:'高浓缩芳香强力泡沫（檀香味）',sizes:'10 kg · 21 kg · 210 kg',materials:'车身外部各表面',
+ id:'K-active-foam',brand:'K',category:'pre',ph:{"category":"alk","value":"9.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Active_Foam_en.pdf"},"evidence":[],"conflict":false},name:'Active Foam',type:'高浓缩芳香强力泡沫（檀香味）',sizes:'10 kg · 21 kg · 210 kg',materials:'车身外部各表面',
  dilutions:[['手洗','1:300','桶洗'],['洗车设备（计量泵）','原液 – 1:10','—'],['VDA A 级最高使用浓度','1:100','—']],
  steps:['手洗：按 1:300 在水桶中稀释，用洗车手套清洗后冲水。','洗车机 / 自助洗车：原液或稀释至 1:10 后经计量泵投加；建议用量每车泡沫 3–8 ml，香波 1–3 ml。','作用时间最长 5 分钟（VDA A 级），不要让其干在表面。'],
  cautions:['test'],notes:['不含磷酸盐和 NTA，阴离子表面活性剂含量高，泡沫丰富；适用于洗车龙门、洗车房、自助洗车和手洗，可用于生物法循环水处理设备。','黏度较高，用计量泵投加时可能需要先预稀释。','官网未注明适用材质。','另有 Ocean（清新香）、Spring、X-mas 香型（21 kg · 210 kg 等），用法和比例相同。'],url:KOCH+'active_foam'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-rapid-rinseless-wash.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Rapid_Rinseless_Wash_Art-__475999_475999_0006_EN.pdf","checkedAt":"2026-11-27","sha256":"acd7bd7c1473220f01a3c6dfe71f957c6c22cc62a536fd356e208df5b4559640"},
- id:'K-rapid-rinseless-wash',brand:'K',category:'wash',ph:{"category":"acid","value":"4","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Rapid_Rinseless_Wash_en.pdf"},"evidence":[],"conflict":false},name:'Rapid Rinseless Wash',type:'免冲洗洗车浓缩液',sizes:'1 L · 5 L',materials:'车漆 · 玻璃 · 塑料',
+ id:'K-rapid-rinseless-wash',brand:'K',category:'rinseless',ph:{"category":"acid","value":"4","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Rapid_Rinseless_Wash_en.pdf"},"evidence":[],"conflict":false},name:'Rapid Rinseless Wash',type:'免冲洗洗车浓缩液',sizes:'1 L · 5 L',materials:'车漆 · 玻璃 · 塑料',
  dilutions:[['洗车桶','1:250（4 ml / 1 L）','桶洗'],['喷雾壶','1:250','喷雾壶']],
  steps:['在阴凉处、车身冷却且触感干燥时施工；阳光下逐块施工，每块擦干后再进行下一块。','洗车桶法：在 Detailing 桶（需要时加隔砂网）中调配，用洗车海绵或毛巾涂在轻度脏污的车上，再用干净干燥的 Polish & Sealing Towel 带走污垢。','喷雾壶法：按 1:250 装瓶，均匀喷在表面，用干净干燥的 Polish & Sealing Towel 擦去污垢。','必要时换干净毛巾重复。'],
  cautions:['shake','storage'],notes:['只适合轻度脏污车辆；一步清洁、养护、保护，保留已施工的蜡和抛光层。'],url:KOCH+'rapid_rinseless_wash'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-wash-finish.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Wash_&_Finish_317999_2.0.0_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"c5cd0506be3c99ee432e0f0a1797440a6f3daff69a51e3fb6813768a6db774ac"},
- id:'K-wash-finish',brand:'K',category:'wash',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-wash-finish.pdf","section":9},"evidence":[],"conflict":false},name:'Wash & Finish',type:'即用型无水洗车喷剂',sizes:'10 L',materials:'车漆 · 玻璃 · 塑料 · 轮毂',
+ id:'K-wash-finish',brand:'K',category:'rinseless',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-wash-finish.pdf","section":9},"evidence":[],"conflict":false},name:'Wash & Finish',type:'即用型无水洗车喷剂',sizes:'10 L',materials:'车漆 · 玻璃 · 塑料 · 轮毂',
  dilutions:[['轻至中度脏污','即用','喷雾壶']],
  steps:['用喷雾壶均匀喷在待处理部位。','用超纤布擦去污垢。','用第二块超纤布擦亮。','重度脏污重复一次。'],
  cautions:['test'],notes:['一步清洁、养护、封体，留下拒水光泽，保留已有的蜡和抛光层。'],url:KOCH+'wash_finish'},
@@ -249,73 +249,73 @@ export const products: Product[] = [
 // ───────────────────────── 除染 / 去水垢 ─────────────────────────
 {
  sds:{"url":"https://sds.kokoda.fun/K-reactive-rust-remover.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Reactive_Rust_Remover_359999_1.0.0_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"307f101d658ac6d8198af461f6c566c4c9349d887a29ec6837a6563fe08745f0"},
- id:'K-reactive-rust-remover',brand:'K',category:'deco',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Reactive_Rust_Remover_en.pdf"},"evidence":[],"conflict":false},name:'Reactive Rust Remover',type:'无酸除铁粉 / 除锈剂（变紫）',sizes:'500 ml · 11 kg',materials:'车漆 · 玻璃 · 轮毂',
+ id:'K-reactive-rust-remover',brand:'K',category:'iron',ph:{"category":"neu","value":"7.5","basis":"raw","source":{"kind":"technical-sheet","url":"https://www.koch-chemie.com/pdf/datasheet/Reactive_Rust_Remover_en.pdf"},"evidence":[],"conflict":false},name:'Reactive Rust Remover',type:'无酸除铁粉 / 除锈剂（变紫）',sizes:'500 ml · 11 kg',materials:'车漆 · 玻璃 · 轮毂',
  dilutions:[['车漆 / 玻璃 / 轮毂','即用','喷雾壶']],
  steps:['原液喷在表面。','作用约 3–6 分钟，溶解后变为紫色。','需要时用刷子或海绵辅助。','彻底冲洗。'],
  cautions:['hot','dry'],notes:['去除表面锈斑、金属颗粒、烧结刹车粉等无机污染。','抛光铝等敏感表面先在不显眼处测试。'],url:KOCH+'reactive_rust_remover'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-flugrostentferner-bmp.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Flugrostentferner_BMP_Art-__224999_224999_0006_EN.pdf","checkedAt":"2026-11-27","sha256":"4f87ad5bf7530a8a4280beff31ce36c659d8bf51760ae13dc30d60480cb2d16f"},
- id:'K-flugrostentferner-bmp',brand:'K',category:'deco',ph:{"category":"acid","value":"0","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-flugrostentferner-bmp.pdf","section":9},"evidence":[],"conflict":false},name:'Flugrostentferner BMP',type:'高浓缩酸性除锈斑剂',sizes:'12 kg · 23 kg · 250 kg',materials:'耐酸表面：车漆 · 玻璃 · 陶瓷 · 金属',
+ id:'K-flugrostentferner-bmp',brand:'K',category:'iron',ph:{"category":"acid","value":"0","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-flugrostentferner-bmp.pdf","section":9},"evidence":[],"conflict":false},name:'Flugrostentferner BMP',type:'高浓缩酸性除锈斑剂',sizes:'12 kg · 23 kg · 250 kg',materials:'耐酸表面：车漆 · 玻璃 · 陶瓷 · 金属',
  dilutions:[['锈斑 / 水垢 / 刹车颗粒（视脏污）','1:3 – 1:20','喷雾壶']],
  steps:['先冲湿表面。','把稀释液涂满整个已冲湿的区域。','短暂作用。','需要时用刷子或海绵辅助。','用高压水彻底冲洗。'],
  cautions:['hot','dry'],notes:['含缓蚀剂；Daimler 认可。','不要用于敏感的未涂装塑料（可能变色）。'],url:KOCH+'flugrostentferner_bmp'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-teerwaesche-a.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Teerw%C3%A4sche_A_391999_1.0.0_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"d5d73743c2a6533635f82c850fadf2bf7ff88ad054f50f9a3e059fd3c537166c"},
- id:'K-teerwaesche-a',brand:'K',category:'deco',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-teerwaesche-a.pdf","section":9},"evidence":[],"conflict":false},name:'Teerwäsche A',type:'溶剂型柏油 / 沥青清洁剂',sizes:'1 L · 10 L · 20 L',materials:'耐溶剂表面',
+ id:'K-teerwaesche-a',brand:'K',category:'tar',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-teerwaesche-a.pdf","section":9},"evidence":[],"conflict":false},name:'Teerwäsche A',type:'溶剂型柏油 / 沥青清洁剂',sizes:'1 L · 10 L · 20 L',materials:'耐溶剂表面',
  dilutions:[['柏油 / 沥青','即用（干燥表面）','喷雾壶']],
  steps:['原液施用于干燥表面。','短暂作用。','需要时手工辅助。','用高压水冲掉，或用布擦去。'],
  notes:['不含卤代烃；Daimler 认可。官方镀膜施工前处理中推荐用于去柏油。','与乳化型清洁剂一起使用会影响油水分离器；禁止排入下水道。'],url:KOCH+'teerwaesche_a'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-eulex.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Eulex_43999_1.0.1_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"028981a2575255818b974c840eda47742db780d3c99db9e0cd76ad605a2ff1e9"},
- id:'K-eulex',brand:'K',category:'deco',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 CB23-02-0043，已过期）：不适用。","registration":"CB23-02-0043"}],"conflict":false},name:'Eulex',type:'速干型除胶 / 去污剂',sizes:'1 L',materials:'耐溶剂表面：车漆 · 玻璃 · 陶瓷 · 金属',
+ id:'K-eulex',brand:'K',category:'tar',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 CB23-02-0043，已过期）：不适用。","registration":"CB23-02-0043"}],"conflict":false},name:'Eulex',type:'速干型除胶 / 去污剂',sizes:'1 L',materials:'耐溶剂表面：车漆 · 玻璃 · 陶瓷 · 金属',
  dilutions:[['胶痕、树脂、漆雾、墨水、油脂、柏油（超纤布）','即用','—']],
  steps:['用干燥吸水布蘸原液敷在污渍上。','擦除。'],
  cautions:['hot','test'],notes:['快速挥发、无残留，不含卤代烃；Daimler 认可。','不要用于聚碳酸酯、亚克力等塑料（如 PC 大灯）。'],url:KOCH+'eulex'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-eulex-m.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Eulex_M_Art-__264999_264999_0003_EN.pdf","checkedAt":"2026-11-27","sha256":"4187d51569389534fbc43e9158c2663f75541acb1f29fedb373ee85a3ed8c5fe"},
- id:'K-eulex-m',brand:'K',category:'deco',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-eulex-m.pdf","section":9},"evidence":[{"kind":"statement","source":"sds","text":"SDS 第 9 节：混合物不溶于水，pH 不适用。"}],"conflict":false},name:'Eulex M',type:'低气味除胶剂（可用于哑光漆）',sizes:'1 L',materials:'车漆（含哑光漆）· 玻璃 · 陶瓷 · 金属',
+ id:'K-eulex-m',brand:'K',category:'tar',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-eulex-m.pdf","section":9},"evidence":[{"kind":"statement","source":"sds","text":"SDS 第 9 节：混合物不溶于水，pH 不适用。"}],"conflict":false},name:'Eulex M',type:'低气味除胶剂（可用于哑光漆）',sizes:'1 L',materials:'车漆（含哑光漆）· 玻璃 · 陶瓷 · 金属',
  dilutions:[['胶痕、树液、橡胶印','即用','喷雾壶']],
  steps:['哑光漆：原液喷在已冷却的表面。','停留 1–3 分钟。','需要时用软海绵不加压擦拭，避免改变反光或颜色。','用高压水彻底冲洗。','再用 NanoMagic Shampoo 清洗、冲水，不加压小心擦干。','普通车漆和玻璃：松动的残留可直接用布擦去，无需高压水。'],
  cautions:['hot','dry'],notes:['不易燃、挥发慢、低气味，不含卤代烃；Daimler 认可。','不要用于聚碳酸酯、亚克力等塑料。'],url:KOCH+'eulex_m'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-eulex-v.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Eulex_V_364999_1.0.0_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"b66a3f32865035aa41f7da91434f964b02cc7d957d7c630af3b9abf587e30f10"},
- id:'K-eulex-v',brand:'K',category:'deco',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-eulex-v.pdf","section":9},"evidence":[],"conflict":false},name:'Eulex V',type:'低气味除胶剂（大面积撕膜 / 贴纸后）',sizes:'10 L',materials:'耐溶剂表面：原厂固化漆 · 玻璃 · 陶瓷 · 金属',
+ id:'K-eulex-v',brand:'K',category:'tar',ph:{"category":"na","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-eulex-v.pdf","section":9},"evidence":[],"conflict":false},name:'Eulex V',type:'低气味除胶剂（大面积撕膜 / 贴纸后）',sizes:'10 L',materials:'耐溶剂表面：原厂固化漆 · 玻璃 · 陶瓷 · 金属',
  dilutions:[['撕膜 / 贴纸后的胶痕','即用','超纤布']],
  steps:['原液喷在超纤布上。','用沾湿的超纤布擦去胶痕。','残留较多时重复一次。'],
  cautions:['hot','test'],notes:['专门用于撕除大面积车身膜或广告贴纸后的残胶，也能软化树脂和蜡。溶剂特殊，比常见含醋酸酯 / 丙酮的除胶剂气味更低、更温和；VW 认可。'],url:KOCH+'eulex_v'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-orange-power.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Orange_Power_192999_1.0.0_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"3bfe7195bf75ae34915ee44b8ddb8f3f430e8083ec7b430b91cf635850bf3cdd"},
- id:'K-orange-power',brand:'K',category:'deco',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 CA25-02-0003，已过期）：不适用。","registration":"CA25-02-0003"}],"conflict":false},name:'Orange Power',type:'橙油除胶 / 树脂 / 橡胶印',sizes:'1 L · 10 L',materials:'耐溶剂表面：车漆 · 玻璃 · 陶瓷 · 金属',
+ id:'K-orange-power',brand:'K',category:'tar',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 CA25-02-0003，已过期）：不适用。","registration":"CA25-02-0003"}],"conflict":false},name:'Orange Power',type:'橙油除胶 / 树脂 / 橡胶印',sizes:'1 L · 10 L',materials:'耐溶剂表面：车漆 · 玻璃 · 陶瓷 · 金属',
  dilutions:[['胶痕、橡胶、树脂、墨水、柏油、口香糖（超纤布）','即用','—']],
  steps:['用干燥吸水布把原液擦或喷在污渍上。','作用 1–3 分钟。','擦去，或用高压/蒸汽设备冲掉。'],
  cautions:['test'],notes:['天然橙提取物，挥发慢，不含卤代烃，适合去车身贴纸残胶。'],url:KOCH+'orange_power'},
 
-{id:'K-reinigungsknete-blau',brand:'K',category:'deco',name:'Reinigungsknete blau',type:'清洁泥（温和型）',sizes:'1 块',materials:'车漆 · 玻璃等光滑表面',
- dilutions:[['配合 Clay Spray','—','—']],
+{id:'K-reinigungsknete-blau',brand:'K',category:'acc',name:'Reinigungsknete blau',type:'清洁泥（温和型）',sizes:'1 块',materials:'车漆 · 玻璃等光滑表面',
+ dilutions:[],
  steps:['先用合适的产品彻底洗车。','取掌心大小一块捏扁。','在表面喷 Clay Spray。','不加压在表面来回移动，直到表面光滑干净。','把污垢揉进泥块内部，直到泥面重新干净。','可用到泥块几乎被污染颗粒饱和为止。','用后保持湿润，放回盒中保存，防止变干。'],
  notes:['去除树脂、虫尸、锈斑、工业粉尘、漆雾、柏油、水垢斑；用于抛光前或更换雨刮前的深度清洁。','官方 Ceramic Glass 流程建议玻璃用蓝色清洁泥。'],url:KOCH+'reinigungsknete_blau'},
 
-{id:'K-reinigungsknete-rot',brand:'K',category:'deco',name:'Reinigungsknete rot',type:'清洁泥（研磨型）',sizes:'1 块',materials:'车漆 · 玻璃等光滑表面',
- dilutions:[['配合 Clay Spray','—','—']],
+{id:'K-reinigungsknete-rot',brand:'K',category:'acc',name:'Reinigungsknete rot',type:'清洁泥（研磨型）',sizes:'1 块',materials:'车漆 · 玻璃等光滑表面',
+ dilutions:[],
  steps:['用法同蓝色清洁泥：洗车后喷 Clay Spray，不加压移动泥块直至表面光滑。'],
  notes:['研磨力强于蓝色版，污染较重时使用；之后可能需要抛光。'],url:KOCH+'reinigungsknete_rot'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-clay-spray.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Clay_Spray_Art-__368999_368999_0005_EN.pdf","checkedAt":"2026-11-27","sha256":"1d0b77674acd6a1ce1f62a4ab73bcc6a044feca9c7941efd84d0eaf7299ff4ed"},
- id:'K-clay-spray',brand:'K',category:'deco',ph:{"category":"neu","value":"6–8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-clay-spray.pdf","section":9},"evidence":[],"conflict":false},name:'Clay Spray',type:'清洁泥润滑剂（不含硅油）',sizes:'500 ml · 10 L',materials:'车漆 · 玻璃',
+ id:'K-clay-spray',brand:'K',category:'waterspot',ph:{"category":"neu","value":"6–8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-clay-spray.pdf","section":9},"evidence":[],"conflict":false},name:'Clay Spray',type:'清洁泥润滑剂（不含硅油）',sizes:'500 ml · 10 L',materials:'车漆 · 玻璃',
  dilutions:[['清洁泥 / 泥垫润滑','即用','喷雾壶']],
  steps:['原液喷满整个区域。','在湿润表面上用清洁泥或泥垫处理。','用超纤布擦去残留。'],
  notes:['低残留、不留膜，减少过泥划痕，不会溶解泥块或泥垫。'],url:KOCH+'clay_spray'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-spotless-ceramic-finish.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Spotless_Ceramic_Finish_Art-__628999_628999_0003_EN.pdf","checkedAt":"2026-11-27","sha256":"1736cb75182b38a7ef005ae5dbdf98e9f6556a263b994194ed35474ba37a5fc9"},
- id:'K-spotless-ceramic-finish',brand:'K',category:'deco',ph:{"category":"acid","value":"3.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-spotless-ceramic-finish.pdf","section":9},"evidence":[],"conflict":false},name:'Spotless Ceramic Finish',type:'镀膜车水斑 / 水垢去除剂',sizes:'—',materials:'车漆（Koch-Chemie Cb0.01 / C0.02 镀膜）',
+ id:'K-spotless-ceramic-finish',brand:'K',category:'waterspot',ph:{"category":"acid","value":"3.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-spotless-ceramic-finish.pdf","section":9},"evidence":[],"conflict":false},name:'Spotless Ceramic Finish',type:'镀膜车水斑 / 水垢去除剂',sizes:'—',materials:'车漆（Koch-Chemie Cb0.01 / C0.02 镀膜）',
  dilutions:[['新鲜水斑、水垢（超纤布）','即用（喷在超纤布上）','—']],
  steps:['重度脏污先清洁；镀膜车先用 Green Star 预洗。','按说明用 Reactivation Shampoo 洗车，彻底冲洗并彻底擦干。','把 Spotless Ceramic Finish 喷在超纤布上，均匀擦涂，应可见一层薄膜。','视水斑程度停留最多 3 分钟。','用专业超纤布擦亮，必要时再用一块干净干布擦拭。'],
  cautions:['sun','hot','shake','storage'],notes:['官网未写容量，只列货号 Art. 628500 · 628088。','温和去除镀膜表面的水斑和水垢而不伤镀膜，恢复色深、光泽和顺滑。'],url:KOCH+'spotless_ceramic_finish'},
@@ -452,7 +452,7 @@ export const products: Product[] = [
  notes:['耐久最长 12 个月（视维护）；强拒水，耐酸碱清洁剂，抗盐和刹车粉。',...KOCH_CERAMIC_RULES],url:KOCH+'ceramic_rims_cr001'},
 
 {
- id:'K-ceramic-glass-cg001',brand:'K',category:'coat',name:'Ceramic Glass Cg0.01',type:'KCx 无氟玻璃镀膜（2026 新品）',sizes:'—',materials:'车外玻璃',
+ id:'K-ceramic-glass-cg001',brand:'K',category:'glass',name:'Ceramic Glass Cg0.01',type:'KCx 无氟玻璃镀膜（2026 新品）',sizes:'—',materials:'车外玻璃',
  dilutions:[['挡风玻璃等外部玻璃（施工海绵）','即用','—']],
  steps:['用 Glass Cleaner 彻底清洁玻璃，需要时用蓝色清洁泥。','按说明用 Glass Pre Polish 去除被侵蚀的表层。','只在干净、干燥、15–25 °C 的玻璃上施工，先做挡风玻璃的一半。','用 Application Sponge 十字交叉推开，直到形成均匀薄膜。','停留 12 分钟后，用 Polish & Sealing Towel 擦亮；已干残留可再加少量镀膜溶解后擦掉。','24 小时内不要扰动，完全固化需 5 天。','日常养护用醇基玻璃清洁剂。'],
  notes:['不含氟（PFAS-free），提升雨天视线、减少雨刮使用。','截至 2026-10 官网尚无独立产品页，资料取自官方 ExpertBlog；Glass Pre Polish 未收录。'],url:KOCH_BLOG_KCX},
@@ -571,7 +571,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/K-kcu-reifenschaum.pdf","source":"koch","language":"英文","hosting":"r2","originalUrl":"https://media.koch-chemie.com/pdf/SDBL/Kcu-Reifenschaum_196612_1.0.1_IE_EN.pdf","checkedAt":"2026-11-27","sha256":"b523ffba9f1b9500bd7c78d0d53fe770648d6ab6f63375f6f4cdc1b9ec31ffdc"},
- id:'K-kcu-reifenschaum',brand:'K',category:'trim',ph:{"category":"alk","value":"10","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-kcu-reifenschaum.pdf","section":9},"evidence":[],"conflict":false},name:'Kcu-Reifenschaum',type:'轮胎养护泡沫（喷罐）',sizes:'600 ml 喷罐',materials:'轮胎侧壁',
+ id:'K-kcu-reifenschaum',brand:'K',category:'tyre',ph:{"category":"alk","value":"10","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/K-kcu-reifenschaum.pdf","section":9},"evidence":[],"conflict":false},name:'Kcu-Reifenschaum',type:'轮胎养护泡沫（喷罐）',sizes:'600 ml 喷罐',materials:'轮胎侧壁',
  dilutions:[['轮胎侧壁','即用','—']],
  steps:['先把轮胎上的污垢全部清除。','用前充分摇匀喷罐。','距离约 20 cm 喷满整个胎侧。','等泡沫开始消退。','需要时用布揉开。'],
  notes:['一步清洁、养护、保护，留下持久光泽。','不要用于轮毂、胎面以及摩托车和自行车轮胎。'],url:KOCH+'kcu_reifenschaum'},
@@ -710,8 +710,8 @@ export const products: Product[] = [
  steps:['用超纤布蘸取施用。','轻拍（不要揉搓）让污渍松动。','用干燥吸水布轻拍吸走。','重度污渍重复。','最后用合适的清洁剂（如 Pol Star）整面清洁。'],
  cautions:['test'],notes:['不含卤代烃，橙香。','不要用于人造革和塑料。'],url:KOCH+'tinten_kuli_ex'},
 
-{id:'K-schmutzradierer',brand:'K',category:'int',name:'Schmutzradierer 5er Pack',type:'魔术去污海绵（硬表面）',sizes:'5 块装',materials:'硬表面',
- dilutions:[['硬表面顽固污渍','用水润湿，不加清洁剂','—']],
+{id:'K-schmutzradierer',brand:'K',category:'acc',name:'Schmutzradierer 5er Pack',type:'魔术去污海绵（硬表面）',sizes:'5 块装',materials:'硬表面',
+ dilutions:[],
  steps:['使用前润湿。','脏了冲洗后可继续用；重度污垢勤换。','切勿与清洁剂同时使用。'],
  notes:['去除橡胶印、圆珠笔、茶渍咖啡渍、油脂、口香糖和柏油。','先在不显眼处测试：漆面有发哑风险，皮革有变色风险。'],url:KOCH+'schmutzradierer_5er_pack'},
 

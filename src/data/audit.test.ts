@@ -9,11 +9,11 @@ const product = (id: string, overrides: Partial<Product> = {}): Product => ({
 });
 
 describe('目录资料报告', () => {
-  it('配件排除，但套装与洗车泥不被误判为配件', () => {
+  it('配件排除，但套装与非配件类别产品不被误判为配件', () => {
     const report = auditCatalog([
       product('accessory', { category: 'acc' }),
       product('kit', { name: 'Coating Kit', category: 'coat' }),
-      product('clay', { name: 'Clay Bar', category: 'deco' }),
+      product('clay', { name: 'Clay Kit', category: 'waterspot' }),
     ]);
     expect(report.scope).toEqual({ total: 3, excludedAccessories: 1, included: 2 });
     expect(report.sds.missing.map((p) => p.id)).toEqual(['clay', 'kit']);

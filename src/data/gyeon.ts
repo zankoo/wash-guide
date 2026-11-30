@@ -28,7 +28,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-buggrime.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/lw37b8kkwsb1jzigafag0/GYEON-Q2M-Bug-Grime_M-en_7-2.pdf?rlkey=i3h8uudai0eektoesesrtwncp&raw=1","checkedAt":"2026-11-27","version":"v7.2","sha256":"106c0d01577c3ad8554be4e319ba58849da9a2004b081d518b2172155bd115e4"},
- id:'G-buggrime',brand:'G',category:'pre',ph:{"category":"alk","value":"11","basis":"raw","source":{"kind":"product-page","url":"https://gyeon.co/product/buggrime/"},"evidence":[],"conflict":false},name:'Q²M Bug&Grime',type:'即用型虫尸 / 路面油污预洗',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 镀膜车 · 车身外部各表面',
+ id:'G-buggrime',brand:'G',category:'bug',ph:{"category":"alk","value":"11","basis":"raw","source":{"kind":"product-page","url":"https://gyeon.co/product/buggrime/"},"evidence":[],"conflict":false},name:'Q²M Bug&Grime',type:'即用型虫尸 / 路面油污预洗',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 镀膜车 · 车身外部各表面',
  dilutions:[['虫尸、路面污垢','即用','喷雾壶']],
  steps:['喷在虫尸或油污区域。','短暂停留，不要干掉。','用高压水彻底冲洗。','污染严重时重复，或轻轻刷洗。','接着正常洗车。'],
  notes:['已蚀入清漆层的虫尸痕迹无法去除。','镀膜车可用，但过量使用可能影响镀膜的疏水性。','用量约 80–150 ml / 车。'],url:GYEON+'buggrime/'},
@@ -64,7 +64,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-ecowash.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/ywjjls2y4uf5vhwgrqhft/GYEON-Q2M-ECO-Wash_M-en_1-1.pdf?rlkey=u9jw3t0odmqtx83341wzpmx0g&raw=1","checkedAt":"2026-11-27","version":"v1.1","sha256":"67614bd15aef504c62641edda019a380b16648d8d7833690c5f5c305b09f1dae"},
- id:'G-ecowash',brand:'G',category:'wash',ph:{"category":"neu","value":"7–9","basis":"raw","source":{"kind":"product-page","url":"https://gyeon.co/product/ecowash/"},"evidence":[],"conflict":false},name:'Q²M EcoWash',type:'无水洗 / 免冲洗 / 擦干辅助三用（含 SiO₂）',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 镀膜车',
+ id:'G-ecowash',brand:'G',category:'rinseless',ph:{"category":"neu","value":"7–9","basis":"raw","source":{"kind":"product-page","url":"https://gyeon.co/product/ecowash/"},"evidence":[],"conflict":false},name:'Q²M EcoWash',type:'无水洗 / 免冲洗 / 擦干辅助三用（含 SiO₂）',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 镀膜车',
  dilutions:[['无水洗（喷雾）','1:10 – 1:15','喷雾壶'],['免冲洗（水桶）','1:150 – 1:256','桶洗'],['擦干辅助','1:20','喷雾壶']],
  steps:['按用途选择比例稀释。','把稀释液喷在车身或毛巾上。','用干净的超纤毛巾轻轻擦拭。','勤翻毛巾，避免拖着脏污擦。','当擦干辅助时轻轻抛干。'],
  notes:['适合没有自来水或不允许冲水的地方。','擦拭时带来润滑和轻微疏水；镀膜车可用。'],url:GYEON+'ecowash/'},
@@ -87,39 +87,39 @@ export const products: Product[] = [
 // ───────────────────────── 除染 / 去水垢 ─────────────────────────
 {
  sds:{"url":"https://sds.kokoda.fun/G-iron.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/g0whhwqo1hyumrdhosne1/GYEON-Q2M-Iron_M-en_5-1.pdf?rlkey=n4uuuyjudi9im36dn54lnzl1z&raw=1","checkedAt":"2026-11-27","version":"v5.1","sha256":"c75844c3b508137c6bbd48ce37cafd151eb136f57d37b78f04a86a98ffa85c86"},
- id:'G-iron',brand:'G',category:'deco',ph:{"category":"neu","value":"8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-iron.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB23-01-1036）：原液中性。","registration":"HB23-01-1036"}],"conflict":false},name:'Q²M Iron REDEFINED',type:'中性铁粉去除剂（低气味）',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 轮毂 · 车身外部各表面',
+ id:'G-iron',brand:'G',category:'iron',ph:{"category":"neu","value":"8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-iron.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB23-01-1036）：原液中性。","registration":"HB23-01-1036"}],"conflict":false},name:'Q²M Iron REDEFINED',type:'中性铁粉去除剂（低气味）',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 轮毂 · 车身外部各表面',
  dilutions:[['车漆、轮毂','即用','喷雾壶']],
  steps:['喷在冷却的表面上。','停留，让它与铁粉反应。','需要时轻轻揉开。','用水彻底冲洗。','不要让它干在表面上。'],
  notes:["去除刹车粉、铁路粉尘等铁质污染。","敏感表面也可用。","用量约 150 ml / 车。"],url:GYEON+'iron-redefined/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-tar.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/5tlc7z5b3zodwix0e6dxc/GYEON-Q2M-Tar_M-en_4-2.pdf?rlkey=wlm1wtmekjnw0dzh5iqxdg2q7&raw=1","checkedAt":"2026-11-27","version":"v4.2","sha256":"9efda13d6b6c55ab208c16c72dd6b550bc13c744cc19bb87242aaf5fc6a26043"},
- id:'G-tar',brand:'G',category:'deco',ph:{"category":"acid","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GB25-02-0020）：原液弱酸性；品牌官网写 pH 中性。","registration":"GB25-02-0020"}],"conflict":false},name:'Q²M Tar REDEFINED',type:'柏油 / 有机沉积去除剂（低 VOC）',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 玻璃 · 塑料饰条（喷漆或未喷漆） · 镀膜车',
+ id:'G-tar',brand:'G',category:'tar',ph:{"category":"acid","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 GB25-02-0020）：原液弱酸性；品牌官网写 pH 中性。","registration":"GB25-02-0020"}],"conflict":false},name:'Q²M Tar REDEFINED',type:'柏油 / 有机沉积去除剂（低 VOC）',sizes:'500 ml · 1 L · 4 L',materials:'车漆 · 玻璃 · 塑料饰条（喷漆或未喷漆） · 镀膜车',
  dilutions:[['局部柏油','即用','喷雾壶']],
  steps:['施于有柏油的区域。','停留，让它溶解柏油和残留。','擦掉或冲掉松动的污染。','污染重时重复。','需要时继续下一步除染。'],
  notes:["很多情况下可减少黏土的使用，但重度污染仍需黏土。","用量约 100 ml / 车。"],url:GYEON+'tar-redefined/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-waterspot.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/a3zizew8djaegy8czhs3f/GYEON-Q2M-WaterSpot_M-en_6-2.pdf?rlkey=dy0208q8lzsa592ctas6lmdec&raw=1","checkedAt":"2026-11-27","version":"v6.2","sha256":"2130b9ddd0892a0de85d28485d14f3196d26a1cdf499fefd1b6320dcf46bd94e"},
- id:'G-waterspot',brand:'G',category:'deco',ph:{"category":"acid","value":"5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-waterspot.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB22-01-0751）：原液弱酸性。","registration":"HB22-01-0751"}],"conflict":false},name:'Q²M WaterSpot',type:'酸性水斑 / 矿物沉积去除剂',sizes:'500 ml · 1 L',materials:'车漆',
+ id:'G-waterspot',brand:'G',category:'waterspot',ph:{"category":"acid","value":"5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-waterspot.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB22-01-0751）：原液弱酸性。","registration":"HB22-01-0751"}],"conflict":false},name:'Q²M WaterSpot',type:'酸性水斑 / 矿物沉积去除剂',sizes:'500 ml · 1 L',materials:'车漆',
  dilutions:[['水斑区域（超纤布）','即用','—']],
  steps:['先用中性香波洗车并擦干。','把 WaterSpot 喷在漆面或超纤布上。','轻轻擦拭水斑区域。','水斑严重时重复。','之后用水冲洗，或用 Q²M Prep 擦拭。'],
  notes:['多数情况下不用抛光即可去除水斑，通常也不必重新镀膜。','不要用于新做的镀膜上，可能永久降低镀膜性能；对已有镀膜是否安全取决于镀膜种类。','用量约 15 ml / 板块（喷 1–2 下）。'],url:GYEON+'waterspot/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-claylube.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/ptbcl805rh7otrdwurx5y/GYEON-Q2M-ClayLube_M-en_5-1.pdf?rlkey=apgm6ehd3i03vkby6nmd8wd2z&raw=1","checkedAt":"2026-11-27","version":"v5.1","sha256":"764f671c9aa37b7c71364bc47b2e2da32726b5012e7f4d0fc41e82f2e7459490"},
- id:'G-claylube',brand:'G',category:'deco',ph:{"category":"neu","value":"8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-claylube.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB20-01-1288）：原液中性。","registration":"HB20-01-1288"}],"conflict":false},name:'Q²M ClayLube REDEFINED',type:'浓缩黏土润滑液',sizes:'500 ml',materials:'车漆 · 车身外部各表面',
+ id:'G-claylube',brand:'G',category:'waterspot',ph:{"category":"neu","value":"8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-claylube.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB20-01-1288）：原液中性。","registration":"HB20-01-1288"}],"conflict":false},name:'Q²M ClayLube REDEFINED',type:'浓缩黏土润滑液',sizes:'500 ml',materials:'车漆 · 车身外部各表面',
  dilutions:[['黏土润滑液','原液 – 1:25','喷雾壶']],
  steps:['按需要稀释（最高 1:25）或直接用原液。','大量喷在要过黏土的表面。','让黏土轻轻滑过润滑区域。','全程保持充分润滑。','完成后擦掉残留。'],
  notes:["适用于黏土块、黏土布和黏土盘。","不会在车漆或饰条上留印。"],url:GYEON+'claylube-redefined/'},
 
-{id:'G-clay',brand:'G',category:'deco',name:'Q²M Clay Bars',type:'黏土（Mild EVO 温和 / Coarse EVO 强力）',sizes:'100 g',materials:'车漆',dilutions:[],
+{id:'G-clay',brand:'G',category:'acc',name:'Q²M Clay Bars',type:'黏土（Mild EVO 温和 / Coarse EVO 强力）',sizes:'100 g',materials:'车漆',dilutions:[],
  steps:['先彻底洗车。','用 Q²M ClayLube REDEFINED 润滑表面。','不加压地让黏土滑过漆面。','经常检查并揉捏黏土。','完成后擦干净表面。'],
  notes:['Clay Mild 用于日常维护，所有漆面（包括软漆）都安全；Clay Coarse 用于重度污染，可能产生轻微雾痕，建议在抛光前使用。','只耐 Q²M Iron，不能与柏油去除剂一起使用。','用量约 20 g / 车。'],url:GYEON+'clay/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-ppf-renew.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/6hqn486mkuf1uy4mrlsdr/GYEON-Q2M-PPF-Renew_M-en_3-2.pdf?rlkey=onhmkpjml8w2js1gctqkwazh4&st=eastq7dk&dl=1","checkedAt":"2026-11-27","version":"v3.2","sha256":"056965c9f83dd397c624d1d4443a6b159ea30de8e21d0bf92cde3776a830521f"},
- id:'G-ppf-renew',brand:'G',category:'deco',ph:{"category":"alk","value":"8.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-ppf-renew.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB26-06-0004）：不适用。","registration":"FB26-06-0004"},{"kind":"resolution","rule":"sds-overrides-na"}],"conflict":true},name:'Q²M PPF Renew',type:'PPF 深层清洁翻新膏（含轻微研磨颗粒与 SiO₂）',sizes:'120 ml · 1 L',materials:'PPF（含自修复膜）',
+ id:'G-ppf-renew',brand:'G',category:'waterspot',ph:{"category":"alk","value":"8.5","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-ppf-renew.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB26-06-0004）：不适用。","registration":"FB26-06-0004"},{"kind":"resolution","rule":"sds-overrides-na"}],"conflict":true},name:'Q²M PPF Renew',type:'PPF 深层清洁翻新膏（含轻微研磨颗粒与 SiO₂）',sizes:'120 ml · 1 L',materials:'PPF（含自修复膜）',
  dilutions:[['手工或机器（施工棉 / 抛光盘）','即用','—']],
  steps:['先洗车并擦干。','取少量在施工棉或抛光盘上。','手工或机器轻压施工。','用干净超纤布擦掉残留。','严重区域可重复。'],
  notes:["去除 PPF 发雾、氧化和嵌入膜孔的污垢，恢复通透和光泽，并留下 UV 与化学防护。","不含填充物和硅油。","用量约 60 ml / 车。官方 PPF EVO 说明书：PPF 有划痕、氧化或污染时，镀膜前先用它处理。"],url:GYEON+'ppf-renew/'},
@@ -255,14 +255,14 @@ export const products: Product[] = [
  steps:['抛光后用 Q²M Degrease Tabs 加热水洗车，确认表面干净。','表面须无油且完全干燥：用 Q²M Prep 脱脂，等 15 分钟。','离开车身，把镀膜喷在随附的超纤布上。','擦到选定表面上，再擦到完全光亮。','分小区域施工，避免条纹。'],
  notes:['用于每年或每半年一次的镀膜维护：只在底层镀膜性能下降、并已完全除染后使用。','可让 INFINITE 镀膜恢复光泽和疏水，不改变原有外观；也可作无需 INFINITE 质保项目的入门保护。','有效成分比 CanCoat EVO 高，擦除更轻松。'],url:GYEON+'cancoat-pro-evo/'},
 
-{id:'G-view-evo',brand:'G',category:'coat',name:'Q² View EVO',type:'前挡玻璃镀膜套装（Repel EVO + GlassPolish，最长 24 个月）',sizes:'20 ml 套装',materials:'前挡 · 车外玻璃',
+{id:'G-view-evo',brand:'G',category:'glass',name:'Q² View EVO',type:'前挡玻璃镀膜套装（Repel EVO + GlassPolish，最长 24 个月）',sizes:'20 ml 套装',materials:'前挡 · 车外玻璃',
  dilutions:[['镀膜（施工块）','即用','—']],
  steps:['用 Q²M Glass 清洁玻璃。','用随附施工块手工，或用抛光机配 Q²M Polish Pad 施工 Q²M GlassPolish，小区域操作到只剩薄薄一层残留。','用干净湿布擦掉残留，等表面完全干透。','把 Q² Repel EVO 倒在施工块上，小区域画圈大量涂抹；第一层不擦，晾 15 分钟后上第二层。','15 分钟后用湿的 Q²M BaldWipe EVO 擦掉残留，需要时重复。','想要更耐久，可在雨刷片上抹少量，或换新雨刷；施工后几小时内不要沾水。'],
  notes:['一瓶 20 ml 可做一块前挡和两扇侧窗。','车速约 50 km/h 起开始明显驱水；完全耐酒精，可正常用雨刷和玻璃水。','维护用普通玻璃清洁剂，避免用研磨性擦片。'],url:GYEON+'view-evo/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-antifog.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/ocsyfkhnnfvmcfzibrjph/GYEON-Q2-AntiFog_M-en_4-1.pdf?rlkey=lgccsaudeqbl7x01xc4yrk6le&raw=1","checkedAt":"2026-11-27","version":"v4.1","sha256":"c22488737542d31af96aacec4d46dd132fe9c5b2fec9a30010afc3870e828f7e"},
- id:'G-antifog',brand:'G',category:'coat',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-antifog.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB23-07-0290）：不适用。","registration":"HB23-07-0290"},{"kind":"resolution","rule":"sds-overrides-na"}],"conflict":true},name:'Q² AntiFog',type:'内侧玻璃防雾镀膜（2 个月以上）',sizes:'120 ml',materials:'玻璃（车内侧）',
+ id:'G-antifog',brand:'G',category:'glass',ph:{"category":"neu","value":"7","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-antifog.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB23-07-0290）：不适用。","registration":"HB23-07-0290"},{"kind":"resolution","rule":"sds-overrides-na"}],"conflict":true},name:'Q² AntiFog',type:'内侧玻璃防雾镀膜（2 个月以上）',sizes:'120 ml',materials:'玻璃（车内侧）',
  dilutions:[['镀膜（麂皮施工块）','即用','—']],
  steps:['用 Q²M Glass 把玻璃清洁干净，建议再用 Q²M Prep 脱脂。','取少量在麂皮施工块上，抹到玻璃上。','交叉纹路涂抹，直到只剩几乎看不见的雾面。','2–5 分钟后用柔软超纤布擦净。'],
  notes:["全车用量约 15 ml，一瓶可做多台车或用过不止一个冬季。","全年有起雾的情况都适用。"],url:GYEON+'antifog/'},
@@ -376,14 +376,14 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-tire-express.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/6237r7d1a5xp51eh17fkt/GYEON-Q2M-TireExpress_M-en_4-1.pdf?rlkey=9z6yud7idzl16m0wwee73a2ox&raw=1","checkedAt":"2026-11-27","version":"v4.1","sha256":"a531a0f1d3060b80d4c2bbfedd36b19ec310883a80135b92acdf0fec03316512"},
- id:'G-tire-express',brand:'G',category:'trim',ph:{"category":"neu","value":"8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-tire-express.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB20-06-0391）：不适用。","registration":"HB20-06-0391"},{"kind":"resolution","rule":"sds-overrides-na"}],"conflict":true},name:'Q²M Tire Express',type:'水性日常轮胎上光（自然哑光）',sizes:'500 ml · 1 L · 4 L',materials:'轮胎 · 橡胶',
+ id:'G-tire-express',brand:'G',category:'tyre',ph:{"category":"neu","value":"8","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/G-tire-express.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB20-06-0391）：不适用。","registration":"HB20-06-0391"},{"kind":"resolution","rule":"sds-overrides-na"}],"conflict":true},name:'Q²M Tire Express',type:'水性日常轮胎上光（自然哑光）',sizes:'500 ml · 1 L · 4 L',materials:'轮胎 · 橡胶',
  dilutions:[['涂抹（轮胎海绵 / 刷子）','即用','—']],
  steps:['在干净的轮胎上施工。','用轮胎海绵或刷子均匀抹开。','让产品在表面流平。','需要时擦掉多余产品。','等轮胎干了再开车。'],
  notes:["干胎、湿胎都可施工。","自然哑光效果，可维持 2 次洗车以上。","用量约 10–15 ml / 4 条轮胎。"],url:GYEON+'tire-express/'},
 
 {
  sds:{"url":"https://sds.kokoda.fun/G-tire.pdf","source":"gyeon","language":"英文","hosting":"r2","originalUrl":"https://www.dropbox.com/scl/fi/3hemkrqorx0nxu47sr6xm/GYEON-Q2-Tire_M-en_3-4.pdf?rlkey=s3eh6p3tnvwgg6r9qkwpwwz56&raw=1","checkedAt":"2026-11-27","version":"v3.4","sha256":"46bff1dc0f6ea0fb8e6ce383bb0e539fa48a16dc65efd4fb1ff0f1befacd8144"},
- id:'G-tire',brand:'G',category:'trim',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HA21-07-1240）：不适用。","registration":"HA21-07-1240"}],"conflict":false},name:'Q² Tire',type:'SiO₂ 轮胎封体（光泽可调，5 次洗车以上）',sizes:'500 ml',materials:'轮胎 · 橡胶',
+ id:'G-tire',brand:'G',category:'tyre',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HA21-07-1240）：不适用。","registration":"HA21-07-1240"}],"conflict":false},name:'Q² Tire',type:'SiO₂ 轮胎封体（光泽可调，5 次洗车以上）',sizes:'500 ml',materials:'轮胎 · 橡胶',
  dilutions:[['涂抹（轮胎海绵）','即用','—']],
  steps:['用 Q²M Tire Cleaner 彻底清洁轮胎，去除旧轮胎油和污染。','确认轮胎完全干燥。','用轮胎海绵均匀涂抹。','让产品与橡胶结合。','需要时擦掉多余产品，等它固化再开车。'],
  notes:["薄涂为自然缎面，多涂一些光泽更深。","正确施工不会甩胎油；按里程约可维持 6 次洗车。","用量约 10–15 ml / 4 条轮胎。"],url:GYEON+'tire/'},
