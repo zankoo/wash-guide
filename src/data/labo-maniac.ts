@@ -69,7 +69,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/L-purifica.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/_PURIFICA_2127_NO_1.pdf","checkedAt":"2026-11-27","sha256":"70154ce2e331212dcaf61724dd5fb2e5c2154c73d2a99f385c34b76eeb3f5ce3"},
- id:'L-purifica',brand:'L',category:'wash',ph:{"category":"acid","value":"2.1","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/L-purifica.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB19-01-0316，已过期）：原液酸性。","registration":"EB19-01-0316"}],"conflict":false},name:'PURÌFICA（升级配方）',type:'酸性除染香波',sizes:'1000 ml · 4.5 L',materials:'车漆 · 塑料 · 铝 · 玻璃 · PPF · 轮毂 · 哑光漆 · 改色膜',
+ id:'L-purifica',brand:'L',category:'pre',ph:{"category":"acid","value":"2.1","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/L-purifica.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 EB19-01-0316，已过期）：原液酸性。","registration":"EB19-01-0316"}],"conflict":false},name:'PURÌFICA（升级配方）',type:'酸性除染香波',sizes:'1000 ml · 4.5 L',materials:'车漆 · 塑料 · 铝 · 玻璃 · PPF · 轮毂 · 哑光漆 · 改色膜',
  dilutions:[['水桶','1:100 – 1:400','桶洗'],['PA壶','1:5 – 1:10','PA壶'],['喷雾器','1:100 – 1:200','喷雾壶'],['pH ≈ 5（维护洗）','1:400','—'],['pH < 4','1:200 – 1:330','—'],['pH < 3（强效）','1:100 – 1:200','—']],
  steps:['可作手洗香波（水桶），也可作 PA壶/喷雾壶预洗。','按需要的强度选择比例：比例越浓 pH 越低、去水垢越强。'],
  notes:["溶解并封闭水垢和矿物沉积，去除让车漆发闷的钙质薄膜（黑车尤其明显）。","可恢复镀膜和封体的性能；不含蜡和封体成分。保持 VDA 认证。","官网未给出分步说明。"],url:LABO+'purifica-shampoo-revitalize-post-coated-car-water-spot-remover/'},
@@ -404,7 +404,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/M-descale-foam-shampoo.pdf","source":"bilnerden","language":"挪威文","hosting":"r2","originalUrl":"https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/ManiacLine/DESCALE-FOAM-SHAMPOO_2386_NO_1.pdf","checkedAt":"2026-11-27","sha256":"5cea37eed9c2e75604e23d62975a8a003f4c4fec8a3e14e799e63668a9197744"},
- id:'M-descale-foam-shampoo',brand:'M',category:'wash',ph:{"category":"acid","value":"< 2","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-descale-foam-shampoo.pdf","section":9},"evidence":[],"conflict":false},name:'Descale Foam Shampoo',type:'酸性去水垢泡沫香波（2 合 1）',sizes:'1000 ml · 5 L',materials:'车漆 · 塑料 · 镀铬 · 轮毂',
+ id:'M-descale-foam-shampoo',brand:'M',category:'pre',ph:{"category":"acid","value":"< 2","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/M-descale-foam-shampoo.pdf","section":9},"evidence":[],"conflict":false},name:'Descale Foam Shampoo',type:'酸性去水垢泡沫香波（2 合 1）',sizes:'1000 ml · 5 L',materials:'车漆 · 塑料 · 镀铬 · 轮毂',
  dilutions:[['水桶手洗','3–5 瓶盖 / 5 L 水','桶洗'],['PA壶：普通污垢','1:10','PA壶'],['PA壶：顽固污垢','1:5','PA壶'],['Nebula Foam 2.0（橙色喷嘴）','1 瓶盖 / 1 L 水','喷雾壶'],['增加润滑 / 沙尘雨斑','1–3 瓶盖 / 1 桶水','桶洗'],['轮毂维护、车身下部水垢','1:10','喷雾壶']],
  steps:['很脏时先用 Foam Gun Prewash 做碱性预洗。','Pillow Foam（泡沫垫）技术：泡沫喷满车身，不冲洗。','水桶按污染程度加 3–5 瓶盖，用 Double Face 手套或 Comfort Car Wash Pad 直接在泡沫上清洗。','彻底冲洗，用 Super Dryer 擦干。','轮毂维护：先用 Wheel & Tyre Cleaner 深度清洁，再喷 1:10 稀释液，停留几秒后彻底冲洗。'],
  notes:['日常维护洗可与 Neutral Foam Shampoo 交替使用。','抛光或上蜡/封体前，可在 Iron Remover 除铁之后使用。'],url:MANIAC+'products-professional-cleaning-auto-exterior/wash/descale-foam-shampoo/'},

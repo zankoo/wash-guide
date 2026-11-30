@@ -13,12 +13,12 @@ export const SUBCATS: Subcategory[] = [
   // ── 预洗
   { id: 'pre-alk', category: 'pre', name: '碱性预洗 / TFR', ids: ['L-primus', 'M-foam-gun-prewash', 'C-lift', 'G-foam', 'K-vorreiniger-b', 'K-super-foam-fruit-bowl', 'K-super-foam', 'K-super-foam-nta-frei', 'K-active-foam', 'K-prewash-a', 'K-prewash-b', 'K-prewash-express', 'K-prefoam-efficient', 'L-libera', 'L-initio', 'F-supermafrasol-evo', 'F-supermafrasol', 'F-idrowash', 'P-frostbite'] },
   { id: 'pre-neu', category: 'pre', name: '中性预洗', ids: ['L-neve', 'K-gsf'] },
-  { id: 'pre-acid', category: 'pre', name: '酸性预洗', ids: ['B-a55'] },
+  { id: 'pre-acid', category: 'pre', name: '酸性预洗', ids: ['L-purifica', 'M-descale-foam-shampoo', 'C-descale', 'B-a55'] },
 
   // ── 正洗
   { id: 'wash-neu', category: 'wash', name: '日常正洗香波', ids: ['L-semper', 'M-neutral-foam-shampoo', 'C-reset', 'K-autoshampoo', 'G-bathe', 'F-shampoo-power', 'B-a43', 'B-a33', 'N-pure-wash', 'P-pearl', 'P-irs'] },
   { id: 'wash-protect', category: 'wash', name: '洗护一体 / 含蜡 / 镀膜香波', ids: ['L-revitax', 'M-ceramic-shampoo', 'K-ceramic-effect-shampoo', 'K-nanomagic-shampoo', 'C-hydro2-foam', 'K-glanzwachsshampoo', 'G-bathe-plus', 'F-shampoo-cera', 'F-polish-express', 'P-radiance', 'P-wash-wax'] },
-  { id: 'wash-acid', category: 'wash', name: '酸性除垢香波', ids: ['L-purifica', 'M-descale-foam-shampoo', 'K-reactivation-shampoo', 'G-restartwash', 'C-descale', 'L-renova', 'B-e55'] },
+  { id: 'wash-acid', category: 'wash', name: '酸性除垢香波', ids: ['K-reactivation-shampoo', 'G-restartwash', 'L-renova', 'B-e55'] },
   { id: 'wash-film', category: 'wash', name: '哑光 / 车衣专用香波', ids: ['L-satino', 'M-black-wrap-shampoo', 'G-ppf-wash'] },
 
   // ── 免冲洗 / 无水洗

@@ -36,7 +36,7 @@ export const products: Product[] = [
 
 {
  sds:{"url":"https://sds.kokoda.fun/C-descale.pdf","source":"chemcx","language":"英文","hosting":"r2","originalUrl":"https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/carpro-descale-acid-wash/sds.pdf","checkedAt":"2026-11-27","version":"2023","sha256":"59507f3e6f1dc9bfa0bf93a64cd9b1aa482cd821646e4fab9d27542b3f5789b7"},
- id:'C-descale',brand:'C',category:'wash',ph:{"category":"acid","value":"2","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-descale.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB22-01-0138）：原液弱酸性。","registration":"HB22-01-0138"}],"conflict":false},name:'Descale',type:'酸性洗车香波（去矿物沉积 / 交通膜）',sizes:'500 ml · 1 L · 4 L',materials:'镀膜车 · 未镀膜车',
+ id:'C-descale',brand:'C',category:'pre',ph:{"category":"acid","value":"2","basis":"raw","source":{"kind":"sds","url":"https://sds.kokoda.fun/C-descale.pdf","section":9},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB22-01-0138）：原液弱酸性。","registration":"HB22-01-0138"}],"conflict":false},name:'Descale',type:'酸性洗车香波（去矿物沉积 / 交通膜）',sizes:'500 ml · 1 L · 4 L',materials:'镀膜车 · 未镀膜车',
  dilutions:[['手洗','1:100','桶洗'],['泡沫喷壶 / 喷雾壶','1:10','喷雾壶']],
  steps:['水桶洗车按 1:100 稀释；泡沫喷壶或喷雾壶按 1:10 稀释。','轻度污染：当作泡沫预洗喷上，尽量延长停留时间后冲洗，再接手洗。','较重污染：逐板施工，先做水平面；清洗每个板块并让 Descale 尽量多停留，但不要干掉；必要时重复。','用清水彻底冲洗。'],
  notes:["可安全恢复陶瓷镀膜的性能。","整个施工流程都能用：去除旧蜡和封体、抛光前预处理、抛光后脱脂；日常维护洗时也能去交通膜和矿物沉积。"],url:CARPRO+'descale/'},
