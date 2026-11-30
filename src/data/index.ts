@@ -76,7 +76,8 @@ function cardScene(tool: string, rawScene: string): string {
 
 /** 只展示最常用的一项，保留工具 / 简短场景并去除括号注释，完整用法在详情表。 */
 export function keyRatios(p: Product): string[] | 'accessory' | 'see-label' | 'ready' {
-  if (!p.dilutions.length) return p.category === 'acc' ? 'accessory' : 'see-label';
+  if (p.category === 'acc') return 'accessory';
+  if (!p.dilutions.length) return 'see-label';
   const valid = p.dilutions.filter(([scene, ratio]) => !/VDA|最高使用浓度/.test(scene) && /\d|原液|即用/.test(ratio));
   if (!valid.length) return 'see-label';
   if (valid.every(([, ratio]) => isReadyRatio(stripNotes(ratio)))) return 'ready';

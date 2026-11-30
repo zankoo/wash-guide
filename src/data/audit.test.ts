@@ -9,11 +9,11 @@ const product = (id: string, overrides: Partial<Product> = {}): Product => ({
 });
 
 describe('目录资料报告', () => {
-  it('配件排除，但套装与洗车泥不被误判为配件', () => {
+  it('配件排除，但套装与非配件类别产品不被误判为配件', () => {
     const report = auditCatalog([
       product('accessory', { category: 'acc' }),
       product('kit', { name: 'Coating Kit', category: 'coat' }),
-      product('clay', { name: 'Clay Bar', category: 'deco' }),
+      product('clay', { name: 'Clay Kit', category: 'waterspot' }),
     ]);
     expect(report.scope).toEqual({ total: 3, excludedAccessories: 1, included: 2 });
     expect(report.sds.missing.map((p) => p.id)).toEqual(['clay', 'kit']);
@@ -26,7 +26,7 @@ describe('目录资料报告', () => {
       product('na', { ph: { ...base, category: 'na' } }),
       product('qualitative', { ph: { ...base, category: 'alk' } }),
       product('value', { ph: { ...base, category: 'acid', value: '0', conflict: true },
-        sds: { url: '/sds/value.pdf', source: 'koch', language: '英文', hosting: 'local' } }),
+        sds: { url: 'https://sds.kokoda.fun/value.pdf', source: 'koch', language: '英文', hosting: 'r2' } }),
     ]);
     expect(report.ph.unrecorded.map((p) => p.id)).toEqual(['none']);
     expect(report.ph.notApplicable.map((p) => p.id)).toEqual(['na']);
@@ -34,7 +34,7 @@ describe('目录资料报告', () => {
     expect(report.ph.withValue.map((p) => p.id)).toEqual(['value']);
     expect(report.ph.missingSource).toHaveLength(3);
     expect(report.ph.conflictingEvidence.map((p) => p.id)).toEqual(['value']);
-    expect(report.localSds.missingOriginalUrl.map((p) => p.id)).toEqual(['value']);
+    expect(report.hostedSds.missingOriginalUrl.map((p) => p.id)).toEqual(['value']);
     expect(report.sds.linked).toBe(1);
   });
 

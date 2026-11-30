@@ -47,22 +47,22 @@ export const products: Product[] = [
  cautions:['ventilate'],notes:['不要用于车身；不要用于镀铬、阳极氧化等表面处理件。','有气味，最好在室外施工。','含巯基乙酸铵；韩国用法写的是轮毂或漆面喷涂后 1–2 分钟内冲掉，与日本「不要用于车身」的说法不同。'],url:RAKUTEN+'bola-030/'},
 
 // ───────────────────────── 除染 ─────────────────────────
-{id:'B-a53',brand:'B',category:'deco',ph:{"category":"neu","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-01-0971）：原液中性；申报使用说明写「pH 7 中性铁粉去除剂」。","registration":"HB21-01-0971"}],"conflict":false,"value":"7"},name:'A53',type:'镀膜前用中性铁粉去除剂（变紫）',sizes:'500 ml',materials:'车漆 · 轮毂',
+{id:'B-a53',brand:'B',category:'iron',ph:{"category":"neu","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-01-0971）：原液中性；申报使用说明写「pH 7 中性铁粉去除剂」。","registration":"HB21-01-0971"}],"conflict":false,"value":"7"},name:'A53',type:'镀膜前用中性铁粉去除剂（变紫）',sizes:'500 ml',materials:'车漆 · 轮毂',
  dilutions:[['车身 / 轮毂除铁','即用','喷雾壶']],
  steps:['先洗掉沙尘，擦干水分。','在超纤布上喷 2–3 下，轻轻擦拭；污垢重的地方直接喷，仔细擦。','有铁粉时会变紫，擦到不再变紫为止。','之后用清水或香波再洗一遍。'],
  cautions:['ventilate'],notes:['有很重的硫磺味，最好在室外施工，注意废液处理。','不要用于镀铬、阳极氧化等表面处理件。','韩国用法是喷在漆面或轮毂上，变紫后在干掉前用高压水冲掉。'],url:RAKUTEN+'bola-022/'},
 
-{id:'B-a35',brand:'B',category:'deco',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HA21-01-1969）：不适用（油性）。","registration":"HA21-01-1969"}],"conflict":false},name:'A35',type:'柏油 / 沥青清洁剂（溶剂型）',sizes:'500 ml',materials:'车漆 · 轮拱 · 翼子板内侧',
+{id:'B-a35',brand:'B',category:'tar',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HA21-01-1969）：不适用（油性）。","registration":"HA21-01-1969"}],"conflict":false},name:'A35',type:'柏油 / 沥青清洁剂（溶剂型）',sizes:'500 ml',materials:'车漆 · 轮拱 · 翼子板内侧',
  dilutions:[['柏油 / 沥青点','即用','喷雾壶']],
  steps:['先用香波洗掉沙尘，擦干水分。','在超纤布上喷 2–3 下，轻轻擦拭；污垢重的地方直接喷，仔细擦。','擦到不留溶液。','之后用香波再洗一遍。'],
  notes:["油性溶剂（矿物油精、柠檬烯、煤油）。","韩国用法补充：喷在柏油上，等柏油开始溶化再用毛巾擦掉；之后油分多时用 P45 去除。"],url:RAKUTEN+'bola-025/'},
 
-{id:'B-p35',brand:'B',category:'deco',ph:{"category":"alk","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-01-1980，已过期）：原液碱性，申报名为 P35 Gallon。","registration":"HB21-01-1980"}],"conflict":false},name:'P35',type:'镀膜重置清洁剂（软研磨剂，湿车施工）',sizes:'500 ml',materials:'车漆',
+{id:'B-p35',brand:'B',category:'waterspot',ph:{"category":"alk","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-01-1980，已过期）：原液碱性，申报名为 P35 Gallon。","registration":"HB21-01-1980"}],"conflict":false},name:'P35',type:'镀膜重置清洁剂（软研磨剂，湿车施工）',sizes:'500 ml',materials:'车漆',
  dilutions:[['湿车施工','即用','—']],
  steps:['先用香波洗掉污垢和异物。','溶剂干了会发白、堵塞缝隙，先把不施工的部位遮蔽好。','车身不要擦干，在湿的超纤布上按 1–2 下泵头。','轻轻擦磨施工部位；布或车身干了就重新打湿再继续。','施工后用清水或香波再洗一遍。'],
  notes:['用柔软颗粒的研磨剂去除蜡、镀膜、顽固水垢和水斑，以及车身发黄发黑，不伤清漆层。','成分含研磨剂和氢氧化钾。','官方流程：重度重置用 P35 → 再洗车 → 镀膜。'],url:RAKUTEN+'bola-026/'},
 
-{id:'B-p58',brand:'B',category:'deco',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB23-02-0071，已过期）：不适用。","registration":"FB23-02-0071"}],"conflict":false},name:'P58',type:'去雨渍 / 水斑 + 简易镀膜（疏水）',sizes:'300 ml',materials:'车漆 · 镀铬 · 大灯 · 轮毂（不会变得很烫的部位）',
+{id:'B-p58',brand:'B',category:'waterspot',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 FB23-02-0071，已过期）：不适用。","registration":"FB23-02-0071"}],"conflict":false},name:'P58',type:'去雨渍 / 水斑 + 简易镀膜（疏水）',sizes:'300 ml',materials:'车漆 · 镀铬 · 大灯 · 轮毂（不会变得很烫的部位）',
  dilutions:[['轻度或大面积（半干施工）','即用','—'],['局部重度（干式施工）','即用','—']],
  steps:['先用 A43 洗车。','水垢、雨渍、水斑、划痕轻或面积大：轻轻擦掉水分，用拧干的湿布半干施工。','局部严重：完全擦干，用干布干式施工。','使用前摇匀；取适量在布或 ONCE PAD 上，按板块或 50 cm 见方施工。','纵横交替擦到液体消失，水垢和细划痕处不要用力、重点多擦几遍；镀铬件同样施工。'],
  notes:["含超细氧化铝研磨颗粒，专攻雨渍和离子沉积；比 ONCE 更偏去水斑。","重度水斑建议用 ONCE PAD。","用抛光机时注意不要磨出抛光纹。","P47 施工后的水痕擦不掉时，也用 P58 去除。"],url:RAKUTEN+'bola-065/'},
@@ -123,7 +123,7 @@ export const products: Product[] = [
  notes:["尽量涂得越薄越好；擦亮的时机随温度和湿度变化。","日本没有销售，用法来自韩国申报（申报号 HB22-07-0316）。"],url:ECOLIFE},
 
 // ───────────────────────── 塑料 / 轮胎养护 ─────────────────────────
-{id:'B-t47',brand:'B',category:'trim',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-07-0873）：不适用。","registration":"HB21-07-0873"}],"conflict":false},name:'T47',type:'不固化的玻璃系轮胎镀膜凝胶（哑光 / 光泽可调）',sizes:'500 ml',materials:'轮胎',
+{id:'B-t47',brand:'B',category:'tyre',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-07-0873）：不适用。","registration":"HB21-07-0873"}],"conflict":false},name:'T47',type:'不固化的玻璃系轮胎镀膜凝胶（哑光 / 光泽可调）',sizes:'500 ml',materials:'轮胎',
  dilutions:[['轮胎','即用','—']],
  steps:['用轮胎清洁剂（W35 或 W55）或香波洗净轮胎，彻底冲水。','擦干水分，能晾干更好。','使用前摇匀；在海绵或布上按 1–2 下涂抹到轮胎上。','涂完 3–5 分钟后再用布擦一遍，得到沉稳自然的哑光；想要光泽就不擦。'],
  cautions:['sun','hot'],notes:['不要涂在胎面上，会打滑；不要碰到刹车周围。','开封后 1 年内用完。','官方推荐换季拆下轮胎保存前，先清洁再涂 T47。'],url:RAKUTEN+'bola-024/'},

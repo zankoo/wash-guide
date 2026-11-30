@@ -25,7 +25,7 @@ export const products: Product[] = [
  steps:['在阴凉、光线好的地方施工，先彻底冲掉浮尘和没粘牢的污垢。','用 PA壶喷满车身，或用洗车手套沾稀释液涂上。','用柔软的洗车手套由上往下、直线来回擦洗，不要打圈；每洗 2–3 块就清洗一次手套。','只用一只手套时，最脏的车身下三分之一放到最后洗。','由上往下彻底冲净，用超纤毛巾擦干，缝隙可用气枪或吹风机吹干。'],
  notes:['官方定位为镀膜前的深层清洁香波：冲净后不留任何聚合物，能看出漆面真实状态。','可能洗掉耐久性较差的蜡、封体和临时性保护；镀膜车日常保养官方更推荐 Pure Rinseless。','车很脏时可以用 PA壶喷上停留一会儿当预洗。','轮毂刹车粉多时，先用 Tire & Wheel Cleaner 或 All Purpose Cleaner。','保质期 2 年。'],url:FL+'car-wash-soap-pure-wash/'},
 
-{id:'N-pure-rinseless',brand:'N',category:'wash',ph:{"category":"neu","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB25-01-0036）：原液中性。","registration":"HB25-01-0036"}],"conflict":false},name:'Pure Rinseless V3',type:'免冲洗 / 无水洗浓缩液（聚合物包裹污垢，可当黏土润滑液）',sizes:'250 ml · 1 L · 5 L · 20 L',materials:'车漆 · 哑光漆 · 镀膜 · 金属 · 塑料 · 橡胶 · 碳纤维',
+{id:'N-pure-rinseless',brand:'N',category:'rinseless',ph:{"category":"neu","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB25-01-0036）：原液中性。","registration":"HB25-01-0036"}],"conflict":false},name:'Pure Rinseless V3',type:'免冲洗 / 无水洗浓缩液（聚合物包裹污垢，可当黏土润滑液）',sizes:'250 ml · 1 L · 5 L · 20 L',materials:'车漆 · 哑光漆 · 镀膜 · 金属 · 塑料 · 橡胶 · 碳纤维',
  dilutions:[['免冲洗（水桶）','1:250','桶洗'],['无水洗（喷雾）','1:250','喷雾壶'],['黏土润滑液','1:64','喷雾壶']],
  steps:['在阴凉、干净的地方施工；车很脏时先用高压水冲掉浮尘。','免冲洗：每 3.75 L 水（最好用纯净水）加 15 ml 原液，15 L 水桶加 45 ml；水桶里放隔砂网。','把洗车手套浸进水桶，由上往下整块板块清洗，每次 1–3 块。','洗完的板块马上用擦干巾擦干，不需要冲水。','无水洗：同样 1:250 装进喷雾壶（1 L 喷雾壶约 4 ml），先把板块喷湿让污垢被包裹，再用长毛超纤布轻轻带走，立刻用第二块布擦干。'],
  notes:["比传统洗车省约 90 % 的水，适合不能冲水的小区、车库。","镀膜车的日常维护和镀膜前清洁都可以用；哑光、缎面、亮面车漆都安全。","稀释后也可以喷在布上清洁仪表台、门板等内饰。","泥沙、盐分很多的车先用高压水冲，直接擦容易划伤。","1 L 原液按 1:250 约可洗 16–22 台车。"],url:FL+'rinseless-car-wash-pure-rinseless/'},
@@ -39,7 +39,7 @@ export const products: Product[] = [
 // ───────────────────────── 除染 ─────────────────────────
 {
  sds:{"url":"https://www.feynlab.com/wp-content/uploads/woocommerce_uploads/2016/04/Prime-0604286819983-wqzid1.pdf","source":"feynlab","language":"英文","hosting":"remote"},
- id:'N-prime',brand:'N',category:'deco',name:'Prime',type:'黏土润滑液 / 镀膜前表面处理（浓缩）',sizes:'250 ml · 1 L',materials:'车漆 · 玻璃 · 塑料 · 镀铬',
+ id:'N-prime',brand:'N',category:'waterspot',name:'Prime',type:'黏土润滑液 / 镀膜前表面处理（浓缩）',sizes:'250 ml · 1 L',materials:'车漆 · 玻璃 · 塑料 · 镀铬',
  dilutions:[['黏土润滑液','1:15','喷雾壶'],['镀膜 / 贴膜前的表面处理','1:64','喷雾壶']],
  steps:['先用 Pure Wash 或 Pure Rinseless 洗净车身。','黏土润滑：按 1:15 兑水装进喷雾壶，大量喷在板块上，用黏土、黏土手套或 Rubberized Clay Sponge 除染，完成后用擦干巾擦掉残留。','表面处理：按约 15 ml 原液 + 1 L 水稀释，喷湿毛巾 A 擦过板块，立刻用毛巾 B 擦干。','表面处理后至少等 10 分钟再镀膜、贴改色膜或 PPF。'],
  notes:['官方「最佳附着系统」的第二步：Pure Wash 洗车 → Prime 除染 → 抛光 → Panel Prep → 镀膜。','表面处理比例原文为「½ oz : 32 oz 喷雾壶」，约 1:64。','单次抛光后仍会有大量 Prime 留在漆面上，有助于镀膜附着。','保质期 2 年。'],url:FL+'clay-bar-lubricant-prime/'},
@@ -130,7 +130,7 @@ export const products: Product[] = [
  cautions:['sun'],notes:['施工环境 15–30 °C、相对湿度 30–70 %，车要先回到室温。','24 小时内不要沾液体、不要触碰，也不要停在阳光下；48–72 小时可正常使用，7 天完全固化。','日常用中性内饰清洁剂（如内饰比例稀释的 APC）直线擦拭；pH 10 以上的强碱、溶剂、硅油类保养剂、漂白剂会损伤镀膜。','未处理的绒面、Alcantara、织物座椅、打孔皮和喷漆内饰件先在不显眼处测试。','True Series，不登记 CarFax 保修；保养得当约 1 年。开封后 3–4 个月内用完。'],url:FL+'feynlab-interior-ceramic/'},
 
 {
- sds:{"url":"/sds/N-plastic-v2.pdf","source":"feynlab","language":"英文","version":"2024-02-23","hosting":"local","sha256":"2b417df6c8b8195a35f8f938b55409fe6741fb139b1d6036be9d06bf5ee14a9d","originalUrl":"https://eu.feynlab.com/wp-content/uploads/woocommerce_uploads/2024/04/Plastic-V2-SDS-m7q047-wr3ey0.pdf","checkedAt":"2026-11-10"},
+ sds:{"url":"https://sds.kokoda.fun/N-plastic-v2.pdf","source":"feynlab","language":"英文","hosting":"r2","version":"2024-02-23","originalUrl":"https://eu.feynlab.com/wp-content/uploads/woocommerce_uploads/2024/04/Plastic-V2-SDS-m7q047-wr3ey0.pdf","checkedAt":"2026-11-10","sha256":"2b417df6c8b8195a35f8f938b55409fe6741fb139b1d6036be9d06bf5ee14a9d"},
  id:'N-plastic-v2',brand:'N',category:'coat',name:'Plastic V2',type:'塑料镀膜 / 修复（渗入老化塑料恢复颜色，含 UV 防护）',sizes:'30 ml',materials:'外饰纹理塑料 · 外饰光面塑料 · 内饰塑料 · 钢琴黑 · 灯罩 · 门板 · 仪表台',
  dilutions:[['塑料件','即用','—']],
  steps:['用 Pure Wash 或 Pure Rinseless 洗净，再用 Panel Prep 擦一遍。','在 10–30 °C、湿度低的环境施工；摇匀瓶子。','在超纤施工块上取少量，均匀地揉进表面，不要太湿。','停留吸收 5–10 分钟，回到起点轻轻再涂一遍抹匀，用干净超纤布擦掉多余的。','需要多层时，两层之间间隔 12–24 小时。'],
@@ -138,7 +138,7 @@ export const products: Product[] = [
 
 // ───────────────────────── 封体 / 快速养护 ─────────────────────────
 {
- sds:{"url":"https://www.feynlab.com/wp-content/uploads/woocommerce_uploads/2020/08/Detailer-V3-0723707821081-alxmcr.pdf","source":"feynlab","language":"英文","hosting":"remote"},
+ sds:{"url":"https://sds.kokoda.fun/N-hybrid-detailer.pdf","source":"feynlab","language":"英文","hosting":"r2","originalUrl":"https://www.feynlab.com/wp-content/uploads/woocommerce_uploads/2020/08/Detailer-V3-0723707821081-alxmcr.pdf","checkedAt":"2026-11-27","sha256":"1caa3330e8c6a7804aa675cace09f2eff975dc2f2ce4933d4abfd809a94d83ac"},
  id:'N-hybrid-detailer',brand:'N',category:'seal',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB25-06-0011）：不适用。","registration":"HB25-06-0011"}],"conflict":false},name:'Hybrid Ceramic Detailer',type:'水性陶瓷快速美容剂（清洁 + 增光 + 疏水，可当擦干辅助）',sizes:'250 ml · 500 ml · 5 L · 20 L',materials:'车漆 · 玻璃 · 塑料 · 改色膜 · 皮革 · 橡胶',
  dilutions:[['喷上擦掉','即用','喷雾壶']],
  steps:['喷在板块上（或喷在超纤布上）。','用干净超纤布擦开、擦亮，不需要等待固化。','也可以在洗车后喷在湿车上，一边擦干一边上保护。'],
@@ -156,20 +156,20 @@ export const products: Product[] = [
 
 // ───────────────────────── 塑料 / 轮胎养护 ─────────────────────────
 {
- sds:{"url":"https://eu.feynlab.com/wp-content/uploads/2024/04/Plastic-Black-Ultra-SDS-7vciyp.pdf","source":"feynlab","language":"英文","version":"2024","hosting":"remote"},
+ sds:{"url":"https://sds.kokoda.fun/N-plastic-black-ultra.pdf","source":"feynlab","language":"英文","hosting":"r2","originalUrl":"https://eu.feynlab.com/wp-content/uploads/2024/04/Plastic-Black-Ultra-SDS-7vciyp.pdf","checkedAt":"2026-11-27","version":"2024","sha256":"01b4efe6da6aeeb88f828ff2bdee72a2758720eda984e99d709f64ba7bf8aa2e"},
  id:'N-plastic-black-ultra',brand:'N',category:'trim',name:'Plastic Black Ultra',type:'黑色塑料陶瓷修复（含黑色颜料，1–2 遍恢复深黑）',sizes:'30 ml',materials:'黑色纹理塑料 · 黑色塑料保险杠',
  dilutions:[['黑色塑料','即用','—']],
  steps:['在 10–30 °C、光线好、干净的地方施工；用 Pure Wash 或 Pure Rinseless 洗净，需要时用 APC 深度清洁，再用 Panel Prep 擦一遍。','分小块施工；充分摇匀，颜料会沉淀。','用超纤施工块取少量揉进表面，均匀但不要太湿。','渗透 5–10 分钟，回到起点再轻涂一遍抹匀；再等 5 分钟，用干净超纤布擦掉多余的。','严重褪色需要多层时，间隔 12–24 小时。'],
  notes:['只能用在黑色塑料上：颜料会永久染色灰色、米色等非黑色塑料。','施工后尽量在阳光下固化；4 小时内保持干燥，7 天内不要碰化学品和洗车。','开封后 7 天内用完（冷藏可放 1 个月）；没有正式保修。'],url:FL+'black-trim-restorer/'},
 
-{id:'N-black-velvet',brand:'N',category:'trim',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-06-0821，已过期）：不适用。","registration":"HB21-06-0821"}],"conflict":false},name:'Black Velvet Tire Sealant',type:'水性轮胎封体（不甩，最长约 6 个月，可叠层调光泽）',sizes:'120 ml',materials:'轮胎',
+{id:'N-black-velvet',brand:'N',category:'tyre',ph:{"category":"na","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-06-0821，已过期）：不适用。","registration":"HB21-06-0821"}],"conflict":false},name:'Black Velvet Tire Sealant',type:'水性轮胎封体（不甩，最长约 6 个月，可叠层调光泽）',sizes:'120 ml',materials:'轮胎',
  dilutions:[['轮胎','即用','—']],
  steps:['用 Tire & Wheel Cleaner 把轮胎上旧的硅油类轮胎油彻底洗掉，等轮胎完全干透。','第一次施工建议涂 2 层：在超纤或海绵施工块上取足量，第一层揉进橡胶的毛孔，绕轮胎一圈，不要碰到轮毂。','等几分钟后涂第二层：每次约四分之一圈，用长直线均匀涂满。','四个轮胎（和备胎）都涂完后，至少等 10 分钟再开车，避免甩出和流挂。','日常补涂：用 Pure Wash 或 Pure Rinseless 配软毛刷洗轮胎，干后再涂一层。'],
  notes:["误涂到轮毂上，趁没干用 Panel Prep 和超纤布擦掉。","可以叠层，从「新胎」到「很亮」调节光泽。","正常洗车下约 2–6 个月。","清洗涂过的轮胎：用 Pure Wash 或 Pure Rinseless 加软毛刷；不要用 Tire & Wheel Cleaner、硬毛刷，高压水枪距离至少 5 cm。","开封后 3–4 个月内用完。"],url:FL+'tire-sealant/'},
 
 // ───────────────────────── 玻璃 ─────────────────────────
 {
- sds:{"url":"https://www.feynlab.com/wp-content/uploads/woocommerce_uploads/2020/09/Glass-Cleaner-0723707821159-cqdooc.pdf","source":"feynlab","language":"英文","hosting":"remote"},
+ sds:{"url":"https://sds.kokoda.fun/N-glass-cleaner.pdf","source":"feynlab","language":"英文","hosting":"r2","originalUrl":"https://www.feynlab.com/wp-content/uploads/woocommerce_uploads/2020/09/Glass-Cleaner-0723707821159-cqdooc.pdf","checkedAt":"2026-11-27","sha256":"513f73c6ba51ede71185127172269bfec60784d38be9c8dabd08e3c3ff418f19"},
  id:'N-glass-cleaner',brand:'N',category:'glass',ph:{"category":"alk","basis":"raw","source":{"kind":"korean-registration"},"evidence":[{"kind":"statement","source":"korean-registration","text":"韩国生活化学品申报（申报号 HB21-01-1847，已过期）：原液弱碱性。","registration":"HB21-01-1847"}],"conflict":false},name:'Glass Cleaner',type:'无痕玻璃清洁剂（不含氨，减少内侧起雾）',sizes:'250 ml · 500 ml · 5 L',materials:'车内外玻璃 · 后视镜 · 镀膜玻璃',
  dilutions:[['玻璃','即用','喷雾壶']],
  steps:['用前轻轻摇匀。','准备两块干净的玻璃布：喷在第一块上擦玻璃，带走约 80 % 的水分。','换第二块布擦干剩余水分。','从多个角度检查有没有残留；毛巾脏了就翻到干净面，否则容易留痕。'],
@@ -180,7 +180,7 @@ export const products: Product[] = [
  steps:['先洗车，遮蔽玻璃周边的非玻璃部位。','把 Window Polish 挤在超纤施工块上，或装上切削 / 抛光盘用机器（中高速）施工。','在玻璃上重叠走 2–3 遍，然后把残留彻底擦掉。','检测：倒一点水，水应该完全摊平成一片；有任何水珠就再抛一遍。','准备镀膜时，抛完不要再用 IPA 或 Panel Prep 擦，只能碰清水。'],
  notes:['三种成分：氧化铈先软化玻璃表层约 15 nm，陶瓷微珠（约莫氏 7）再把软化层切掉，非氟化酸化剂辅助。','抛完留下的氧化铈反应层就是 Window Coating 附着的基础，溶剂会把它去掉。','不要用于贴膜和塑料。','一瓶 250 ml 约够 10 台以上车。'],url:FL+'feynlab-window-polish/'},
 
-{id:'N-window-coating',brand:'N',category:'coat',name:'Window Coating',type:'自蚀刻玻璃陶瓷镀膜',sizes:'30 ml',materials:'前挡 · 侧窗 · 后挡（车外玻璃）',
+{id:'N-window-coating',brand:'N',category:'glass',name:'Window Coating',type:'自蚀刻玻璃陶瓷镀膜',sizes:'30 ml',materials:'前挡 · 侧窗 · 后挡（车外玻璃）',
  dilutions:[['玻璃镀膜（施工块）','即用','—']],
  steps:['先用 Window Polish 把玻璃抛到水能完全摊平（不起水珠、不分离、不积水）。','抛完擦净玻璃；不要用 Panel Prep 之类的脱脂剂，表面活性剂会影响附着。','摇瓶 1 分钟，打开静置 1 分钟。','在施工块上取够一扇侧窗或约三分之一前挡的量：先画方框，再在中央画「十」字，从一角开始横向或纵向重叠涂满，再换方向交叉涂一遍。','至少停留 1 小时（官方手册写 45 分钟以上）再擦；越久效果越好，能放到第二天（最多 12–24 小时）再流平最好。','从开始涂的地方擦起，两块布：第一块擦掉大部分，第二块擦净残留；当天检查边缘和死角。'],
  notes:['只用在车外侧；贴膜在玻璃内侧，不受影响。','1 周内不要用香波和化学品洗车，让镀膜完全固化。','耐久：前挡一般 6 个月–1 年（看雨刷使用和气候），侧窗和后挡 2 年以上。','另有套装 Window Coating Kit：50 ml Window Polish + 10 ml Window Coating，够一台车。'],url:FL+'feynlab-window-coating/'},

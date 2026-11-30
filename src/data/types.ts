@@ -3,8 +3,8 @@ export type { SdsSourceId } from './sds-sources';
 
 export type BrandId = 'L' | 'M' | 'F' | 'K' | 'C' | 'G' | 'B' | 'N' | 'P';
 export type CategoryId =
-  | 'pre' | 'wash' | 'wheel' | 'deco' | 'polish' | 'coat'
-  | 'seal' | 'trim' | 'glass' | 'apc' | 'int' | 'towel' | 'acc';
+  | 'pre' | 'wash' | 'rinseless' | 'wheel' | 'bug' | 'iron' | 'tar' | 'waterspot'
+  | 'glass' | 'apc' | 'seal' | 'tyre' | 'trim' | 'int' | 'polish' | 'coat' | 'towel' | 'acc';
 export type SceneId =
   | 'daily' | 'coated' | 'tfr' | 'ppf' | 'nowater' | 'self' | 'wheel' | 'engine' | 'int';
 export type PH = 'alk' | 'neu' | 'acid';
@@ -106,7 +106,7 @@ export interface SafetyDataSheet {
   source: SdsSourceId;
   language: string;
   version?: string;
-  hosting: 'remote' | 'local';
+  hosting: 'r2' | 'remote';
   originalUrl?: string;
   sha256?: string;
   checkedAt?: string;
