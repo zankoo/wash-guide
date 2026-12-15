@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from 'react';
-import { BRAND, CAT_NAME, SDS_SOURCES, SUBCATS, SUB_OF, cautionTexts, flowsUsing, imageSrc, phEvidenceNotes, PH_BASIS_LABEL, PH_SOURCE_LABEL, phDisplay, type Product } from '@/data';
+import { BRAND, CAT_NAME, SDS_SOURCES, SUBCATS, SUB_OF, cautionTexts, flowsUsing, imageSrc, isToolAccessory, phEvidenceNotes, PH_BASIS_LABEL, PH_SOURCE_LABEL, phDisplay, type Product } from '@/data';
 import { DilutionTable } from './dilution-table';
 import { FavButton } from './fav-button';
 import { Notes } from './notes';
@@ -7,8 +7,12 @@ import { FlowLink } from './flow-link';
 import { ExternalIcon, ToxicIcon } from './icons';
 import { ProductImage } from './product-image';
 
-/** 产品详情：弹出面板和独立页面共用 */
-export function ProductDetail({ p }: { p: Product }) {
+type DetailSection = { p: Product; heading: 'h2' | 'h3' };
+
+/** 独立页以产品名为一级标题，列表弹窗保留当前页面的一级标题。 */
+export function ProductDetail({ p, standalone = false }: { p: Product; standalone?: boolean }) {
+  const Title = standalone ? 'h1' : 'h2';
+  const Heading = standalone ? 'h2' : 'h3';
   const used = flowsUsing(p.id);
   const sub = SUB_OF.get(p.id);
   const multiSub = SUBCATS.filter((s) => s.category === p.category).length > 1;
@@ -27,28 +31,38 @@ export function ProductDetail({ p }: { p: Product }) {
         </div>
         <div className="sh-id">
           <div className="sh-tag">
-            <span className={`br ${p.brand}`}>{BRAND[p.brand]}</span>
+            <span className={`br ${p.brand}`}>
+              {BRAND[p.brand]}
+              {p.code && (
+                <span className="code" title="官方瓶身缩写">
+                  {p.code}
+                </span>
+              )}
+            </span>
+            <span className="sep" aria-hidden="true">/</span>
             <span>
               {CAT_NAME[p.category]}
               {multiSub && sub ? ` · ${sub.name}` : ''}
             </span>
           </div>
-          <h2 className="sh-name" id={`d-name-${p.id}`}>
+          <Title className="sh-name" id={`d-name-${p.id}`}>
             {p.name}
-          </h2>
+          </Title>
           <p className="sh-type">{p.type}</p>
-          <PhLine p={p} />
-          <FavButton id={p.id} />
+          <div className="sh-actions">
+            <PhLine p={p} />
+            <FavButton id={p.id} />
+          </div>
         </div>
       </div>
       <div className="sh-body">
         <ToxicLine p={p} />
         {p.dilutions.length ? (
-          <DilutionTable rows={p.dilutions} />
+          <DilutionTable rows={p.dilutions} heading={Heading} />
         ) : (
           <>
-            <h3>稀释比例</h3>
-            <p className="none-msg">{p.category === 'acc' ? '配件类产品，无稀释比例。' : '官方未给出稀释比例，请按包装说明使用。'}</p>
+            <Heading>稀释比例</Heading>
+            <p className="none-msg">{isToolAccessory(p) ? '配件类产品，无稀释比例。' : '暂未收录稀释比例，请按包装说明使用。'}</p>
           </>
         )}
         <dl className="facts">
@@ -58,13 +72,13 @@ export function ProductDetail({ p }: { p: Product }) {
           </div>
           <div className="fact">
             <dt>适用材质</dt>
-            <dd>{p.materials}</dd>
+            <dd>{p.materials.originalText}</dd>
           </div>
           <PhSourceFact p={p} />
         </dl>
         {p.steps.length > 0 && (
           <>
-            <h3>施工步骤</h3>
+            <Heading>施工步骤</Heading>
             <ol className="steps">
               {p.steps.map((s, i) => (
                 <li key={i}>{s}</li>
@@ -72,10 +86,10 @@ export function ProductDetail({ p }: { p: Product }) {
             </ol>
           </>
         )}
-        <Cautions p={p} />
+        <Cautions p={p} heading={Heading} />
         {used.length > 0 && (
           <>
-            <h3>出现在这些流程</h3>
+            <Heading>出现在这些流程</Heading>
             <div className="rel">
               {used.map((f) => (
                 <FlowLink key={f.id} flow={{ id: f.id, brand: f.brand, scene: f.scene }}>
@@ -88,7 +102,7 @@ export function ProductDetail({ p }: { p: Product }) {
             </div>
           </>
         )}
-        <Remarks p={p} />
+        <Remarks p={p} heading={Heading} />
         <div className="src-row">
           <a className="src" href={p.url} target="_blank" rel="noopener">
             查看官网原文
@@ -102,12 +116,12 @@ export function ProductDetail({ p }: { p: Product }) {
 }
 
 /** 注意事项：只放固定措辞的通用提醒，所有产品同一种情况写法相同 */
-function Cautions({ p }: { p: Product }) {
+function Cautions({ p, heading: Heading }: DetailSection) {
   const items = cautionTexts(p.cautions);
   if (items.length === 0) return null;
   return (
     <>
-      <h3>注意事项</h3>
+      <Heading>注意事项</Heading>
       <Notes items={items} />
     </>
   );
@@ -116,7 +130,7 @@ function Cautions({ p }: { p: Product }) {
 /** pH 依据：来源和口径用统一说法，具体原文放到底部备注 */
 function PhSourceFact({ p }: { p: Product }) {
   const ph = p.ph;
-  if (!ph || p.category === 'acc') return null;
+  if (!ph || isToolAccessory(p)) return null;
   const recorded = ph.source.kind !== 'unrecorded';
   return (
     <div className="fact wide ph-source">
@@ -138,13 +152,13 @@ function PhSourceFact({ p }: { p: Product }) {
 }
 
 /** 备注：这个产品特有的说明和 pH 资料原文，放在页面最下面 */
-function Remarks({ p }: { p: Product }) {
+function Remarks({ p, heading: Heading }: DetailSection) {
   const claim = p.ph?.claim ? [`${p.ph.claim}（这是配方宣传或使用液的说法；pH 标签是原液数据）。`] : [];
   const items = [...p.notes, ...claim, ...phEvidenceNotes(p.ph)];
   if (items.length === 0) return null;
   return (
     <section className="remarks" aria-label="备注">
-      <h3>备注</h3>
+      <Heading>备注</Heading>
       <ul>
         {items.map((text, i) => (
           <li key={i}>{text}</li>
@@ -204,7 +218,7 @@ function ToxicLine({ p }: { p: Product }) {
   if (!what) return null;
   return (
     <div className="toxic" role="note">
-      <ToxicIcon size={40} />
+      <ToxicIcon size={34} />
       <p>
         <b>极危险化学品：含{what}</b>
         氟化物能穿透皮肤损伤深层组织，低浓度时疼痛可能几小时后才出现。必须戴耐酸手套和护目镜；皮肤沾到立即大量冲水并就医。

@@ -1,0 +1,317 @@
+{
+  "brand": "B",
+  "flows": [
+    {
+      "id": "f-b-coat",
+      "name": "日常洗车 + 喷雾镀膜",
+      "en": "BolaSolution Body Coating · Standard",
+      "scene": "daily",
+      "tags": ["保护"],
+      "summary": "官方流程图「通常」：A43 洗车 → P17 / P27 / Z17 任选一款镀膜 → 想要更亮更拨水时，再上 P17s+ 面层。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:300 – 1:1000",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000} }
+            ]
+          },
+          "how": "先冲掉大块污垢，用超纤布或海绵轻柔清洗，干掉前冲净，然后完全擦干。"
+        },
+        {
+          "phase": "镀膜",
+          "products": ["B-p17", "B-p27", "B-z17"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "完全擦干后，选 P17、P27 或 Z17 其中一款，薄涂并同时擦干净，按板块或 50 cm 见方施工。"
+        },
+        {
+          "phase": "面层（可选）",
+          "products": ["B-p17s"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "底层施工后至少等 10 分钟、3 小时内施工；喷在另一块干布上薄涂并擦干净，提升光泽和拨水。"
+        }
+      ],
+      "notes": [
+        "施工后 6 小时内不要淋水（P27 为 3 小时），24 小时内不要洗车（P27 为 12 小时）。",
+        "P17、P27、Z17 官方都写明可用于改色膜和 PPF。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-001/"
+    },
+    {
+      "id": "f-b-rinse",
+      "name": "湿车喷涂即冲镀膜（P47）",
+      "en": "BolaSolution P47 Rinse Coating",
+      "scene": "daily",
+      "tags": ["保护"],
+      "summary": "P47 产品页的做法：A43 洗车 → 趁车身挂满水直接喷 P47 → 立刻用大量清水冲掉 → 轻轻擦干。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:300 – 1:1000",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000} }
+            ]
+          },
+          "how": "正常洗车，不要擦干；有水斑时先用 P58 处理。"
+        },
+        {
+          "phase": "喷涂即冲",
+          "products": ["B-p47"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "车身冷却、挂满水珠时，按板块「喷 → 立刻用强水流冲」逐块进行；引擎盖 6–8 下、车顶 8–10 下、每扇车门 4–6 下。"
+        },
+        { "phase": "擦干", "products": ["B-absorb"], "how": "轻轻吸掉残留水珠，不需要用力擦。" }
+      ],
+      "notes": ["不要在阳光直射或车身发热时施工。", "出现水痕时用拧干的湿布擦，擦不掉用 P58。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-078/"
+    },
+    {
+      "id": "f-b-waterspot",
+      "name": "去雨渍 / 前处理后镀膜",
+      "en": "BolaSolution Water Spot Removal & Prep",
+      "scene": "tfr",
+      "tags": ["镀膜前"],
+      "summary": "官方流程图「雨染み落とし・下地処理」：洗车后两条路线——一体式用 ONCE 一步完成前处理和镀膜；水斑、水垢、污渍明显时用 P58，之后可以再加一层 P17 / P27 / Z17。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:300 – 1:1000",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000} }
+            ]
+          },
+          "how": "正常洗车。"
+        },
+        {
+          "phase": "前处理",
+          "variants": [
+            {
+              "name": "一体式（ONCE）",
+              "products": ["B-once", "B-oncepad"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "完全擦干，喷在车身或 ONCE PAD 上，纵横交替擦到液体消失；同时完成轻度去水垢、前处理和镀膜。"
+            },
+            {
+              "name": "去水斑（P58）",
+              "products": ["B-p58", "B-oncepad"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "轻度或大面积：半干、用拧干的湿布施工；局部严重：完全擦干后干式施工。纵横交替擦到液体消失。"
+            }
+          ]
+        },
+        {
+          "phase": "加涂镀膜（可选）",
+          "products": ["B-p17", "B-p27", "B-z17"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "任选一款加涂一层。"
+        }
+      ],
+      "notes": ["用抛光机施工 ONCE / P58 时注意不要磨出抛光纹。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-065/"
+    },
+    {
+      "id": "f-b-reset",
+      "name": "全车重置后镀膜",
+      "en": "BolaSolution Full Reset",
+      "scene": "tfr",
+      "tags": ["镀膜前"],
+      "summary": "官方流程图「フルリセット」：轻度用 P58 前处理后镀膜；重度用 P35 磨掉旧镀膜和顽固水垢，再洗一次车后镀膜。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:300 – 1:1000",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000} }
+            ]
+          },
+          "how": "正常洗车。"
+        },
+        {
+          "phase": "重置",
+          "variants": [
+            {
+              "name": "轻度（P58）",
+              "products": ["B-p58"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "用布或 ONCE PAD 纵横交替擦到液体消失。"
+            },
+            {
+              "name": "重度（P35）",
+              "products": ["B-p35"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "先遮蔽不施工的部位；车身保持湿润，在湿的超纤布上按 1–2 下，轻轻擦磨，干了就重新打湿。"
+            }
+          ]
+        },
+        {
+          "phase": "再洗一次（重度时）",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:10 – 1:100",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 10, "toWater": 100} }
+            ]
+          },
+          "how": "P35 之后用香波再洗一遍，冲净残留并完全擦干。"
+        },
+        {
+          "phase": "镀膜",
+          "products": ["B-p17", "B-p27", "B-z17"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "完全擦干后，选 P17、P27 或 Z17 其中一款，薄涂并同时擦干净，按板块或 50 cm 见方施工。"
+        }
+      ],
+      "notes": ["P35 干了会发白、堵塞缝隙，施工前做好遮蔽。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-026/"
+    },
+    {
+      "id": "f-b-spot",
+      "name": "针对性除污后镀膜（油污 / 铁粉 / 柏油）",
+      "en": "BolaSolution Targeted Decontamination",
+      "scene": "tfr",
+      "tags": ["镀膜前"],
+      "summary": "官方流程图的三种情况：油污明显时 A43 → P45 脱脂 → 镀膜；铁粉明显时 A43 → A53 → 再洗车 → 镀膜；柏油沥青明显时 A43 → A35 → 再洗车 → 镀膜。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:300 – 1:1000",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000} }
+            ]
+          },
+          "how": "正常洗车，擦干。"
+        },
+        {
+          "phase": "除污",
+          "variants": [
+            {
+              "name": "油污（P45）",
+              "products": ["B-p45"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "在超纤布上喷 2–3 下擦拭脱脂，擦净后直接镀膜，不需要再洗。"
+            },
+            {
+              "name": "铁粉（A53）",
+              "products": ["B-a53"],
+              "pH": "neu",
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "在超纤布上喷 2–3 下擦拭，擦到不再变紫；之后再洗一次车。"
+            },
+            {
+              "name": "柏油（A35）",
+              "products": ["B-a35"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "在超纤布上喷 2–3 下擦拭，擦到不留溶液；之后再洗一次车。"
+            }
+          ]
+        },
+        {
+          "phase": "再洗一次（铁粉 / 柏油时）",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:300 – 1:1000",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000} }
+            ]
+          },
+          "how": "洗掉除污剂残留，完全擦干。"
+        },
+        {
+          "phase": "镀膜",
+          "products": ["B-p17", "B-p27", "B-z17"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "完全擦干后，选 P17、P27 或 Z17 其中一款，薄涂并同时擦干净，按板块或 50 cm 见方施工。"
+        }
+      ],
+      "notes": ["A53 有很重的硫磺味，在室外通风处使用。", "P45 不要碰到橡胶、织物、皮革和树脂件。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-022/"
+    },
+    {
+      "id": "f-b-tire",
+      "name": "轮胎清洁与轮胎镀膜",
+      "en": "BolaSolution Tire Coating",
+      "scene": "wheel",
+      "tags": ["轮胎"],
+      "summary": "官方流程图「タイヤコーティング」：平时 A43 洗车后直接上 T47；轮胎发黄发棕时先用 W55，铁粉污渍明显时先用 W35，再上 T47。换季收存轮胎前也建议这样做一次。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:300 – 1:1000",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000} }
+            ]
+          },
+          "how": "正常洗车。"
+        },
+        {
+          "phase": "轮胎清洁（脏时）",
+          "products": ["B-w55", "B-w35"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "轮胎发黄发棕用 W55，铁粉污渍明显用 W35：先冲湿，喷涂后立刻用刷子刷，干掉前冲净。"
+        },
+        {
+          "phase": "轮胎镀膜",
+          "products": ["B-t47"],
+          "how": "擦干后用海绵或布按 1–2 下涂抹；3–5 分钟后再擦一遍得到哑光，想要光泽就不擦。"
+        }
+      ],
+      "notes": ["T47 不要涂在胎面上，不要碰到刹车周围。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-024/"
+    },
+    {
+      "id": "f-b-wheel",
+      "name": "轮毂清洁与镀膜",
+      "en": "BolaSolution Wheel Coating",
+      "scene": "wheel",
+      "tags": [],
+      "summary": "官方流程图「ホイールコーティング」：A43 洗车 → W35 或 W55 清洁轮毂轮胎 → 用 P17 / P27 / Z17 给轮毂镀膜（避开会变得很烫的部位）。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["B-a43"],
+          "ratio": {
+            "originalText": "1:300 – 1:1000",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000} }
+            ]
+          },
+          "how": "正常洗车。"
+        },
+        {
+          "phase": "轮毂轮胎清洁",
+          "products": ["B-w35", "B-w55"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "刹车粉、铁粉多用 W35，一般污垢和轮胎发黄用 W55：冲湿后喷涂，立刻用刷子刷，干掉前冲净。"
+        },
+        {
+          "phase": "轮毂镀膜",
+          "products": ["B-p17", "B-p27", "B-z17"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "完全擦干后薄涂并擦干净。"
+        }
+      ],
+      "notes": ["避开会变得很烫的部位；轮毂发热时不要清洁或施工。", "W55 不要用于镀铬轮毂；W35 不要用于镀铬、阳极氧化件。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-030/"
+    }
+  ],
+  "combos": []
+}

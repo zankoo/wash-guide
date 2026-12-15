@@ -1,0 +1,1049 @@
+{
+  "brand": "B",
+  "products": [
+    {
+      "id": "B-a55",
+      "subcategory": "pre-acid",
+      "order": 40,
+      "name": "A55",
+      "type": "酸性预洗（去水垢、矿物质污垢）",
+      "sizes": "4 L",
+      "materials": { "originalText": "车身外部各表面", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "预洗",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        }
+      ],
+      "steps": [
+        "使用前摇匀。",
+        "按桶身标签 1:10 兑水（韩国申报写 1:30，即 50 ml 原液兑 1500 ml 水，污垢轻时可调稀）。",
+        "喷在车身外部，污垢重的地方用洗车手套或海绵轻轻擦洗。",
+        "干掉前用高压水冲洗干净。"
+      ],
+      "notes": [
+        "官方商城的商品名为「산성 프리워시」（酸性预洗），桶身标签写稀释 1:10。",
+        "日本没有销售。",
+        "主要成分：乙醇酸、葡萄糖酸钠、表面活性剂。"
+      ],
+      "url": "https://doxxmall.co.kr/product/detail.html?product_no=1025",
+      "ph": {
+        "category": "acid",
+        "value": "3",
+        "basis": "raw",
+        "source": { "kind": "product-page", "url": "https://doxxmall.co.kr/product/detail.html?product_no=1025" },
+        "evidence": [
+          { "kind": "statement", "source": "product-page", "text": "官方商城的 4 L 桶身标签写「PRE-WASH / PH3 POWER CLEAN」。" },
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB24-01-0322）：原液酸性，与 E55 同一申报号。",
+            "registration": "HB24-01-0322"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-a33",
+      "subcategory": "wash-neu",
+      "order": 80,
+      "name": "A33",
+      "type": "中性泡沫香波（Luxurious Foam）",
+      "sizes": "4 L",
+      "materials": { "originalText": "车身外部各表面", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "PA壶",
+          "tool": "foam",
+          "originalText": "1:20",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 20 }
+        }
+      ],
+      "steps": [
+        "在 PA壶里按桶身标签 1:20 兑水（韩国申报写最稀 1:25–1:30）。",
+        "喷满车身，不要让泡沫干掉。",
+        "3–5 分钟内用高压水冲洗干净。"
+      ],
+      "notes": [
+        "官方商城的 4 L 桶身标签写「A33 · LUXURIOUS FOAM / FOAM SHAMPOO：稀释 1:20」，商城名称为「럭셔리 중성 폼샴푸」（中性泡沫香波）。",
+        "日本没有销售。",
+        "主要成分：烷基糖苷、氧化胺、非离子表面活性剂。"
+      ],
+      "url": "https://doxxmall.co.kr/product/detail.html?product_no=1026",
+      "ph": {
+        "category": "neu",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB22-01-0396）：原液中性。",
+            "registration": "HB22-01-0396"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-a43",
+      "subcategory": "wash-neu",
+      "order": 70,
+      "name": "A43",
+      "type": "镀膜车专用中性香波（可调成脱脂洗车）",
+      "sizes": "500 ml",
+      "materials": {
+        "originalText": "车漆 · 玻璃 · 天窗 · 大灯 · 轮毂 · 轮胎",
+        "include": ["paint", "glass", "plastic", "rubber", "wheel"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "镀膜车日常洗车（不洗掉镀膜）",
+          "tool": "bucket",
+          "originalText": "1:300 – 1:1000",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 300, "toWater": 1000 }
+        },
+        {
+          "scene": "镀膜前的脱脂洗车",
+          "tool": "bucket",
+          "originalText": "1:10 – 1:100",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 10, "toWater": 100 }
+        },
+        {
+          "scene": "PA壶",
+          "tool": "foam",
+          "originalText": "1:10 – 1:30",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 10, "toWater": 30 }
+        }
+      ],
+      "steps": [
+        "先用水冲掉大块污垢。",
+        "按用途稀释：天气干燥或气温高时调稀，污垢多时调浓。",
+        "用超纤布或海绵轻柔清洗。",
+        "干掉前用高压水或海绵配大量清水冲净。"
+      ],
+      "cautions": ["sun", "hot"],
+      "notes": [
+        "镀膜车可以用；但调到 1:300 以下（更浓）时，可能洗掉简易镀膜和蜡。店里施工的聚硅氮烷类玻璃镀膜即使 1:30 以下也洗不掉。",
+        "不要用于座椅等内饰，内饰用 i43。",
+        "不要在干的车身上用。",
+        "韩国申报的标准稀释比例为 1:1500。",
+        "不含研磨剂。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-021/",
+      "ph": {
+        "category": "neu",
+        "value": "7",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-01-0956）：原液中性；申报使用说明写「pH 7 中性洗车液」。",
+            "registration": "HB21-01-0956"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-e55",
+      "subcategory": "wash-acid",
+      "order": 40,
+      "name": "E55",
+      "type": "酸性洗车香波（去水垢，桶洗 / PA壶）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车身外部各表面", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "手洗",
+          "tool": "bucket",
+          "originalText": "1:1000",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 1000 }
+        },
+        {
+          "scene": "PA壶",
+          "tool": "foam",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        }
+      ],
+      "steps": [
+        "桶洗：在水桶里按 1:1000 稀释，打出泡沫，用洗车手套或海绵轻柔清洗，再冲净泡沫和污垢。",
+        "泡沫洗：在 PA壶里按最浓 1:10 兑水喷涂，不要让它干掉，3–5 分钟内用高压水冲净。"
+      ],
+      "notes": [
+        "日本没有销售，用法来自韩国申报（申报号 HB24-01-0322）；韩国经销商标注为 pH 3，主打换用它洗车就能去掉水垢。",
+        "主要成分：乙醇酸、葡萄糖酸钠、表面活性剂、EDTA。"
+      ],
+      "url": "https://n09.co.kr/product/detail.html?product_no=48348",
+      "ph": {
+        "category": "acid",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB24-01-0322）：原液酸性。",
+            "registration": "HB24-01-0322"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-w55",
+      "subcategory": "wheel-alk",
+      "order": 70,
+      "name": "W55",
+      "type": "轮毂 + 轮胎清洁剂（去轮胎发黄发棕）",
+      "sizes": "500 ml · 1000 ml",
+      "materials": { "originalText": "轮毂 · 轮胎", "include": ["rubber", "wheel"], "exclude": [] },
+      "dilutions": [
+        { "scene": "轮毂 / 轮胎", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用水冲湿轮毂和轮胎，在湿的状态下喷涂。",
+        "立刻用海绵或刷子轻轻刷掉污垢。",
+        "干掉前用高压水或大量清水冲净。",
+        "清洁后建议用轮胎镀膜保护（T47）。"
+      ],
+      "cautions": ["hot"],
+      "notes": [
+        "选哪款：一般污垢和轮胎发黄发棕用 W55；进口车刹车粉、铁粉多用 W35。",
+        "不要用于镀铬轮毂。",
+        "过度清洗会加速轮胎老化，官方建议每月不超过 2 次。",
+        "含氢氧化钾；喷后 1 分钟内冲掉。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-028/",
+      "ph": {
+        "category": "alk",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HA21-01-1990）：原液碱性。",
+            "registration": "HA21-01-1990"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-w35",
+      "subcategory": "wheel-iron",
+      "order": 80,
+      "name": "W35",
+      "type": "轮毂 + 轮胎清洁剂（加强除铁粉，变紫）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "轮毂 · 轮胎", "include": ["rubber", "wheel"], "exclude": [] },
+      "dilutions": [
+        { "scene": "轮毂 / 轮胎", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用水冲湿轮毂和轮胎，在湿的状态下喷涂。",
+        "立刻用海绵或刷子轻轻刷掉污垢；有铁粉的地方会变紫。",
+        "干掉前用大量清水冲净。",
+        "清洁后建议用轮胎镀膜保护（T47）。"
+      ],
+      "cautions": ["ventilate"],
+      "notes": [
+        "不要用于车身；不要用于镀铬、阳极氧化等表面处理件。",
+        "有气味，最好在室外施工。",
+        "含巯基乙酸铵；韩国用法写的是轮毂或漆面喷涂后 1–2 分钟内冲掉，与日本「不要用于车身」的说法不同。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-030/",
+      "ph": {
+        "category": "neu",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-01-1981）：原液中性。",
+            "registration": "HB21-01-1981"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-a53",
+      "subcategory": "iron-clean",
+      "order": 80,
+      "name": "A53",
+      "type": "镀膜前用中性铁粉去除剂（变紫）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车漆 · 轮毂", "include": ["paint", "wheel"], "exclude": [] },
+      "dilutions": [
+        { "scene": "车身 / 轮毂除铁", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先洗掉沙尘，擦干水分。",
+        "在超纤布上喷 2–3 下，轻轻擦拭；污垢重的地方直接喷，仔细擦。",
+        "有铁粉时会变紫，擦到不再变紫为止。",
+        "之后用清水或香波再洗一遍。"
+      ],
+      "cautions": ["ventilate"],
+      "notes": [
+        "有很重的硫磺味，最好在室外施工，注意废液处理。",
+        "不要用于镀铬、阳极氧化等表面处理件。",
+        "韩国用法是喷在漆面或轮毂上，变紫后在干掉前用高压水冲掉。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-022/",
+      "ph": {
+        "category": "neu",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-01-0971）：原液中性；申报使用说明写「pH 7 中性铁粉去除剂」。",
+            "registration": "HB21-01-0971"
+          }
+        ],
+        "conflict": false,
+        "value": "7"
+      }
+    },
+    {
+      "id": "B-a35",
+      "subcategory": "tar-asphalt",
+      "order": 60,
+      "name": "A35",
+      "type": "柏油 / 沥青清洁剂（溶剂型）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车漆 · 轮拱 · 翼子板内侧", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        { "scene": "柏油 / 沥青点", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用香波洗掉沙尘，擦干水分。",
+        "在超纤布上喷 2–3 下，轻轻擦拭；污垢重的地方直接喷，仔细擦。",
+        "擦到不留溶液。",
+        "之后用香波再洗一遍。"
+      ],
+      "notes": [
+        "油性溶剂（矿物油精、柠檬烯、煤油）。",
+        "韩国用法补充：喷在柏油上，等柏油开始溶化再用毛巾擦掉；之后油分多时用 P45 去除。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-025/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HA21-01-1969）：不适用（油性）。",
+            "registration": "HA21-01-1969"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-p35",
+      "subcategory": "ws-spot",
+      "order": 70,
+      "name": "P35",
+      "type": "镀膜重置清洁剂（软研磨剂，湿车施工）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车漆", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        { "scene": "湿车施工", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用香波洗掉污垢和异物。",
+        "溶剂干了会发白、堵塞缝隙，先把不施工的部位遮蔽好。",
+        "车身不要擦干，在湿的超纤布上按 1–2 下泵头。",
+        "轻轻擦磨施工部位；布或车身干了就重新打湿再继续。",
+        "施工后用清水或香波再洗一遍。"
+      ],
+      "notes": [
+        "用柔软颗粒的研磨剂去除蜡、镀膜、顽固水垢和水斑，以及车身发黄发黑，不伤清漆层。",
+        "成分含研磨剂和氢氧化钾。",
+        "官方流程：重度重置用 P35 → 再洗车 → 镀膜。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-026/",
+      "ph": {
+        "category": "alk",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-01-1980，已过期）：原液碱性，申报名为 P35 Gallon。",
+            "registration": "HB21-01-1980"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-p58",
+      "subcategory": "ws-spot",
+      "order": 60,
+      "name": "P58",
+      "type": "去雨渍 / 水斑 + 简易镀膜（疏水）",
+      "sizes": "300 ml",
+      "materials": {
+        "originalText": "车漆 · 镀铬 · 大灯 · 轮毂（不会变得很烫的部位）",
+        "include": ["paint", "plastic", "wheel", "metal"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "轻度或大面积（半干施工）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} },
+        { "scene": "局部重度（干式施工）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用 A43 洗车。",
+        "水垢、雨渍、水斑、划痕轻或面积大：轻轻擦掉水分，用拧干的湿布半干施工。",
+        "局部严重：完全擦干，用干布干式施工。",
+        "使用前摇匀；取适量在布或 ONCE PAD 上，按板块或 50 cm 见方施工。",
+        "纵横交替擦到液体消失，水垢和细划痕处不要用力、重点多擦几遍；镀铬件同样施工。"
+      ],
+      "notes": [
+        "含超细氧化铝研磨颗粒，专攻雨渍和离子沉积；比 ONCE 更偏去水斑。",
+        "重度水斑建议用 ONCE PAD。",
+        "用抛光机时注意不要磨出抛光纹。",
+        "P47 施工后的水痕擦不掉时，也用 P58 去除。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-065/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 FB23-02-0071，已过期）：不适用。",
+            "registration": "FB23-02-0071"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-once",
+      "subcategory": "polish-fine",
+      "order": 140,
+      "name": "ONCE",
+      "type": "一体式：轻度去水垢 + 前处理 + 陶瓷镀膜（拨水）",
+      "sizes": "300 ml",
+      "materials": {
+        "originalText": "车漆 · 镀铬 · 大灯 · 轮毂（不会变得很烫的部位）",
+        "include": ["paint", "plastic", "wheel", "metal"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "干车施工", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用 A43 洗车，完全擦干，用干布施工（干式）。",
+        "使用前摇匀，使用中也不时摇一摇。",
+        "直接喷在施工面上，打磨的同时擦净；会飞溅到别处时喷在布或 ONCE PAD 上。",
+        "按板块或 50 cm 见方施工，纵横交替擦到液体消失。",
+        "水垢和细划痕明显的地方不要用力，重点多擦几遍；镀铬件同样施工。"
+      ],
+      "notes": [
+        "含软质氧化铝研磨剂，不伤清漆层和镀铬件；可以淡化细划痕。",
+        "含紫外线防护成分；耐久约 3 个月（官方对比表）。",
+        "大面积、要均匀时用 ONCE PAD 更方便。",
+        "用抛光机时注意不要磨出抛光纹。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-062/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 FB23-02-0069，已过期）：不适用。",
+            "registration": "FB23-02-0069"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-p45",
+      "subcategory": "polish-prep",
+      "order": 80,
+      "name": "P45",
+      "type": "镀膜 / 打蜡前脱脂剂",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车漆", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        { "scene": "镀膜前脱脂", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用香波或清水洗掉沙尘。",
+        "使用前摇匀。",
+        "在超纤布上喷 2–3 下，轻轻擦拭；污垢重的地方直接喷，仔细擦。",
+        "擦净后开始镀膜或打蜡。"
+      ],
+      "cautions": ["ventilate", "flammable"],
+      "notes": [
+        "脱脂后镀膜和蜡附着更好、更持久，也能减少不均。",
+        "不要用于橡胶、织物、皮革和树脂件，可能变质。",
+        "成分为乙醇和异丙醇。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-027/",
+      "ph": {
+        "category": "neu",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-01-1982）：原液中性。",
+            "registration": "HB21-01-1982"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-tan",
+      "subcategory": "coat-int",
+      "order": 60,
+      "name": "TAN（Noble Shield）",
+      "type": "天然皮革镀膜（Superior 系列）",
+      "sizes": "—",
+      "materials": { "originalText": "天然皮革", "include": ["leather"], "exclude": [] },
+      "dilutions": [
+        { "scene": "皮革镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先把皮革清洁、脱脂干净。",
+        "打开车窗车门通风。",
+        "用附带的施工块包上麂皮布，滴 5–10 滴。",
+        "在要镀膜的地方轻轻擦涂；少量多次比一次涂很多效果好。",
+        "涂完 5–10 分钟后用附带的超纤布擦掉。"
+      ],
+      "notes": [
+        "不擦掉（不 buffing）会直接固化附着在皮革上。",
+        "官方规格：耐久最长 2 年，耐 pH 3–11，接触角 >90°。",
+        "施工步骤来自韩国申报（申报号 HB23-07-0072）；主要成分为羟基封端硅油、含氢硅油、异丙醇。"
+      ],
+      "url": "https://bolasolution.com/default/02/menu02.php?topmenu=2&left=2",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB23-07-0072，已过期）：不适用。",
+            "registration": "HB23-07-0072"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-p17",
+      "subcategory": "seal-spray",
+      "order": 140,
+      "name": "P17",
+      "type": "SiO₂ 陶瓷喷雾镀膜（干车施工）",
+      "sizes": "500 ml",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 车外玻璃 · 轮毂（不会变得很烫的部位） · 改色膜 · PPF · 大灯",
+        "include": ["paint", "ppf", "wrap", "glass", "plastic", "wheel"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "干车擦涂", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "洗车（需要时先抛光）彻底去除污垢和残留，完全擦干；抛光过的要把研磨剂擦干净。",
+        "装上喷头，使用前摇匀，使用中也不时摇一摇。",
+        "在布上喷 2–3 下，尽量薄而均匀地涂开，同时擦干净。",
+        "按板块或 50 cm 见方施工。",
+        "出现不均或发白时，用拧干的湿布擦掉。",
+        "施工后 6 小时内不要淋水，24 小时内不要洗车。"
+      ],
+      "notes": [
+        "官方写明适用于车身、树脂件、车窗外侧、轮毂（不会变得很烫的部位），以及改色膜和 PPF；不要涂在车窗内侧，会起雾。",
+        "涂在车漆以外的地方，先在不显眼处测试，并喷在布上施工、不要直接喷。",
+        "普通轿车每次约 50 ml，SUV 约 80 ml，一瓶约 10 台。",
+        "耐久约 3 个月（对比表写 4 个月以上），官方建议每 2–3 个月补涂一次。",
+        "已镀膜的车也可以用。",
+        "韩国另有 P17 Gold Label、P17e 两个版本（与 P17 同一申报号 HB21-07-0876）。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-001/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-07-0876）：不适用。",
+            "registration": "HB21-07-0876"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-p27",
+      "subcategory": "seal-spray",
+      "order": 150,
+      "name": "P27",
+      "type": "石墨烯陶瓷喷雾镀膜（干车施工，含 UV 防护）",
+      "sizes": "500 ml",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 车外玻璃 · 轮毂（不会变得很烫的部位） · 改色膜 · PPF · 大灯",
+        "include": ["paint", "ppf", "wrap", "glass", "plastic", "wheel"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "干车擦涂", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "用 A43 洗车，需要时先用 P35 或 P58 做前处理；完全擦干，车身不要发热。",
+        "使用前摇匀，使用中也不时摇一摇。",
+        "直接在施工面喷 1 下，尽量薄地涂开，同时擦干净；标准是「擦完马上就干」。",
+        "会飞溅到别处时，喷在布上（第一次 2 下，之后每次 1 下）。",
+        "按板块或 50 cm 见方施工；不均或发白时用拧干的湿布擦掉。",
+        "施工后 3 小时内不要淋水，12 小时内不要洗车。"
+      ],
+      "notes": [
+        "官方写明适用于车身、树脂件、车窗外侧、轮毂（不会变得很烫的部位），以及改色膜和 PPF。",
+        "第一次施工时，短期内再涂第二次效果更好；之后每 2–3 个月补涂一次。",
+        "耐久约 3 个月（官方对比表）。",
+        "光泽和拨水变弱时先用 A43 洗车，洗后还不够再补涂 P27。",
+        "韩国申报写的是石墨（申报号 HB21-07-0877）。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-070/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-07-0877）：不适用。",
+            "registration": "HB21-07-0877"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-z17",
+      "subcategory": "seal-spray",
+      "order": 160,
+      "name": "Z17",
+      "type": "硅氧烷 + 聚硅氮烷混合陶瓷喷雾镀膜（疏水）",
+      "sizes": "300 ml",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 车外玻璃 · 轮毂（不会变得很烫的部位） · 改色膜 · PPF",
+        "include": ["paint", "ppf", "wrap", "glass", "plastic", "wheel"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "干车擦涂", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "用 A43 洗车，需要时先用 P35 或 P58 做前处理；完全擦干。",
+        "使用前摇匀，使用中也不时摇一摇。",
+        "直接在施工面喷 1 下，尽量薄地涂开，同时擦干净；标准是「擦完马上就干」。",
+        "会飞溅到别处时，喷在布上（第一次 2 下，之后每次 1 下）。",
+        "按板块或 50 cm 见方施工；不均或发白时用拧干的湿布擦掉。",
+        "施工后 6 小时内不要淋水，24 小时内不要洗车。"
+      ],
+      "notes": [
+        "官方写明适用于车身、树脂件、车窗外侧、轮毂（不会变得很烫的部位），以及改色膜和 PPF。",
+        "6 小时内淋到水，极少数情况会不均或发白，用前处理剂或抛光剂轻轻去掉。",
+        "第一次施工时，短期内再涂第二次效果更好；之后每 2–3 个月补涂一次。",
+        "成分：硅氧烷化合物、聚硅氮烷、水（韩国申报 HB21-07-0876）。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-059/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-07-0876）：不适用。",
+            "registration": "HB21-07-0876"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-p17s",
+      "subcategory": "seal-spray",
+      "order": 170,
+      "name": "P17s+",
+      "type": "陶瓷镀膜用面层（增光泽）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车漆", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        { "scene": "P17 / P27 / Z17 之上", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先施工 P17、P27 或 Z17。",
+        "至少等 10 分钟、并在 3 小时内施工 P17s+；超过 3 小时要先重涂一次底层。",
+        "喷在干净的干布上（不要直接喷车身），尽量薄地涂开，同时擦干净；不要和底层用同一块布。",
+        "按板块或 50 cm 见方施工；不均或发白时用拧干的湿布擦掉。",
+        "施工后 6 小时内不要淋水，24 小时内不要洗车。"
+      ],
+      "notes": [
+        "第一次施工时，先在短期内涂两次 P17 / P27 / Z17，再上 P17s+ 效果更好。",
+        "涂在车漆以外的地方，先在不显眼处测试。",
+        "韩国名称 P17S（申报号 HB21-07-0876），成分只有普通硅油。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-007/"
+    },
+    {
+      "id": "B-p47",
+      "subcategory": "seal-wet",
+      "order": 100,
+      "name": "P47",
+      "type": "喷涂即冲镀膜（湿车，拨水）",
+      "sizes": "500 ml",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 车外玻璃 · 轮毂（不会变得很烫的部位） · 改色膜 · PPF",
+        "include": ["paint", "ppf", "wrap", "glass", "plastic", "wheel"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "湿车喷涂即冲", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "用 A43 洗车，需要时先用 P58 做前处理；使用前摇匀。",
+        "车身冷却、仍挂满水珠时直接喷，大面积薄而均匀；不够湿就再淋水。",
+        "不要用布涂抹，趁没干立刻用强水流和大量清水冲掉；按板块「喷 → 冲」逐块进行。",
+        "冲完后轻轻擦掉残留水珠，不要让自来水自然晾干。"
+      ],
+      "notes": [
+        "用量参考：引擎盖 6–8 下，车顶 8–10 下，每扇车门 4–6 下。",
+        "不支持干车施工，也不要用湿布在干车上施工。",
+        "车内玻璃、内饰不能用；不要直接喷刹车盘和刹车片；排气管等高温部位不要用。",
+        "耐久最长约 3 个月，官方建议每洗 2–3 次或每 2–3 个月施工一次。",
+        "出现水痕时用拧干的湿布擦，擦不掉用 P58。",
+        "含挥发性硅油 D5 和含氢硅油（韩国申报 HB22-07-0154）。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-078/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB22-07-0154）：不适用。",
+            "registration": "HB22-07-0154"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-p47-pro",
+      "subcategory": "seal-wet",
+      "order": 110,
+      "name": "P47 PRO",
+      "type": "喷涂即冲镀膜（浓缩装）",
+      "sizes": "4 L",
+      "materials": { "originalText": "车身外部各表面", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "湿车喷涂即冲",
+          "tool": "sprayer",
+          "originalText": "1:30 – 1:50",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 30, "toWater": 50 }
+        }
+      ],
+      "steps": [
+        "使用前摇匀。",
+        "浓缩产品，一定要按比例兑水装进压力喷壶或喷雾壶：500 ml 喷雾壶约 10–16 ml 原液 + 484–490 ml 水。",
+        "洗车后趁车身还湿，均匀喷满全车。",
+        "在干掉前用高压水仔细冲净。",
+        "最后用擦干毛巾把水完全擦干。"
+      ],
+      "notes": [
+        "官方商城的 4 L 桶身标签写「P47 · WET SPRAY COAT / PRO ONLY：For Dilution」。",
+        "日本没有销售；比例和用法来自韩国申报（与 P47 同一申报号 HB22-07-0154）。"
+      ],
+      "url": "https://doxxmall.co.kr/product/detail.html?product_no=1012",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB22-07-0154）：不适用。",
+            "registration": "HB22-07-0154"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-pf1",
+      "subcategory": "seal-wax",
+      "order": 70,
+      "name": "PF1",
+      "type": "固体蜡（褐煤蜡 + 蜂蜡 + 巴西棕榈蜡）",
+      "sizes": "—",
+      "image": null,
+      "materials": { "originalText": "车身外部各表面", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        { "scene": "干车上蜡", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": ["把车洗干净，完全擦干。", "在施工海绵上沾足蜡，薄薄涂开。", "一边少量补蜡一边涂完全车（中型轿车），然后擦亮。"],
+      "notes": ["尽量涂得越薄越好；擦亮的时机随温度和湿度变化。", "日本没有销售，用法来自韩国申报（申报号 HB22-07-0316）。"],
+      "url": "https://ecolife.mcee.go.kr/ecolife/chemiProd/safeDclrProd?pMENU_NO=596",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB22-07-0316）：不适用。",
+            "registration": "HB22-07-0316"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-t47",
+      "subcategory": "tyre-seal",
+      "order": 40,
+      "name": "T47",
+      "type": "不固化的玻璃系轮胎镀膜凝胶（哑光 / 光泽可调）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "轮胎", "include": ["rubber"], "exclude": [] },
+      "dilutions": [
+        { "scene": "轮胎", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "用轮胎清洁剂（W35 或 W55）或香波洗净轮胎，彻底冲水。",
+        "擦干水分，能晾干更好。",
+        "使用前摇匀；在海绵或布上按 1–2 下涂抹到轮胎上。",
+        "涂完 3–5 分钟后再用布擦一遍，得到沉稳自然的哑光；想要光泽就不擦。"
+      ],
+      "cautions": ["sun", "hot"],
+      "notes": ["不要涂在胎面上，会打滑；不要碰到刹车周围。", "开封后 1 年内用完。", "官方推荐换季拆下轮胎保存前，先清洁再涂 T47。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-024/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-07-0873）：不适用。",
+            "registration": "HB21-07-0873"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-g37",
+      "subcategory": "glass-clean",
+      "order": 130,
+      "name": "G37+",
+      "type": "玻璃清洁 + 拨水（也可清洁内饰硬表面）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车内外玻璃 · 内饰塑料 · 内饰金属 · 钢琴黑", "include": ["glass", "plastic", "metal"], "exclude": [] },
+      "dilutions": [
+        { "scene": "玻璃 / 内饰硬表面", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用水或香波冲掉沙尘；需要时先去除玻璃上的水垢（鱼鳞纹）。",
+        "在超纤布上喷 2–3 下，轻轻擦拭；污垢重的地方直接喷，仔细擦。",
+        "擦到不留溶液。"
+      ],
+      "notes": [
+        "不能去除玻璃上的鱼鳞纹（矿物水垢）。",
+        "不要用于织物、皮革和老化部位，可能留斑、变色。",
+        "刚施工、还没干透时，水汽会暂时让表面起雾，干透后消失。",
+        "韩国旧版 G37：中性（申报号 HB21-01-0955），含含氢硅油和乙醇。"
+      ],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-076/"
+    },
+    {
+      "id": "B-g58",
+      "subcategory": "glass-polish",
+      "order": 50,
+      "name": "G58 Glass Polish",
+      "type": "玻璃去油膜研磨乳液（Poison Frog 系列）",
+      "sizes": "100 ml（申报写 110 g）· 附施工手套",
+      "materials": { "originalText": "车外玻璃", "include": ["glass"], "exclude": [] },
+      "dilutions": [
+        { "scene": "玻璃去油膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先把玻璃彻底洗干净。",
+        "用前充分摇匀。",
+        "按压适量在施工垫（手套）上。",
+        "在玻璃上打圈擦拭，去除油膜。",
+        "用清水冲净。"
+      ],
+      "cautions": ["test"],
+      "notes": [
+        "只在韩国销售（经销商 엔공구），日本代理和北美经销商都没有上架；韩国申报号 FB26-01-0018，2026-03 发证。",
+        "标签成分：硅藻土 18 %、甘油 10 %、水 72 %；不含表面活性剂。",
+        "步骤按瓶身英文标签整理，标签字很小，只能读出大意；以包装说明为准。",
+        "不要在车内使用（车窗内侧不要用），不要与其他产品混用。"
+      ],
+      "url": "https://n09.co.kr/product/detail.html?product_no=48046",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 FB26-01-0018）：不适用。",
+            "registration": "FB26-01-0018"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-i43",
+      "subcategory": "int-leather",
+      "order": 160,
+      "name": "i43",
+      "type": "皮革 / 树脂件清洁 + 镀膜",
+      "sizes": "500 ml",
+      "materials": { "originalText": "皮革 · 人造革 · 内饰塑料 · 外饰未涂装塑料", "include": ["plastic", "leather"], "exclude": [] },
+      "dilutions": [
+        { "scene": "皮革 / 塑料", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "去掉施工部位的沙尘；使用前摇匀。",
+        "在超纤布上喷 2–3 下，轻轻擦拭；污垢重的地方直接喷 1 下，仔细擦。",
+        "擦到不留溶液。",
+        "需要时再涂一层，光泽和防污更自然。"
+      ],
+      "cautions": ["sun", "hot", "test"],
+      "notes": ["可以恢复座椅发乌和未涂装树脂件发白。", "用在织物上偶尔会留斑。", "不要用于老化部位。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-023/",
+      "ph": {
+        "category": "neu",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB21-01-0970）：原液中性。",
+            "registration": "HB21-01-0970"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-i35",
+      "subcategory": "int-leather",
+      "order": 150,
+      "name": "i35",
+      "type": "皮革清洁剂（中性，皮革座椅 / 塑料饰件）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "皮革 · 人造革 · 内饰塑料", "include": ["plastic", "leather"], "exclude": [] },
+      "dilutions": [
+        { "scene": "皮革 / 塑料饰件", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "在超纤布上喷 2–3 下。",
+        "用适当力度擦洗需要清洁的部位。",
+        "还脏的地方重复上面的步骤。",
+        "需要保护时，清洁后再用 i43 或 TAN。"
+      ],
+      "notes": [
+        "日本没有销售；用法来自韩国申报（申报号 HB22-01-0731），用途按韩国经销商的商品说明（皮革座椅和皮革内饰清洁，瓶身印 Leather Cleaner）。",
+        "适用的皮革种类（真皮 / 人造革）以瓶身标签为准。",
+        "主要成分：月桂醇聚醚硫酸钠、EDTA、氯化钠、黄原胶。"
+      ],
+      "url": "https://n09.co.kr/product/detail.html?product_no=46835",
+      "ph": {
+        "category": "neu",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 HB22-01-0731）：原液中性。",
+            "registration": "HB22-01-0731"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "B-absorb",
+      "subcategory": "acc-towel",
+      "order": 250,
+      "form": "tool",
+      "name": "Absorb Drying Towel",
+      "type": "双面擦干毛巾（吸水 + 收尾）",
+      "sizes": "86×74 cm",
+      "materials": { "originalText": "—", "include": [], "exclude": [] },
+      "dilutions": [],
+      "steps": [
+        "洗车后用长毛圈面吸水，只靠毛巾自重轻轻往身前拉。",
+        "留下擦痕时，用短毛面（有 BolaSolution 标志的一面）擦掉。",
+        "不要用柔顺剂洗涤。"
+      ],
+      "notes": ["约可吸水 2 L；包边缝在内侧，不划车。", "新毛巾吸水差或掉色时，先单独洗一次。"],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-019/"
+    },
+    {
+      "id": "B-oncepad",
+      "subcategory": "acc-mitt",
+      "order": 190,
+      "form": "tool",
+      "name": "ONCE PAD",
+      "type": "前处理 / 镀膜施工海绵",
+      "sizes": "—",
+      "materials": { "originalText": "—", "include": [], "exclude": [] },
+      "dilutions": [],
+      "steps": ["配合 ONCE、P58 使用，用于去水垢、雨渍、水斑，或大面积均匀施工镀膜。"],
+      "notes": [],
+      "url": "https://item.rakuten.co.jp/amazinggreen/bola-068/"
+    }
+  ]
+}

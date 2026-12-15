@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRODUCTS } from './index';
+import { PRODUCTS, dilutionTexts } from './index';
 import { CAUTION_TEXT } from './cautions';
 import { phEvidenceNotes } from './ph';
 
@@ -16,8 +16,8 @@ describe('产品页措辞统一', () => {
     for (const p of PRODUCTS) for (const c of p.cautions ?? []) expect(CAUTION_TEXT[c], p.id).toBeDefined();
   });
 
-  it('备注不重复 pH 标签已经写出的数值和来源', () => {
-    expect(remarks.filter((r) => /pH [-\d.]+（官方产品信息）|^pH 中性，|酸碱性来自韩国申报/.test(r.text))).toEqual([]);
+  it('备注不重复 pH 标签已经写出的数值和来源，也不用备注代替官方瓶身缩写字段', () => {
+    expect(remarks.filter((r) => /pH [-\d.]+（官方产品信息）|^pH 中性，|酸碱性来自韩国申报|瓶身代号/.test(r.text))).toEqual([]);
   });
 
   it('类型名称里的酸碱说法与 pH 标签一致，没有 pH 资料时不在类型里写酸碱', () => {
@@ -31,14 +31,14 @@ describe('产品页措辞统一', () => {
   });
 
   it('同一器材、动作只用一种叫法', () => {
-    const texts = PRODUCTS.flatMap((p) => [p.type, p.materials, ...p.steps, ...p.notes, ...p.dilutions.flat()].map((text) => ({ id: p.id, text })));
+    const texts = PRODUCTS.flatMap((p) => [p.type, p.materials.originalText, ...p.steps, ...p.notes, ...dilutionTexts(p)].map((text) => ({ id: p.id, text })));
     const variants = /泡沫枪|Foam gun|PA 壶|(?<![雾沫力])喷壶|泵壶|从下往上|从上往下|超细纤维布|(?<!使)用前摇匀|不可用于|不适用于|不能用于/;
     expect(texts.filter((t) => variants.test(t.text))).toEqual([]);
   });
 
   it('适用材质不混入用法限制，整车外部统一写「车身外部各表面」', () => {
-    const bad = PRODUCTS.filter((p) => /（[^）]*(不可|不含|不适用|慎用|未列)[^）]*）|外部全车|所有外部表面|全部外部表面|车身外部(?!各表面)/.test(p.materials));
-    expect(bad.map((p) => `${p.id}: ${p.materials}`)).toEqual([]);
+    const bad = PRODUCTS.filter((p) => /（[^）]*(不可|不含|不适用|慎用|未列)[^）]*）|外部全车|所有外部表面|全部外部表面|车身外部(?!各表面)/.test(p.materials.originalText));
+    expect(bad.map((p) => `${p.id}: ${p.materials.originalText}`)).toEqual([]);
   });
 
   it('规格只写容量或尺寸，货号等说明放进备注', () => {

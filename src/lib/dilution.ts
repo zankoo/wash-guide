@@ -1,3 +1,5 @@
+import type { Recipe, ToolId } from '../data/types';
+
 // 稀释比例换算：1:10 = 1 份原液 + 10 份水
 
 /** 'auto' 按施工工具取常用水量，数字是用户选定或自定义的水量（ml） */
@@ -24,38 +26,49 @@ export function parseWater(input: string): number | null {
 }
 
 /** 「常用」模式下按施工工具取水量 */
-const AUTO_WATER: [RegExp, number][] = [
-  [/PA壶/, 300],
-  [/喷雾壶/, 2000],
-  [/桶洗/, 10000],
-];
+const AUTO_WATER: Partial<Record<ToolId, number>> = { foam: 300, sprayer: 2000, bucket: 10000 };
 
-export function autoWater(tool: string): number {
-  for (const [re, w] of AUTO_WATER) if (re.test(tool)) return w;
-  return 1000;
+export function autoWater(tool: ToolId): number {
+  return AUTO_WATER[tool] ?? 1000;
 }
 
-/** 从比例文本中提取 1:x 的 x；原液记为 0 */
-export function ratios(r: string): number[] {
-  const out: number[] = [];
-  if (/原液/.test(r)) out.push(0);
-  for (const m of r.matchAll(/1:(\d+)/g)) out.push(+m[1]);
-  // 「瓶盖」「滴」「喷」等用量写法无法换算，只保留原液
-  if (/瓶盖|滴|喷/.test(r) && !/^(最高 )?1:/.test(r)) return out.filter((x) => x === 0);
-  return out;
+/** 定量、即用、按说明使用等形式不参与水量换算。区间和选项按原来的顺序返回。 */
+export function waterParts(ratio: Recipe): (number | 'neat')[] {
+  switch (ratio.kind) {
+    case 'neat': return ['neat'];
+    case 'ratio': return [ratio.water];
+    case 'range': return [ratio.fromWater, ratio.toWater];
+    case 'choices': return ratio.water;
+    case 'fixedVolume':
+    case 'ready':
+    case 'dose':
+    case 'instruction': return [];
+  }
 }
 
+/** 水量以 ml 存储，切换单位只改变显示，不把 1049 ml 舍入成 1 L。 */
+export function formatWater(ml: number): string {
+  return ml >= 1000 ? `${ml / 1000} L` : `${ml} ml`;
+}
+
+/** 原液用量按量级取舍精度，任何正数都不会显示为 0。 */
 export function formatMl(ml: number): string {
-  if (ml >= 1000) return `${(Math.round(ml / 100) / 10).toString().replace(/\.0$/, '')} L`;
+  if (ml > 0 && ml < 0.001) return '< 0.001 ml';
+  if (ml < 1) return `${Math.round(ml * 1000) / 1000} ml`;
   if (ml < 10) return `${Math.round(ml * 10) / 10} ml`;
-  return `${Math.round(ml)} ml`;
+  return formatWater(Math.round(ml));
+}
+
+/** 一行对应一个比例端点，UI 无需重新拆解已格式化的字符串。 */
+export function conversionLines(ratio: Recipe, tool: ToolId, vol: Volume): string[] {
+  if (!isVolume(vol)) return [];
+  const water = vol === 'auto' ? autoWater(tool) : vol;
+  return waterParts(ratio).map((parts) =>
+    parts === 'neat' ? '直接用原液' : `水 ${formatWater(water)} + 原液 ${formatMl(water / parts)}`,
+  );
 }
 
 /** 按水量换算原液用量，无法换算时返回空串 */
-export function convert(ratio: string, tool: string, vol: Volume): string {
-  if (/即用/.test(ratio)) return '';
-  const xs = [...new Set(ratios(ratio))];
-  if (!xs.length) return '';
-  const water = vol === 'auto' ? autoWater(tool) : vol;
-  return xs.map((x) => (x === 0 ? '直接用原液' : `水 ${formatMl(water)} + 原液 ${formatMl(water / x)}`)).join('　～　');
+export function convert(ratio: Recipe, tool: ToolId, vol: Volume): string {
+  return conversionLines(ratio, tool, vol).join('　～　');
 }

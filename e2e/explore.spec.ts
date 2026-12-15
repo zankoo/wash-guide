@@ -2,10 +2,10 @@
 // 种子默认每次不同；失败信息里带种子和完整操作序列，用 EXPLORE_SEED=<种子> 可以原样重放。
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { productItems, flowItems } from '../src/data/catalog';
-import { BRAND, CATS, FLOWS, MATERIALS, PRODUCTS, SCENES, materialsOf, phDisplay } from '../src/data';
+import { BRAND, CATS, FLOWS, MATERIALS, PRODUCTS, SCENES, isToolAccessory, materialsOf, phDisplay } from '../src/data';
 import { isDead, selectCatalog } from '../src/lib/catalog-results';
 import { parseFilters, type Filters } from '../src/lib/filters';
-import { convert, VOLUMES } from '../src/lib/dilution';
+import { VOLUMES } from '../src/lib/dilution';
 import { rng, testSeed } from '../src/lib/rng';
 
 const SEED = testSeed();
@@ -41,15 +41,22 @@ async function attempt<T>(history: string[], run: () => Promise<T>): Promise<T> 
 
 test.beforeEach(async ({ page }, info) => {
   info.annotations.push({ type: 'seed', description: String(SEED) });
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  (page as Page & { errors?: string[] }).errors = errors;
   await page.goto('/');
   await page.evaluate((f) => localStorage.setItem('wash-favorites', JSON.stringify(f)), FAV);
 });
-test.afterEach(async ({ page }) => expect((page as Page & { errors?: string[] }).errors).toEqual([]));
+test.afterEach(async ({ page }) => expect(await page.pageErrors({ filter: 'all' })).toEqual([]));
 
-const num = async (l: Locator) => parseInt((await l.textContent())?.match(/(\d+)\D*$/)?.[1] ?? 'NaN');
+// 搜索先写入 URL，再提交列表和所有计数。相邻查询可能命中同样多的产品。
+async function settledFilters(page: Page, where: string) {
+  const state = stateOf(page);
+  await expect(page.getByRole('searchbox'), where).toHaveValue(state.query);
+  await expect(page.locator('.bar'), where).toHaveAttribute('aria-busy', 'false');
+  return state;
+}
+
+function expectCount(button: Locator, n: number, message: string) {
+  return expect(button.locator('small'), message).toHaveText(String(n));
+}
 
 async function shownProducts(page: Page) {
   if (await page.locator('main .empty').count()) return 0;
@@ -59,7 +66,7 @@ async function shownProducts(page: Page) {
 
 /** 产品列表页每一步都要成立的规则 */
 async function checkProducts(page: Page, where: string, mobile: boolean) {
-  const s = stateOf(page);
+  const s = await settledFilters(page, where);
   const r = select(s);
   await expect.poll(() => shownProducts(page), { message: `${where} 列表数量` }).toBe(r.products.length);
   if (!s.query) expect(r.products.map((p) => p.id).sort(), `${where} 筛选逻辑`).toEqual(independent(s));
@@ -89,21 +96,13 @@ async function checkProducts(page: Page, where: string, mobile: boolean) {
     for (const [i, b] of (['', ...BRANDS] as const).entries()) {
       const btn = brands.nth(i);
       const want = select({ ...s, brand: b }).products.length;
-      expect(await num(btn), `${where} 品牌「${b || '全部'}」的数字 = 点它之后的结果数`).toBe(want);
+      await expectCount(btn, want, `${where} 品牌「${b || '全部'}」的数字 = 点它之后的结果数`);
       expect(await btn.isDisabled(), `${where} 品牌「${b || '全部'}」可点状态`).toBe(isDead(want, s.brand === b, !b));
       expect(await btn.getAttribute('aria-pressed')).toBe(String(s.brand === b));
     }
-    const matBtns = sec('适用材质').locator('button');
-    for (const [i, m] of (['', ...MATERIALS.map(([k]) => k)] as const).entries()) {
-      const btn = matBtns.nth(i);
-      const want = select({ ...s, material: m }).products.length;
-      expect(await num(btn), `${where} 材质「${m ? MAT_NAME[m] : '全部'}」的数字`).toBe(want);
-      expect(await btn.isDisabled(), `${where} 材质「${m || '全部'}」可点状态`).toBe(isDead(want, s.material === m, !m));
-      expect(await btn.getAttribute('aria-pressed')).toBe(String(s.material === m));
-    }
     const fav = side.getByRole('button', { name: /^我的常用/ });
     const favWant = select({ ...s, category: 'fav' }).products.length;
-    expect(await num(fav), `${where} 我的常用的数字`).toBe(favWant);
+    await expectCount(fav, favWant, `${where} 我的常用的数字`);
     expect(await fav.getAttribute('aria-pressed')).toBe(String(s.category === 'fav'));
     const index = side.getByRole('navigation', { name: '分类目录' });
     await expect(index.getByRole('heading')).toHaveText(s.category === 'fav' ? '分类（我的常用）' : '分类');
@@ -115,12 +114,12 @@ async function checkProducts(page: Page, where: string, mobile: boolean) {
   } else {
     const favChip = page.locator('.chips .fav-chip');
     const favWant = select({ ...s, category: 'fav' }).products.length;
-    expect(await num(favChip), `${where} 常用标签数字`).toBe(favWant);
+    await expectCount(favChip, favWant, `${where} 常用标签数字`);
     for (const [k, n] of [['', '全部'], ...CATS] as const) {
       const chip = page.locator('.chips button:not(.fav-chip)').filter({ hasText: new RegExp(`^${n.replace(/[()]/g, '\\$&')}\\d+$`) });
       const want = select({ ...s, category: k }).products.length;
       await expect(chip, `${where} 分类标签「${n}」`).toHaveCount(1);
-      expect(await num(chip), `${where} 分类标签「${n}」的数字`).toBe(want);
+      await expectCount(chip, want, `${where} 分类标签「${n}」的数字`);
       expect(await chip.isDisabled(), `${where} 分类标签「${n}」可点状态`).toBe(isDead(want, s.category === k, !k));
     }
     const bopts = await page.locator('.brand-pick select option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.textContent, (o as HTMLOptionElement).disabled] as const));
@@ -130,14 +129,16 @@ async function checkProducts(page: Page, where: string, mobile: boolean) {
       expect(text, `${where} 品牌下拉「${v}」`).toMatch(new RegExp(`（${want}）$`));
       expect(disabled, `${where} 品牌下拉「${v}」可选状态`).toBe(isDead(want, s.brand === v, false));
     }
-    const mopts = await page.locator('.mat-pick select option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.textContent, (o as HTMLOptionElement).disabled] as const));
-    expect(mopts.length).toBe(MATERIALS.length + 1);
-    for (const [v, text, disabled] of mopts) {
-      if (!v) continue;
-      const want = select({ ...s, material: v as Filters['material'] }).products.length;
-      expect(text, `${where} 材质下拉「${v}」`).toMatch(new RegExp(`（${want}）$`));
-      expect(disabled, `${where} 材质下拉「${v}」可选状态`).toBe(isDead(want, s.material === v, false));
-    }
+  }
+  const matSelect = page.locator('.mat-pick select');
+  await expect(matSelect, `${where} 材质下拉选中值`).toHaveValue(s.material);
+  const mopts = await matSelect.locator('option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.textContent, (o as HTMLOptionElement).disabled] as const));
+  expect(mopts.length).toBe(MATERIALS.length + 1);
+  for (const [v, text, disabled] of mopts) {
+    if (!v) continue;
+    const want = select({ ...s, material: v as Filters['material'] }).products.length;
+    expect(text, `${where} 材质下拉「${v}」`).toMatch(new RegExp(`（${want}）$`));
+    expect(disabled, `${where} 材质下拉「${v}」可选状态`).toBe(isDead(want, s.material === v, false));
   }
   // 每张卡片显示同样的字段，顺序一致
   const shapes = await page.locator('main .card .bd').evaluateAll((els) => [...new Set(els.map((el) => [...el.children].map((c) => c.classList[0]).join(' ')))]);
@@ -188,7 +189,6 @@ async function randomState(r: (n: number) => number): Promise<string> {
 
 async function productAction(page: Page, r: (n: number) => number, mobile: boolean): Promise<string> {
   // 预渲染先显示默认目录；等 URL 筛选恢复后再挑选可用控件。
-  await expect(page.locator('.bar')).not.toHaveAttribute('inert');
   await checkProducts(page, '操作前筛选恢复', mobile);
   const roll = r(20);
   const empty = page.locator('main .empty button.scope-clear');
@@ -213,7 +213,10 @@ async function productAction(page: Page, r: (n: number) => number, mobile: boole
     const sec = (h: string) => side.locator('.side-sec', { has: page.getByRole('heading', { name: h, exact: true }) });
     if (roll < 9) { const b = await pickEnabled(side.getByRole('button', { name: /^我的常用/ }), r); if (b) { await b.click(); return '点我的常用'; } }
     if (roll < 13) { const b = await pickEnabled(sec('品牌').locator('button'), r); const t = await b!.textContent(); await b!.click(); return `品牌:${t}`; }
-    if (roll < 17) { const b = await pickEnabled(sec('适用材质').locator('button'), r); const t = await b!.textContent(); await b!.click(); return `材质:${t}`; }
+    if (roll < 17) {
+      const opts = await page.locator('.mat-pick select option:not([disabled])').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+      const v = opts[r(opts.length)]; await page.locator('.mat-pick select').selectOption(v); return `材质:${v || '全部'}`;
+    }
     const links = side.getByRole('navigation', { name: '分类目录' }).locator(':scope > ul > li > a');
     const n = await links.count();
     if (!n) return '分类目录为空';
@@ -266,20 +269,20 @@ test('探索：流程页筛选任意点击顺序', async ({ page }) => {
       else if (roll < 9 && (await page.locator('main .empty button').count())) { const b = await pickEnabled(page.locator('main .empty button'), r); const t = await b!.textContent(); await b!.click(); history.push(`空结果:${t}`); }
       else { history.push('后退'); await goBack(page); }
       const where = `种子 ${SEED}：${history.join(' → ')}`;
-      const s = stateOf(page);
       if (!new URL(page.url()).pathname.startsWith('/flows')) break;
+      const s = await settledFilters(page, where);
       const res = select(s);
       await expect.poll(() => page.locator('main .flow').count(), { message: `${where} 流程数量` }).toBe(res.flows.length);
       if (!s.query) expect(res.flows.length, `${where} 流程筛选逻辑`).toBe(FLOWS.filter((f) => (!s.brand || f.brand === s.brand) && (!s.scene || f.scene === s.scene)).length);
       for (const [i, k] of (['', ...SCENES.map(([k]) => k)] as const).entries()) {
         const btn = sec('场景').locator('button').nth(i);
         const want = select({ ...s, scene: k }).flows.length;
-        await expect.poll(() => num(btn), {message: `${where} 场景「${k ? SCENE_NAME[k] : '全部'}」数字`}).toBe(want);
+        await expectCount(btn, want, `${where} 场景「${k ? SCENE_NAME[k] : '全部'}」数字`);
         expect(await btn.isDisabled(), `${where} 场景「${k || '全部'}」可点状态`).toBe(isDead(want, s.scene === k, !k));
       }
       for (const [i, b] of (['', ...BRANDS] as const).entries()) {
         const want = select({ ...s, brand: b }).flows.length;
-        expect(await num(sec('品牌').locator('button').nth(i)), `${where} 品牌「${b || '全部'}」数字`).toBe(want);
+        await expectCount(sec('品牌').locator('button').nth(i), want, `${where} 品牌「${b || '全部'}」数字`);
       }
       const ids = await page.locator('main .flow').evaluateAll((els) => els.map((el) => `#${el.id}`).sort());
       expect(await page.locator('aside nav[aria-label="流程目录"] a').evaluateAll((els) => els.map((el) => el.getAttribute('href')).sort()), `${where} 流程目录`).toEqual(ids);
@@ -350,8 +353,8 @@ test('探索：详情弹窗、常用收藏与浏览器前进后退', async ({ pa
     expect(JSON.parse((await page.evaluate(() => localStorage.getItem('wash-favorites'))) ?? '[]').sort(), `${where} 收藏记录`).toEqual([...favs].sort());
     if (!path.startsWith('/p/')) {
       const fav = page.getByRole('complementary', { name: '索引' }).getByRole('button', { name: /^我的常用/ });
-      const s = stateOf(page);
-      expect(await num(fav), `${where} 我的常用数字`).toBe(select({ ...s, category: 'fav' }, favs).products.length);
+      const s = await settledFilters(page, where);
+      await expectCount(fav, select({ ...s, category: 'fav' }, favs).products.length, `${where} 我的常用数字`);
     }
   }
 });
@@ -403,10 +406,31 @@ test('页面上的 id 不重复（前进后退留下的隐藏页面也算）', a
   expect(dupes).toEqual([]);
 });
 
+// 按资料主句独立读取端点，从浏览器文本反算毫升，避免应用和断言共用解析或舍入逻辑。
+function recipeEndpoints(ratio: string) {
+  return [...ratio.split('（')[0].matchAll(/^原液|1:(\d+)/g)].map((m) => m[1] ? Number(m[1]) : null);
+}
+
+function checkDose(line: string, parts: number | null, water: number, where: string) {
+  if (parts === null) {
+    expect(line, where).toBe('直接用原液');
+    return;
+  }
+  const m = line.match(/^水 ([\d.]+) (ml|L) \+ 原液 ([\d.]+) (ml|L)$/);
+  expect(m, where).not.toBeNull();
+  const ml = (value: string, unit: string) => Number(value) * (unit === 'L' ? 1000 : 1);
+  expect(ml(m![1], m![2]), where).toBeCloseTo(water, 8);
+  const actual = ml(m![3], m![4]);
+  const exact = water / parts;
+  const tolerance = exact < 1 ? 0.0005 : exact < 10 ? 0.05 : 0.5;
+  expect(actual, where).toBeGreaterThan(0);
+  expect(Math.abs(actual - exact), where).toBeLessThanOrEqual(tolerance + 1e-9);
+}
+
 test('探索：稀释换算在任意水量下都和比例一致', async ({ page }) => {
   test.setTimeout(120000);
   const r = rng(SEED + 4);
-  const candidates = PRODUCTS.filter((p) => p.dilutions.some(([, ratio, tool]) => convert(ratio, tool, 1000)));
+  const candidates = PRODUCTS.filter((p) => p.dilutions.some(({ originalText }) => recipeEndpoints(originalText).length));
   for (let i = 0; i < 6; i++) {
     const p = candidates[r(candidates.length)];
     await page.goto(`/p/${p.id}`);
@@ -422,9 +446,18 @@ test('探索：稀释换算在任意水量下都和比例一致', async ({ page 
       vol = v;
       await page.getByRole('group', { name: '按水量换算' }).getByRole('button', { name: label, exact: true }).click();
     }
-    const want = p.dilutions.map(([, ratio, tool]) => convert(ratio, tool, vol).split('　～　').join(''));
-    const got = await page.locator('.dil .dl').evaluateAll((rows) => rows.map((row) => row.querySelector('.cc')?.textContent ?? ''));
-    expect(got, `种子 ${SEED}：${p.id} 水量 ${vol}`).toEqual(want);
+    const auto: Record<string, number> = { foam: 300, sprayer: 2000, bucket: 10000 };
+    const got = await page.locator('.dil .dl').evaluateAll((rows) =>
+      rows.map((row) => [...row.querySelectorAll('.cc > span')].map((el) => el.textContent!)),
+    );
+    expect(got).toHaveLength(p.dilutions.length);
+    p.dilutions.forEach(({ originalText: ratio, tool }, row) => {
+      const where = `种子 ${SEED}：${p.id} ${ratio} 水量 ${vol}`;
+      const endpoints = recipeEndpoints(ratio);
+      expect(got[row], where).toHaveLength(endpoints.length);
+      const water = vol === 'auto' ? auto[tool] ?? 1000 : vol;
+      endpoints.forEach((parts, i) => checkDose(got[row][i], parts, water, where));
+    });
   }
 });
 
@@ -437,16 +470,16 @@ test('探索：随机直接打开产品页、流程锚点和旧版链接', async
     const where = `种子 ${SEED}：/p/${p.id}`;
     await page.goto(`/p/${p.id}`);
     const sheet = page.locator('.page-sheet');
-    await expect(sheet.locator('.sh-name'), where).toHaveText(p.name);
+    await expect(sheet.getByRole('heading', { level: 1 }), where).toHaveText(p.name);
     await expect(sheet.locator('.sh-type'), where).toHaveText(p.type);
     const ph = phDisplay(p);
     await expect(sheet.locator('.sh-ph .phtag'), where).toHaveText(ph.basis ? `${ph.label} · ${ph.basis}` : ph.label);
     if (p.dilutions.length) await expect(sheet.locator('.dil .dl'), where).toHaveCount(p.dilutions.length);
     else await expect(sheet.locator('.none-msg'), where).toBeVisible();
     // 各部分固定顺序：有的部分可以没有，但出现的顺序不变
-    const heads = (await sheet.locator('h3').allTextContents()).filter((h) => ORDER.includes(h));
+    const heads = await sheet.getByRole('heading', { level: 2 }).allTextContents();
     expect(heads, `${where} 段落顺序`).toEqual(ORDER.filter((h) => heads.includes(h)));
-    expect(await sheet.locator('.facts dt').allTextContents(), `${where} 资料栏`).toEqual(p.category === 'acc' || !p.ph ? ['规格', '适用材质'] : ['规格', '适用材质', 'pH 依据']);
+    expect(await sheet.locator('.facts dt').allTextContents(), `${where} 资料栏`).toEqual(isToolAccessory(p) || !p.ph ? ['规格', '适用材质'] : ['规格', '适用材质', 'pH 依据']);
     // 从「出现在这些流程」随机跳到一个流程，目标流程出现在可视范围
     const rel = sheet.locator('.rel button');
     const n = await rel.count();
@@ -463,9 +496,8 @@ test('探索：随机直接打开产品页、流程锚点和旧版链接', async
     await expect.poll(() => page.locator(`article[id="${f.id}"]`).evaluate((el) => Math.abs(el.getBoundingClientRect().top) < innerHeight / 2), { message: `种子 ${SEED}：/flows#${f.id}` }).toBe(true);
   }
   // 旧版静态站的 /#产品id 链接会以弹窗打开对应产品，关闭后回到列表
-  const legacy = PRODUCTS.filter((p) => /^[LMKC]-/.test(p.id));
   for (let i = 0; i < 3; i++) {
-    const p = legacy[r(legacy.length)];
+    const p = PRODUCTS[r(PRODUCTS.length)];
     // 从站外打开旧链接：每次都是完整加载页面
     await page.goto('about:blank');
     await page.goto(`/#${p.id}`);
@@ -476,7 +508,7 @@ test('探索：随机直接打开产品页、流程锚点和旧版链接', async
   }
   // 已经在首页时再打开旧链接：只有 hash 变化，页面不会重新加载
   await expect(page.locator('dialog.sheet[open]')).toHaveCount(0);
-  const p = legacy[r(legacy.length)];
+  const p = PRODUCTS[r(PRODUCTS.length)];
   await page.evaluate((id) => { location.hash = id; }, p.id);
   await expect(page, `种子 ${SEED}：首页改 hash → ${p.id}`).toHaveURL(new RegExp(`/p/${p.id}$`));
   await expect(page.getByRole('dialog', { name: p.name, exact: true })).toBeVisible();

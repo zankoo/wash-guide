@@ -1,0 +1,261 @@
+{
+  "brand": "N",
+  "flows": [
+    {
+      "id": "f-n-coat",
+      "name": "镀膜前处理与镀膜（最佳附着系统）",
+      "en": "FEYNLAB Optimal Bonding System",
+      "scene": "coated",
+      "tags": ["镀膜前"],
+      "summary": "官方手册和 Prime 产品页的顺序：Pure Wash 洗车 → Prime 黏土除染 → A 系列抛光 → Panel Prep 脱脂 → 镀膜 → 1–3 小时内可罩 Overcoat V3。DIY 可选 The Original 或 Ceramic by Paul Dalton，其余专业镀膜由认证店施工。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["N-pure-wash"],
+          "ratio": { "originalText": "1:400", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 400}}] },
+          "how": "桶洗 1:400 或 PA壶 1:32，由上往下直线擦洗，冲净擦干；很脏时先用 APC 处理顽固污垢。"
+        },
+        { "phase": "除铁（需要时）", "extras": ["铁粉去除剂"], "how": "有嵌入铁粉时先处理（FEYNLAB 没有自家除铁剂）。" },
+        {
+          "phase": "黏土除染",
+          "products": ["N-prime", "N-clay-sponge"],
+          "ratio": { "originalText": "1:15", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 15}}] },
+          "how": "Prime 按 1:15 兑水当润滑液，用黏土或 Rubberized Clay Sponge 滑到表面光滑。"
+        },
+        {
+          "phase": "抛光",
+          "variants": [
+            {
+              "name": "多数车（一步）",
+              "products": ["N-a500"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "DA 3–4 档慢速走 2–4 遍；黑色或软漆再接 A1000 收光。"
+            },
+            {
+              "name": "重度缺陷",
+              "products": ["N-a50", "N-a1000"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "A50 去深划痕、氧化和砂纸痕，再用 A1000 收光；浅色车可用 A50 一步完成。"
+            },
+            {
+              "name": "轻度瑕疵",
+              "products": ["N-a1000"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "DA 4–5 档走 3–4 遍，直接收光。"
+            },
+            {
+              "name": "软漆收光",
+              "products": ["N-ceramic-primer"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "代替 A1000 做最后一步，留下一层比清漆更硬的陶瓷层，后续擦拭不易再出痕。"
+            }
+          ]
+        },
+        {
+          "phase": "脱脂",
+          "products": ["N-panel-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷湿毛巾 A 擦过，马上用毛巾 B 擦干；每次半扇门，至少等 10 分钟再镀膜。"
+        },
+        {
+          "phase": "镀膜",
+          "products": ["N-original", "N-paul-dalton"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "十字 → 画框 → 直线填满 → 交叉；等 75 % 左右固化（手指轻划确认）后用两块布流平，20–40 分钟内检查高点。"
+        },
+        {
+          "phase": "面层（可选）",
+          "products": ["N-overcoat-v3"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "底层擦完 1–3 小时内，用相同手法涂上，增加疏水和自洁。"
+        }
+      ],
+      "notes": [
+        "24 小时内保持干燥，7 天内不要碰化学品和洗车。",
+        "专业镀膜（Ceramic V3、Ultra V3、Ceramic Plus、Self Heal Plus 等）前处理相同，只卖给认证施工店。"
+      ],
+      "url": "https://drive.google.com/file/d/1gugszJCOcy4msThmZe70f9r9PM2m6nB2/view"
+    },
+    {
+      "id": "f-n-maint",
+      "name": "镀膜车日常维护",
+      "en": "FEYNLAB Coating Maintenance",
+      "scene": "coated",
+      "tags": ["日常洗车"],
+      "summary": "官方手册每款镀膜的「施工后护理」：用 Pure Wash 或 Pure Rinseless 洗车，再用 Hybrid Ceramic Detailer 补强；疏水变差时用 APC 配合洗车恢复，每 12 个月补一层 Overcoat V3。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "variants": [
+            {
+              "name": "免冲洗（Pure Rinseless）",
+              "products": ["N-pure-rinseless", "N-plush-mitt"],
+              "ratio": { "originalText": "1:250", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 250}}] },
+              "how": "每 3.75 L 水加 15 ml，手套由上往下洗整块板块，洗完马上擦干。"
+            },
+            {
+              "name": "传统洗车（Pure Wash）",
+              "products": ["N-pure-wash", "N-plush-mitt"],
+              "ratio": { "originalText": "1:400", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 400}}] },
+              "how": "车很脏时用，冲净后擦干。"
+            }
+          ]
+        },
+        {
+          "phase": "擦干 + 补强",
+          "products": ["N-hybrid-detailer", "N-twisted-logic"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在车身或毛巾上擦开擦亮，可以一边擦干一边上。"
+        },
+        {
+          "phase": "恢复疏水（需要时）",
+          "products": ["N-apc"],
+          "ratio": {
+            "originalText": "1:25 – 1:50",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 25, "toWater": 50} }
+            ]
+          },
+          "how": "污垢糊住镀膜、疏水变差时，配合洗车用 APC 清洁，再冲净。"
+        },
+        {
+          "phase": "年度补涂（可选）",
+          "products": ["N-overcoat-v3"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "每 12 个月按镀膜前处理后补一层 Overcoat V3。"
+        }
+      ],
+      "notes": ["刚镀膜 7 天内不要洗车和碰化学品。"],
+      "url": "https://www.feynlab.com/product/feynlab-hybrid-ceramic-detailer/"
+    },
+    {
+      "id": "f-n-wheel",
+      "name": "轮胎轮毂清洁与保护",
+      "en": "FEYNLAB Wheels & Tires",
+      "scene": "wheel",
+      "tags": ["轮胎"],
+      "summary": "Tire & Wheel Cleaner 产品页的建议：深度清洁轮胎和轮毂后，轮毂上 Ceramic Wheel & Caliper，轮胎上 Black Velvet；之后轮胎只用 Pure Wash 清洗。",
+      "steps": [
+        {
+          "phase": "深度清洁",
+          "products": ["N-tire-wheel"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "由下往上喷满轮胎和轮毂，轮毂用软毛刷、轮胎用硬毛刷，冲净；顽固刹车粉另用酸性轮毂清洁剂。"
+        },
+        {
+          "phase": "轮毂脱脂",
+          "products": ["N-panel-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "需要时黏土、抛光后，用 Panel Prep 擦掉油分。"
+        },
+        {
+          "phase": "轮毂镀膜",
+          "products": ["N-wheel-caliper"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "少量交叉涂抹，停留 5–25 分钟（最多 40 分钟）后流平；不要涂刹车盘。"
+        },
+        {
+          "phase": "轮胎封体",
+          "products": ["N-black-velvet"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "轮胎干透后涂 2 层，第一层揉进毛孔，几分钟后再涂第二层；至少等 10 分钟再开车。"
+        }
+      ],
+      "notes": ["涂过 Black Velvet 的轮胎以后用 Pure Wash 或 Pure Rinseless 加软毛刷清洗，不要再用 Tire & Wheel Cleaner。"],
+      "url": "https://www.feynlab.com/product/feynlab-tire-and-wheel-cleaner/"
+    },
+    {
+      "id": "f-n-glass",
+      "name": "玻璃研磨与玻璃镀膜",
+      "en": "FEYNLAB Window Coating System",
+      "scene": "coated",
+      "tags": ["玻璃"],
+      "summary": "官方 Window Coating Kit 两步系统：Window Polish 把玻璃抛到完全亲水（水能摊平）→ 只碰清水、不脱脂 → Window Coating 停留 1 小时以上（最好过夜）再擦。",
+      "steps": [
+        { "phase": "洗车", "products": ["N-pure-wash", "N-pure-rinseless"], "alt": true, "how": "洗净后遮蔽玻璃周边。" },
+        {
+          "phase": "玻璃研磨",
+          "products": ["N-window-polish"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "手工或机器重叠走 2–3 遍，擦净后倒水检测，有水珠就再抛。"
+        },
+        {
+          "phase": "玻璃镀膜",
+          "products": ["N-window-coating"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "方框 → 十字 → 重叠 → 交叉；至少停留 1 小时，最好第二天再用两块布擦净。"
+        }
+      ],
+      "notes": ["研磨后不要用 IPA 或 Panel Prep，会去掉镀膜附着需要的氧化铈反应层。", "1 周内不要用香波和化学品洗车。"],
+      "url": "https://drive.google.com/file/d/1gugszJCOcy4msThmZe70f9r9PM2m6nB2/view"
+    },
+    {
+      "id": "f-n-interior",
+      "name": "内饰清洁与内饰镀膜",
+      "en": "FEYNLAB Interior Ceramic",
+      "scene": "int",
+      "tags": [],
+      "summary": "官方手册 Interior Ceramic 的前处理和施工：吸尘 → 中性清洁剂清洁并晾干 → 非多孔表面 IPA 擦拭 → 少量薄涂、1–2 分钟后流平；日常用稀释 APC 维护。",
+      "steps": [
+        { "phase": "吸尘", "extras": ["吸尘器（软毛刷头）"], "how": "包括缝隙和门板边缘。" },
+        {
+          "phase": "清洁",
+          "products": ["N-interior-cleaner", "N-apc"],
+          "alt": true,
+          "how": "皮革用皮革清洁剂或 Interior Cleaner，塑料、人造革用 Interior Cleaner 或稀释 APC；每块完全晾干，不要上保养剂。"
+        },
+        {
+          "phase": "脱脂",
+          "extras": ["IPA（70–99 %）"],
+          "how": "只用于硬塑料、碳纤维、人造革；裸皮、苯胺皮只用干超纤布。遮蔽缝线和玻璃边。"
+        },
+        {
+          "phase": "内饰镀膜",
+          "products": ["N-interior-ceramic"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "在施工块上取少量，每次 0.1–0.2 m² 交叉薄涂；1–2 分钟后表面微雾时轻轻流平。"
+        }
+      ],
+      "notes": ["24 小时内不要碰、不要沾液体、不要停在阳光下；7 天完全固化。", "日常维护避免 pH 10 以上的强碱、溶剂和硅油类产品。"],
+      "url": "https://drive.google.com/file/d/1gugszJCOcy4msThmZe70f9r9PM2m6nB2/view"
+    },
+    {
+      "id": "f-n-trim",
+      "name": "外饰塑料修复",
+      "en": "FEYNLAB Plastic Restoration",
+      "scene": "daily",
+      "tags": ["塑料"],
+      "summary": "官方手册：洗净 → 需要时 APC 深度清洁 → Panel Prep 擦拭 → 一般老化塑料用 Plastic V2，严重褪色的黑色塑料用 Plastic Black Ultra；之后可罩 Overcoat V3。",
+      "steps": [
+        {
+          "phase": "清洁",
+          "products": ["N-pure-wash", "N-apc"],
+          "how": "先洗车，塑料顽固污垢用 APC（1:10–1:25）刷洗并冲净，完全晾干。"
+        },
+        {
+          "phase": "脱脂",
+          "products": ["N-panel-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在毛巾上擦过塑料件，再用干布擦净。"
+        },
+        {
+          "phase": "修复",
+          "products": ["N-plastic-v2", "N-plastic-black-ultra"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "揉进表面，渗透 5–10 分钟后再薄涂一遍抹匀，擦掉多余的；Black Ultra 只能用于黑色塑料。"
+        },
+        {
+          "phase": "面层（可选）",
+          "products": ["N-overcoat-v3"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "完全固化后再罩，增加疏水和耐久。"
+        }
+      ],
+      "notes": ["4 小时内保持干燥，尽量在阳光下固化；多层间隔 12–24 小时。"],
+      "url": "https://drive.google.com/file/d/1gugszJCOcy4msThmZe70f9r9PM2m6nB2/view"
+    }
+  ],
+  "combos": []
+}

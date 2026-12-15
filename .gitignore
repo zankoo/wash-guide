@@ -43,6 +43,9 @@ next-env.d.ts
 # turborepo
 .turbo
 
+# validated catalog for the app and proxy
+/src/data/generated/
+
 # generated offline worker and browser artifacts
 /public/sw.js
 /test-results/

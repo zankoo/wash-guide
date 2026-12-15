@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, startTransition, use, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { navigateOffline } from '@/lib/connectivity';
 import type { MaterialId } from '@/data/materials';
 import { useFilters, readFilterSearch, updateFilters } from './filter-state';
 import type { BrandId, CategoryId, SceneId } from '@/data/types';
@@ -147,10 +148,9 @@ export function GuideProvider({ children }: { children: ReactNode }) {
       updateFilters({ brand: '', scene: '', q: '' }, true);
     }
     setFlowTarget((t) => ({ id: f.id, seq: (t?.seq ?? 0) + 1 }));
-    // 离线需要已缓存的 HTML，不能依赖未缓存的客户端 RSC。
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    if (!navigator.onLine) { window.location.assign(`/flows${readFilterSearch()}#${f.id}`); return; }
-    if (pathname !== '/flows') router.push(`/flows${readFilterSearch()}`, { scroll: false, transitionTypes: ['nav-forward'] });
+    const href = `/flows${readFilterSearch()}`;
+    if (navigateOffline(null, `${href}#${f.id}`)) return;
+    if (pathname !== '/flows') router.push(href, { scroll: false, transitionTypes: ['nav-forward'] });
   }
 
   return (

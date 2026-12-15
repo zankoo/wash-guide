@@ -8,7 +8,7 @@
 - React Compiler：自动记忆化，不需要手写 `useMemo` / `useCallback`
 - 首页、流程页和产品页在构建时预渲染，HTML / RSC 随版本保存到 Workers Static Assets；拦截路由由 Worker 处理
 - `next/image`：产品图统一来自 `public/img/`，直接分发已有 WebP，不做在线图片转换；缺图产品使用品牌占位图
-- `next/font`：Saira Condensed 构建时下载并自托管
+- `next/font`：Geist 构建时下载并自托管
 - ESLint（`eslint-config-next`）、Vitest
 
 ## 页面与路由
@@ -24,6 +24,10 @@
 ## 目录结构
 
 ```
+catalog/
+  <品牌>/products.json    产品、用量、材质、图片例外、pH 与 SDS
+  <品牌>/flows.json       官方流程和产品组合
+  subcategories.json     子分类定义和显示顺序
 src/
   app/
     (guide)/          产品与流程路由，各自提供所需的目录投影
@@ -32,31 +36,41 @@ src/
     globals.css       全部样式（颜色变量、深色模式）
   components/         卡片、详情、筛选栏等组件；带 'use client' 的是客户端组件
   data/
-    labo-maniac.ts        Labocosmetica / Maniac Line 产品
-    labo-maniac-flows.ts  Labocosmetica / Maniac Line 流程与组合
-    koch.ts / carpro.ts   Koch-Chemie / CarPro 产品、流程与组合
-    mafra.ts / gyeon.ts / bola.ts / feynlab.ts / ps.ts  其他品牌产品与流程
+    schema.ts / recipe.ts 资料录入校验与配方定义，仅构建、报告和测试时执行
+    records.ts            工具配件判定、分支及变体遍历
+    generated/            仅供应用加载的生成文件，Git 忽略
     sds-sources.ts        SDS 来源机构
-    ph.ts                 pH 证据说明与来源标签
+    catalog.ts            产品与流程的列表数据
+    card-ratio.ts         卡片上的使用场景和用量
+    materials.ts          材质标签字典
+    tools.ts              工具名称字典
+    ph.ts                 pH 的卡片摘要、详情与来源标签
     audit.ts              从当前产品生成资料覆盖报告
     taxonomy.ts           品牌、分类、场景
-    types.ts              数据结构说明
+    types.ts              从校验规则推导的数据类型
   lib/                稀释换算、搜索
 public/img/           本地产品图（文件名 = 产品 id）
-scripts/              开发维护命令
+scripts/              目录编译、开发监听、离线缓存与回归检查
 research/             历史核验记录，不作为当前产品数据库
 ```
 
-列表使用精简的展示与搜索投影，首屏仍生成静态 HTML，浏览器按投影筛选并渲染卡片。产品与流程路由各自提供所需数据，完整产品记录、SDS 和施工证据只用于服务端详情页。
+[目录维护指南](catalog/README.md) 说明如何增删资料及填写配比。`scripts/catalog.ts` 读取每个品牌，校验字段、排序与引用。`scripts/generate-catalog.ts` 生成产品、流程、子分类及两个轻量索引。代理只取产品 ID，浏览器导航只取分类摘要。校验库留在构建环境。
 
-`filter-state` 管理 URL 筛选，`guide-state` 管理展开和滚动导航；`catalog-state` 统一计算列表、侧栏、分类和材质计数。共享筛选函数位于 `src/lib/catalog-results.ts`，不会通过 effect 把派生结果写回全局状态。
+列表首屏预渲染为静态 HTML。产品页只传一份卡片字段、材质原文和其余检索词，浏览器用 `indexProducts` 为这批数据建立索引。流程页只传流程所需的产品摘要。完整施工步骤、产品 SDS 和 pH 证据对象留在服务端详情页。
+
+- `filter-state` 读写 URL 筛选条件，`guide-state` 管理展开和滚动导航。`catalog-results.ts` 统一计算结果分组、首项、侧栏计数和空结果建议。每项数字保留其他条件，只替换该项。
+- 列表可以延迟渲染。桌面按回车会按当前输入查找首项，输入法确认和空结果不会打开详情。自动化测试可以等待筛选栏的 `aria-busy="false"`，相邻查询的命中数量可能相同。
+- 型号、重音、全角和瓶身下标由 `search.ts` 统一归一化。`Po` 可查 Pol Star，`Cg₀₁` 可查 Cg0.01。空格分开的词取交集。
+- `local-preference.ts` 统一管理常用产品和换算水量，沿用原有存储键。正常保存的内容在同源标签页间同步。浏览器拒绝写入时会提示更改仅当前页面有效，下次操作时重新尝试保存。
+- 筛选栏和分类标题的实际高度由 `sticky-height.ts` 记录。修改筛选栏或分类导航时，要验证标题换行的宽度以及关闭弹窗后的阅读位置。
 
 ## 本地开发
 
 需要官方 Node.js 22.18+（须包含原生 TypeScript 支持）和 pnpm。
 
 ```bash
-pnpm install
+pnpm install       # 安装后生成目录
+pnpm data:generate # 校验全部源文件并重新生成目录
 pnpm dev          # http://localhost:3000，本地 Workers 运行时
 pnpm test         # 数据完整性、搜索、pH 证据、报告和稀释换算测试
 pnpm data:report  # 当前 SDS / pH 覆盖与来源缺口
@@ -70,7 +84,7 @@ pnpm test:e2e     # 自动构建并启动生产服务，运行浏览器回归
 pnpm check:payload # 对已有生产构建检查 HTML/RSC gzip 预算
 ```
 
-新增或修改数据后运行 `pnpm test`：检查 ID、流程引用、分类、图片、SDS 来源和 R2 托管地址与校验和等约束。SDS、危险成分、图片例外与 pH 证据直接保存在各品牌的产品记录中；子分类排序由 `subcategories.ts` 管理。
+新增或修改资料后运行 `pnpm test`。安装、开发、类型检查、测试和生产构建都会自动校验并生成目录。开发期间修改 `catalog/` 会自动重新生成。如果 JSON 有误，开发服务器会保留上一次正确版本并在终端报告文件和字段位置。生产构建遇到错误则终止。
 
 ### 资料报告
 
@@ -80,7 +94,9 @@ pnpm check:payload # 对已有生产构建检查 HTML/RSC gzip 预算
 pnpm --silent data:report --json > /tmp/wash-guide-audit.json
 ```
 
-报告只读当前产品数据，不联网、不修改目录。统计排除 `category: acc` 的配件，保留洗车泥和套装。pH 分为有数值、仅定性、不适用和未记录四种互斥状态；来源未关联、口径差异是另外两个可重叠的指标。未关联 SDS 不代表网上不存在公开文件，有链接也不等于本次已验证可下载。
+报告直接从 `catalog/` 读取当前资料，统计时排除工具配件，保留洗车泥和套装。配件的 `form` 区分工具和洗车泥，卡片、详情与统计共用 `isToolAccessory` 判定。
+
+pH 分为有数值、仅定性、不适用和未记录四种互斥状态。来源未关联、口径差异是另外两个可重叠的指标。未关联 SDS 不代表网上不存在公开文件，有链接也不等于本次已验证可下载。
 
 JSON 的 `sds.missing`、`ph` 各项和 `hostedSds.missingOriginalUrl` 包含产品 ID、名称、品牌及分类。输出不含运行时间，同一份数据生成相同结果，便于比较。
 
@@ -123,7 +139,13 @@ CI 用 GitHub Actions（`.github/workflows/ci.yml`），只在 PR 上运行，�
 
 ## 数据说明
 
-比例写法沿用官方：1:10 = 1 份原液 + 10 份水；PA壶比例指壶内调配比例。数据整理自各品牌官网产品页、技术资料与施工手册（2026 年 10 月）。施工前请先在不显眼处测试。
+比例 `1:10` 表示 1 份原液加 10 份水，PA 壶比例指壶内调配比例。换算器接受 10 ml 到 100 L 的水量，按整毫升保存。切换显示单位会保留水量精度，小于 1 ml 的原液用量最多保留三位小数。
+
+- 计算器按结构化配比换算，保留原液端点、倒序区间和多个备选值。固定成品总量、瓶盖用量、按说明使用等只展示原文。流程中的多种用法各有独立的场景和配方。
+- 材质筛选只读取 `include`，`exclude` 记录明确排除的材质。两组标签必须互斥。全文搜索仍保留资料原文。
+- pH 数值随附测量口径，区分原液、1% 稀释液、资料标明不适用和暂未收录。
+
+数据整理自各品牌官网产品页、技术资料与施工手册（2026 年 10 月）。施工前请先在不显眼处测试。
 
 ## 离线与缓存更新
 
@@ -136,4 +158,10 @@ CI 用 GitHub Actions（`.github/workflows/ci.yml`），只在 PR 上运行，�
 - 页面最多 100 项（保留首页和流程页），RSC 160 项，图片 128 项，哈希静态资源 256 项。产品图后台更新；构建更新会清理本应用旧版本页面和图片，不清除其他应用的缓存。
 - 外部 SDS 不在离线预存范围内。
 
-浏览器回归覆盖筛选刷新恢复、材质交集、换算、弹窗历史导航、流程目录一致性、离线刷新、收藏详情交互和移动端布局。`check:payload` 限制构建后 HTML/RSC 的 gzip 体积，这不是包含图片、字体和 JS 的整页体积。
+浏览器回归覆盖筛选恢复、材质排除、换算、即时回车、弹窗历史、流程键盘导航、跨标签页收藏、离线刷新和响应式布局。`check:payload` 限制构建后 HTML/RSC 的 gzip 体积，图片、字体和 JS 另计。
+
+以下命令在 WSL 中使用已有生产构建，按指定种子重放浏览器测试并关闭失败重试。修改源码后请先重新构建。
+
+```bash
+PLAYWRIGHT_SKIP_BUILD=1 EXPLORE_SEED=851209 pnpm exec playwright test --retries=0
+```

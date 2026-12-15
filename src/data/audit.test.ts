@@ -4,19 +4,29 @@ import { PRODUCTS } from './index';
 import type { Product } from './types';
 
 const product = (id: string, overrides: Partial<Product> = {}): Product => ({
-  id, brand: 'C', category: 'wash', name: id, type: '', sizes: '', materials: '',
+  id, brand: 'C', category: 'wash', name: id, type: '', sizes: '', materials: { originalText: '—', include: [], exclude: [] },
   dilutions: [], steps: [], notes: [], url: 'https://example.com/product', ...overrides,
 });
 
 describe('目录资料报告', () => {
   it('配件排除，但套装与非配件类别产品不被误判为配件', () => {
     const report = auditCatalog([
-      product('accessory', { category: 'acc' }),
+      product('accessory', { category: 'acc', form: 'tool' }),
       product('kit', { name: 'Coating Kit', category: 'coat' }),
       product('clay', { name: 'Clay Kit', category: 'waterspot' }),
     ]);
     expect(report.scope).toEqual({ total: 3, excludedAccessories: 1, included: 2 });
     expect(report.sds.missing.map((p) => p.id)).toEqual(['clay', 'kit']);
+  });
+
+  it('配件分类里保留洗车泥及含泥块的组合，排除纯工具', () => {
+    const clay = ['K-reinigungsknete-blau', 'K-reinigungsknete-rot', 'C-clays', 'G-clay', 'F-clay-soft', 'F-clay-medium', 'P-perfect-putty', 'P-perfect-putty-purple'];
+    const tools = ['C-polyshave', 'N-clay-sponge', 'P-reset-clay'];
+    for (const id of [...clay, ...tools]) {
+      const actual = PRODUCTS.find((p) => p.id === id)!;
+      expect(actual.category, id).toBe('acc');
+      expect(auditCatalog([actual]).scope.included, id).toBe(clay.includes(id) ? 1 : 0);
+    }
   });
 
   it('缺数值、不适用与缺来源分别统计，有 SDS 也不推断 pH 来源', () => {

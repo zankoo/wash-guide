@@ -1,37 +1,21 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useId, useState } from 'react';
+import { createLocalPreference } from '@/lib/local-preference';
+import { TOOL_NAME } from '@/data/tools';
 import type { DilutionRow } from '@/data/types';
-import { VOLUMES, convert, formatMl, isVolume, parseWater, type Volume } from '@/lib/dilution';
+import { VOLUMES, conversionLines, formatWater, isVolume, parseWater, type Volume } from '@/lib/dilution';
 
-// 换算水量记在 localStorage，所有产品共用（沿用旧版的 key）
-const KEY = 'mafra-water';
-const listeners = new Set<() => void>();
-const subscribeHydration = () => () => {};
-const clientReady = () => true;
-const serverReady = () => false;
-
-function readVolume(): Volume {
-  try {
-    const raw = localStorage.getItem(KEY);
-    const v = raw === 'auto' ? 'auto' : Number(raw);
-    return isVolume(v) ? v : 'auto';
-  } catch {
-    return 'auto';
-  }
-}
-
-function writeVolume(v: Volume) {
-  try {
-    localStorage.setItem(KEY, String(v));
-  } catch {}
-  listeners.forEach((l) => l());
-}
-
-function subscribe(l: () => void) {
-  listeners.add(l);
-  return () => listeners.delete(l);
-}
+// 沿用旧版的存储键，各产品共用上一次有效的水量。
+const { useSnapshot: useWater, write: writeVolume } = createLocalPreference<Volume>({
+  key: 'mafra-water',
+  initial: 'auto',
+  decode(raw) {
+    const ml = Number(raw);
+    return isVolume(ml) ? Math.round(ml) : 'auto';
+  },
+  encode: String,
+});
 
 function splitRatio(ratio: string): [string, string] {
   const i = ratio.indexOf('（');
@@ -39,16 +23,19 @@ function splitRatio(ratio: string): [string, string] {
   return single ? [ratio.slice(0, i).trim(), ratio.slice(i + 1, -1)] : [ratio, ''];
 }
 
-export function DilutionTable({ rows }: { rows: DilutionRow[] }) {
+export function DilutionTable({ rows, heading: Heading }: { rows: DilutionRow[]; heading: 'h2' | 'h3' }) {
   // 公网慢速加载时，先显示配比；事件处理器就绪后才开放换算按钮，避免吞掉首次点击。
-  const ready = useSyncExternalStore(subscribeHydration, clientReady, serverReady);
-  const vol = useSyncExternalStore(subscribe, readVolume, () => 'auto' as const);
-  const canConvert = rows.some(([, r, tool]) => convert(r, tool, vol));
-
+  const { value: saved, ready, temporary } = useWater();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
-  const isCustom = vol !== 'auto' && !VOLUMES.some(([v]) => v === vol);
   const parsed = parseWater(draft);
+  const invalid = draft !== '' && parsed === null;
+  const errorId = useId();
+  // 编辑期间只显示当前有效输入的换算值，避免沿用旧数字或被其他标签页的水量覆盖。
+  const vol = editing && parsed ? parsed : saved;
+  const conversions = rows.map(({ ratio, tool }) => conversionLines(ratio, tool, vol));
+  const canConvert = conversions.some((lines) => lines.length > 0);
+  const isCustom = vol !== 'auto' && !VOLUMES.some(([v]) => v === vol);
 
   function commit() {
     if (parsed) {
@@ -60,7 +47,7 @@ export function DilutionTable({ rows }: { rows: DilutionRow[] }) {
   return (
     <>
       <div className="dil-h">
-        <h3>稀释比例</h3>
+        <Heading>稀释比例</Heading>
         {canConvert && (
           <>
             <span className="vol" role="group" aria-label="按水量换算">
@@ -87,7 +74,7 @@ export function DilutionTable({ rows }: { rows: DilutionRow[] }) {
                   setEditing(true);
                 }}
               >
-                {isCustom && !editing ? formatMl(vol) : '自定义'}
+                {isCustom && !editing ? formatWater(vol) : '自定义'}
               </button>
             </span>
             {editing ? (
@@ -112,7 +99,8 @@ export function DilutionTable({ rows }: { rows: DilutionRow[] }) {
                       if (water) writeVolume(water);
                     }}
                     placeholder="如 750、1.5L"
-                    aria-invalid={draft !== '' && !parsed}
+                    aria-invalid={invalid}
+                    aria-describedby={invalid ? errorId : undefined}
                   />
                 </label>
                 <button type="submit" disabled={!parsed}>
@@ -121,38 +109,38 @@ export function DilutionTable({ rows }: { rows: DilutionRow[] }) {
                 <button type="button" className="ghost" onClick={() => setEditing(false)}>
                   收起
                 </button>
-                {draft !== '' && !parsed && <span className="verr">请输入 10 ml 到 100 L 之间的水量</span>}
+                {invalid && <span id={errorId} className="verr">请输入 10 ml 到 100 L 之间的水量</span>}
               </form>
             ) : (
               <span className="vnote">
                 {vol === 'auto'
                   ? '常用水量：PA壶 300 ml，喷雾壶 2 L，桶洗 10 L，其他 1 L'
-                  : `按每 ${formatMl(vol)} 水换算原液用量`}
+                  : `按每 ${formatWater(vol)} 水换算原液用量`}
               </span>
             )}
+            {temporary && <span className="save-note" role="status">水量仅本页有效，刷新后将丢失。</span>}
           </>
         )}
       </div>
       <div className="dil">
-        {rows.map(([scene, ratio, tool], i) => {
-          const c = convert(ratio, tool, vol);
+        {rows.map(({ scene, originalText, tool }, i) => {
+          const lines = conversions[i];
           // 「1:50（20 ml/L）」：比例本身大字显示，括号里的官方原文写法放到下面
-          const [main, note] = splitRatio(ratio);
+          const [main, note] = splitRatio(originalText);
           return (
             <div className="dl" key={i}>
               <div>
                 <div className="sc">{scene}</div>
-                {tool && tool !== '—' && <span className="tl">{tool}</span>}
+                {tool !== 'none' && <span className="tl">{TOOL_NAME[tool]}</span>}
               </div>
               <div className="rt">
                 <div className={main.length > 12 ? 'rv long' : 'rv'}>{main}</div>
                 {note && <span className="rn">{note}</span>}
-                {c && (
+                {lines.length > 0 && (!editing || parsed !== null) && (
                   // 换水量时重新挂载，播放一次短暂的入场动画，提示数字变了
                   <span className="cc" key={String(vol)}>
-                    {/* 范围比例有两个换算结果，各占一行，不在中间断开 */}
-                    {c.split('　～　').map((part) => (
-                      <span key={part}>{part}</span>
+                    {lines.map((line, endpoint) => (
+                      <span key={endpoint}>{line}</span>
                     ))}
                   </span>
                 )}

@@ -1,0 +1,413 @@
+{
+  "brand": "C",
+  "flows": [
+    {
+      "id": "f-c-cq-maint",
+      "name": "CQUARTZ 镀膜车维护洗车",
+      "en": "CARPRO How-To · CQUARTZ Maintenance",
+      "scene": "coated",
+      "tags": ["日常洗车", "轮毂"],
+      "summary": "CARPRO 官方镀膜车维护指南，分六步：除染、预洗、细节手洗、擦干、封体与上光、配件。按周期执行可保持 CQUARTZ 镀膜的疏水和光泽。",
+      "steps": [
+        {
+          "phase": "轮毂轮胎除染",
+          "products": ["C-ironx"],
+          "extras": ["轮毂刷"],
+          "pH": "neu",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "IronX 喷在轮毂上停约 2 分钟 → 刷洗 → 再停 2 分钟 → 冲洗。已镀膜车漆和轮毂每 6 个月一次，未镀膜轮毂每 1–2 个月一次。哑光 / 磨砂轮毂先用 Lift 或 MultiX 预喷冲洗。"
+        },
+        {
+          "phase": "轮胎清洁",
+          "products": ["C-multix"],
+          "extras": ["较硬的刷子"],
+          "pH": "alk",
+          "ratio": { "originalText": "1:5", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 5}}] },
+          "how": "MultiX 1:5 配较硬的刷子刷洗轮胎。"
+        },
+        {
+          "phase": "预洗",
+          "pH": "alk",
+          "variants": [
+            {
+              "name": "Lift 泡沫预洗",
+              "products": ["C-lift"],
+              "pH": "alk",
+              "ratio": { "originalText": "1:10", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 10}}] },
+              "how": "最好用 PA壶或泡沫喷壶延长停留时间，内轮拱也要喷到，再从车顶往下冲洗。用热水效果更好。冬季每 1–2 个月、夏季每 3 个月一次。"
+            },
+            {
+              "name": "MultiX 预洗",
+              "products": ["C-multix"],
+              "pH": "alk",
+              "ratio": { "originalText": "1:20", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 20}}] },
+              "how": "同样建议用 PA壶或泡沫喷壶，内轮拱也要喷到，从车顶往下冲洗。"
+            }
+          ]
+        },
+        {
+          "phase": "细节手洗",
+          "products": ["C-reset", "C-merino-mitt", "C-detailing-brushes"],
+          "extras": ["两个水桶", "超纤洗车手套（车身下部）"],
+          "pH": "alk",
+          "ratio": { "originalText": "1:500", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 500}}] },
+          "how": "Reset 1:500。先用软毛细节刷清洁窄缝，再用两桶法配美利奴羊毛手套手洗；车身下部用超纤手套。玻璃可用 Clarify。从车顶往下冲洗。不要在阳光直射下洗，不要让香波干掉。"
+        },
+        {
+          "phase": "擦干",
+          "products": ["C-dhydrate"],
+          "extras": ["GlassFiber 玻璃巾", "吹水机 / 压缩空气"],
+          "how": "把 DHydrate 平铺拖过表面；玻璃用 GlassFiber 毛巾；剩余水分用吹水机或压缩空气吹掉。"
+        },
+        {
+          "phase": "封体",
+          "products": ["C-reload", "C-elixir"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "每 3 个月一次：Reload 喷上擦掉；或 EliXir 快速美容剂双毛巾法施工。"
+        },
+        {
+          "phase": "轮胎饰条上光",
+          "products": ["C-perl"],
+          "extras": ["轮胎海绵 / 超纤施工棉"],
+          "ratio": { "originalText": "按标签稀释", "parts": [{"recipe": {"kind": "instruction", "method": "label"}}] },
+          "how": "Perl 按标签比例稀释，用轮胎海绵或超纤施工棉施工；轮胎每月一次。"
+        }
+      ],
+      "notes": [
+        "指南还推荐：稀释瓶（Dilute）、施工棉、美利奴羊毛和超纤洗车手套、超纤毛巾和细节刷。",
+        "Perl 官方比例：轮胎 / 橡胶原液至 1:1，外部塑料 1:3，见 Perl 产品页。"
+      ],
+      "url": "https://carpro.global/wp-content/uploads/2021/03/CP_HOWTO_CQ-maintenance-1.pdf"
+    },
+    {
+      "id": "f-c-coat-prep",
+      "name": "陶瓷镀膜施工（CQ Lite 2.0 说明书）",
+      "en": "CQUARTZ Lite 2.0 Application",
+      "scene": "coated",
+      "tags": ["交通膜 / 深度清洁", "新车"],
+      "summary": "官方 CQ Lite 2.0 说明书给出的完整施工顺序：洗车 → IronX / TarX / 黏土完全除染 → 需要时抛光 → Eraser 脱脂 → 镀膜 → 4 小时后 Reload 或 Release 保护。",
+      "steps": [
+        {
+          "phase": "洗车",
+          "products": ["C-reset"],
+          "pH": "alk",
+          "ratio": { "originalText": "1:500", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 500}}] },
+          "how": "先洗车（说明书写作 Wash，香波以 Reset 为例，比例见 Reset 产品页）。"
+        },
+        {
+          "phase": "除铁",
+          "products": ["C-ironx"],
+          "pH": "neu",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷上停留 3–5 分钟至变紫红，用湿软海绵揉开后彻底冲洗。"
+        },
+        {
+          "phase": "去柏油",
+          "products": ["C-tarx"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在干燥表面反应 2–3 分钟（不超过 7–10 分钟），之后洗车。"
+        },
+        { "phase": "黏土", "products": ["C-clays", "C-claylube"], "how": "喷 ClayLube 后不加压滑动黏土，经常折叠，彻底冲洗。" },
+        {
+          "phase": "抛光（可选）",
+          "products": ["C-ultracut", "C-clearcut", "C-fixer", "C-reflect"],
+          "alt": true,
+          "how": "说明书写「可在 Eraser 前抛光去除缺陷」，未指定具体抛光剂；按漆面状况选择 CARPRO 研磨 / 抛光剂。"
+        },
+        {
+          "phase": "脱脂",
+          "products": ["C-eraser"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "Eraser 喷上后用超纤布擦掉；表面须冷却且干燥。"
+        },
+        {
+          "phase": "镀膜",
+          "products": ["C-cq-lite"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "交叉纹路涂满约 60×60 cm，薄而均匀；至少 5 分钟闪干后擦掉（最长 15 分钟）。2 小时内可修补漏涂或高点。保持干燥 4 小时，前 24 小时擦掉水珠。"
+        },
+        {
+          "phase": "固化期保护",
+          "products": ["C-reload", "C-release"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "施工 4 小时后上 Reload 或 Release，防止前 48 小时出现水斑。"
+        }
+      ],
+      "notes": [
+        "其他 CQUARTZ / DQUARTZ 镀膜的施工细节（层数、闪干、层间时间）不同，见各产品条目。",
+        "CQ UK 3.0 说明书：最后一层 60 分钟后上 Reload；CQ SiC 说明书：不需要再上 Reload。"
+      ],
+      "url": "https://carpro.nyc3.digitaloceanspaces.com/CARPRO_CQ_Lite2_Manual_fde700b1ce.pdf"
+    },
+    {
+      "id": "f-c-hydro2",
+      "name": "洗车 + HydrO2 喷涂即冲封体",
+      "en": "HydrO2 Spray & Rinse",
+      "scene": "daily",
+      "tags": ["保护 / 镀膜车"],
+      "summary": "官方 HydrO2 用法：洗车冲洗后，湿车喷 1:6 的 HydrO2 细雾，30 秒内冲掉，再擦干收尾，最长 6 个月以上保护。",
+      "steps": [
+        {
+          "phase": "洗车并冲洗",
+          "products": ["C-reset"],
+          "pH": "alk",
+          "ratio": { "originalText": "1:500", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 500}}] },
+          "how": "先洗车并冲洗（Reset 比例见产品页）。"
+        },
+        {
+          "phase": "喷涂即冲",
+          "variants": [
+            {
+              "name": "HydrO2 浓缩",
+              "products": ["C-hydro2"],
+              "ratio": { "originalText": "1:6", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 6}}] },
+              "how": "按 1:6（最少）稀释，在一个区域上喷细雾，30 秒内冲洗该区域及被飘到的地方，绕车重复。"
+            },
+            {
+              "name": "HydrO2 Lite 即用",
+              "products": ["C-hydro2-lite"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "阴凉处，一次在 2–3 个板块上喷细雾，立即彻底冲洗，绕车重复。"
+            }
+          ]
+        },
+        { "phase": "擦干收尾", "products": ["C-dhydrate"], "how": "擦干车辆，最后用干净毛巾轻擦一遍。" }
+      ],
+      "notes": ["除非官方另有说明，不要在阳光下施工。", "HydrO2 可叠加在任何 CQUARTZ 镀膜上。"],
+      "url": "https://carpro.global/product/hydro2/"
+    },
+    {
+      "id": "f-c-descale",
+      "name": "Descale 酸性除垢洗车",
+      "en": "Descale Acidic Wash",
+      "scene": "tfr",
+      "tags": ["保护 / 镀膜车", "水垢 / 水斑"],
+      "summary": "官方 Descale 用法：轻度污染当泡沫预洗再手洗；较重污染逐板手洗、延长停留。可去交通膜和矿物沉积，恢复镀膜性能。",
+      "steps": [
+        {
+          "phase": "泡沫预洗",
+          "products": ["C-descale"],
+          "pH": "acid",
+          "ratio": { "originalText": "1:10", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 10}}] },
+          "how": "泡沫喷壶或喷雾壶 1:10，当作泡沫预洗喷上，尽量延长停留时间但不要干掉，然后冲洗。"
+        },
+        {
+          "phase": "手洗",
+          "products": ["C-descale"],
+          "extras": ["洗车手套"],
+          "pH": "acid",
+          "ratio": { "originalText": "1:100", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 100}}] },
+          "how": "水桶 1:100。较重污染逐板施工，先做水平面，每块让 Descale 多停留一会儿但不要干掉，必要时重复。"
+        },
+        { "phase": "冲洗", "how": "用清水彻底冲洗。" }
+      ],
+      "notes": ["Descale 也可用于去除旧蜡 / 封体、抛光前处理和抛光后脱脂。"],
+      "url": "https://carpro.global/product/descale/"
+    },
+    {
+      "id": "f-c-tyre",
+      "name": "轮胎清洁与封体",
+      "en": "ReTyre + DarkSide / BlackOut 2.0",
+      "scene": "wheel",
+      "tags": [],
+      "summary": "官方组合：先用 ReTyre 深层清洁轮胎直到泡沫变白，晾干后用 DarkSide 封体（约 3 个月），或用 CQUARTZ BlackOut 2.0 镀膜。",
+      "steps": [
+        {
+          "phase": "轮毂清洁",
+          "products": ["C-wheelx"],
+          "extras": ["Flat/Spot 轮毂刷 / WheelsMitt"],
+          "pH": "acid",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "大量喷在轮毂、轮拱、卡钳上，停留 1–2 分钟不要干掉，必要时刷洗，5 分钟内冲洗。不要用于裸铝和车漆。"
+        },
+        {
+          "phase": "轮胎深层清洁",
+          "products": ["C-retyre"],
+          "extras": ["中硬刷"],
+          "pH": "alk",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "高压水冲掉浮尘 → 大量喷 ReTyre 停 30 秒 → 把产品喷在刷子上刷洗 → 冲洗 → 重复直到泡沫变白。"
+        },
+        {
+          "phase": "轮胎保护",
+          "variants": [
+            {
+              "name": "DarkSide 封体",
+              "products": ["C-darkside", "C-darkside-brush"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "轮胎干燥后，在施工海绵或 DarkSide BRUSH 上挤 2–3 下抹满胎壁，远离水晾干 1–2 小时。最长约 3 个月。",
+              "src": "https://carpro.global/product/darkside/"
+            },
+            {
+              "name": "BlackOut 2.0 镀膜",
+              "products": ["C-cq-blackout"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "轮胎完全干燥后（可用 ReTyre 或 MultiX 清洁），倒一条到轮胎海绵上涂满胎壁，10 分钟后用麂皮布擦匀；可 1–2 小时后上第二层。完全固化 12 小时，3 天内避免香波。",
+              "src": "https://carpro.nyc3.digitaloceanspaces.com/CARPRO_CQ_Black_Out_2_Manual_45cdf31f39.pdf"
+            }
+          ]
+        }
+      ],
+      "notes": ["WheelX 步骤来自 WheelX 产品页；该页推荐 ReTyre 作为最佳轮胎清洁方案。"],
+      "url": "https://carpro.global/product/darkside/"
+    },
+    {
+      "id": "f-c-leather",
+      "name": "皮革清洁与护理",
+      "en": "SkinCare · Cleanse + Lotion",
+      "scene": "int",
+      "tags": [],
+      "summary": "官方 SkinCare 套装：泡沫清洁剂 Cleanse 配皮革刷清洁毛孔，再用 Lotion 配 MicroBuff 施工棉护理。需要长效保护时改用 Inside 清洁 + CQUARTZ Leather 2.0 镀膜。",
+      "steps": [
+        {
+          "phase": "清洁",
+          "products": ["C-cleanse"],
+          "extras": ["CARPRO 皮革刷", "Terry 毛巾"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "泡沫喷在刷子和一块皮革上，轻压多方向刷洗，用 Terry 毛巾擦掉；不时冲洗刷子。"
+        },
+        {
+          "phase": "护理",
+          "products": ["C-lotion"],
+          "extras": ["MicroBuff 施工棉"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "皮革干燥后，取豌豆大小在 40×40 cm 区域抹开按摩，用 Terry 毛巾擦去多余部分。"
+        }
+      ],
+      "branch": {
+        "name": "改为皮革镀膜（Leather 2.0 说明书）",
+        "steps": [
+          {
+            "phase": "清洁",
+            "products": ["C-inside"],
+            "ratio": { "originalText": "1:5", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 5}}] },
+            "how": "用 Inside 清除污垢、湿气和油脂（不留封体或护理剂），有残留用湿毛巾擦掉。"
+          },
+          {
+            "phase": "镀膜",
+            "products": ["C-cq-leather"],
+            "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+            "how": "挤一条到施工块海绵面，揉入褶皱和毛孔，2–3 分钟内擦掉多余部分；第二层前等待 30 分钟（风扇）至 2 小时（15 °C）。前 3 天不要清洁皮革。"
+          }
+        ]
+      },
+      "notes": ["Inside 1:5 为官方「轻度清洁 / 内饰塑料」比例。"],
+      "url": "https://carpro.global/product/skincarekit/"
+    }
+  ],
+  "combos": [
+    {
+      "id": "c-c-bugout",
+      "base": "f-c-cq-maint",
+      "at": "在第 3 步「预洗」之前",
+      "name": "夏季虫尸预处理",
+      "scene": "coated",
+      "tags": ["日常洗车"],
+      "summary": "虫尸要尽早处理。BugOut 泡沫不飞溅，对镀膜、玻璃和 PPF 安全，处理后接着正常洗车。",
+      "steps": [
+        {
+          "phase": "虫尸预处理",
+          "products": ["C-bugout"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "摇匀后喷在虫尸上，等 5–30 秒开始溶解，需要时用超纤布轻擦；停留不超过 5 分钟，避免阳光直射。之后用 Reset 洗车或 ECH2O 去除残留。"
+        }
+      ],
+      "notes": [],
+      "url": "https://carpro.global/product/bugout/"
+    },
+    {
+      "id": "c-c-ironxss",
+      "base": "f-c-cq-maint",
+      "at": "替换第 3 步「预洗」",
+      "name": "除铁泡沫预洗",
+      "scene": "coated",
+      "tags": ["交通膜 / 深度清洁"],
+      "summary": "IronX Snow Soap 把除铁和泡沫预洗合为一步，对 CQUARTZ / DQUARTZ 镀膜安全，适合镀膜车半年一次的除染。",
+      "steps": [
+        {
+          "phase": "除铁泡沫",
+          "products": ["C-ironx-ss"],
+          "pH": "neu",
+          "ratio": {
+            "originalText": "PA壶原液 · 桶洗 1:8",
+            "parts": [
+              { "tool": "foam", "recipe": {"kind": "neat"} },
+              { "tool": "bucket", "recipe": {"kind": "ratio", "concentrate": 1, "water": 8} }
+            ]
+          },
+          "how": "PA壶不稀释、关闭调节阀覆盖整车；或手套 / 水桶 1:8。停留到铁粉反应变色，不要干掉，彻底冲洗。"
+        }
+      ],
+      "notes": [],
+      "url": "https://carpro.global/product/ironxss/"
+    },
+    {
+      "id": "c-c-hydro2foam",
+      "base": "f-c-cq-maint",
+      "at": "替换第 4 步「细节手洗」",
+      "name": "洗涂一步",
+      "scene": "coated",
+      "tags": ["日常洗车"],
+      "summary": "HydrO2 Foam 是中性香波，洗车同时留下硅壳保护（约 3 个月），省去单独封体步骤。",
+      "steps": [
+        {
+          "phase": "洗涂一步",
+          "products": ["C-hydro2-foam"],
+          "pH": "acid",
+          "ratio": {
+            "originalText": "PA壶 1:9 · 桶洗 1:20",
+            "parts": [
+              { "tool": "foam", "recipe": {"kind": "ratio", "concentrate": 1, "water": 9} },
+              { "tool": "bucket", "recipe": {"kind": "ratio", "concentrate": 1, "water": 20} }
+            ]
+          },
+          "how": "阴凉处先冲湿整车。PA壶 1:9（阀门完全关闭）覆盖整车后立即用手套洗并冲洗；或水桶 1:20 一次洗一个区域并立即冲洗。用 DHydrate 擦干或吹干。"
+        }
+      ],
+      "notes": ["阳光直射或高温表面可能出现条纹，用湿超纤布蘸产品擦掉即可。"],
+      "url": "https://carpro.global/product/hydro2foam/"
+    },
+    {
+      "id": "c-c-spotless",
+      "base": "f-c-cq-maint",
+      "at": "第 4 步「细节手洗」之后",
+      "name": "水斑 / 水垢处理",
+      "scene": "coated",
+      "tags": ["水垢 / 水斑"],
+      "summary": "Spotless 2.0 官方要求先用 Reset 洗车、冲洗并擦干，再逐板去除矿物沉积。对 CQUARTZ 镀膜安全。",
+      "steps": [
+        {
+          "phase": "去水斑",
+          "products": ["C-spotless"],
+          "extras": ["两条湿 Terry Weave 毛巾"],
+          "pH": "acid",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "室内或阴凉处、冷板施工。喷在板块或湿毛巾上抹开，停 30 秒–1 分钟后擦拭，不要干掉；用第二条湿毛巾擦掉。每块冲水擦干后再做下一块。"
+        }
+      ],
+      "notes": ["可能影响玻璃镀膜、传统封体和蜡；不要直接喷玻璃。"],
+      "url": "https://carpro.global/product/spotless/"
+    },
+    {
+      "id": "c-c-gliss",
+      "base": "f-c-coat-prep",
+      "at": "替换第 8 步「固化期保护」",
+      "name": "镀膜加 Gliss 2.0 面层",
+      "scene": "coated",
+      "tags": [],
+      "summary": "CQUARTZ Gliss 2.0 可作 CQ / DQ 镀膜的超滑面层，提升疏油性和抗水斑能力。",
+      "steps": [
+        {
+          "phase": "面层",
+          "products": ["C-cq-gliss"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "底层 CQUARTZ 施工超过 4 小时后（红外灯固化则 45 分钟）施工。每次 50×50 cm，出现白雾立即擦掉；多层间隔 1 小时。保持干燥 1 小时，24 小时内擦掉水分，5–7 天内避免清洁剂。"
+        }
+      ],
+      "notes": [],
+      "url": "https://carpro.nyc3.digitaloceanspaces.com/CARPRO_CQ_Gliss_Manual_68150d4031.pdf"
+    }
+  ]
+}

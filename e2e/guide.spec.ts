@@ -1,12 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const errors = new WeakMap<Page, string[]>();
-test.beforeEach(({ page }) => {
-  const messages: string[] = [];
-  errors.set(page, messages);
-  page.on('pageerror', (error) => messages.push(error.message));
-});
-test.afterEach(({ page }) => expect(errors.get(page)).toEqual([]));
+test.afterEach(async ({ page }) => expect(await page.pageErrors({ filter: 'all' })).toEqual([]));
 
 async function workerReady(page: Page) {
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
@@ -98,30 +92,30 @@ test('分类标题吸顶时紧贴筛选栏，中间不露出滚动内容', async
   }
 });
 
-test('桌面左栏按 品牌 → 材质 → 分类 排列', async ({ page }) => {
+test('桌面左栏按 品牌 → 分类 排列，适用材质收在顶栏下拉', async ({ page }) => {
   for (const width of [1440, 1100]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const side = page.getByRole('complementary', { name: '索引' });
     const top = async (name: RegExp) => (await side.getByRole('heading', { name }).boundingBox())!.y;
-    const [brand, material, category] = [await top(/^品牌$/), await top(/^适用材质/), await top(/^分类/)];
-    expect(brand, `${width}px`).toBeLessThan(material);
-    expect(material, `${width}px`).toBeLessThan(category);
+    const [brand, category] = [await top(/^品牌$/), await top(/^分类/)];
+    expect(brand, `${width}px`).toBeLessThan(category);
+    await expect(side.getByRole('heading', { name: /^适用材质/ })).toHaveCount(0);
+    await expect(page.locator('.bar .mat-pick select')).toBeVisible();
   }
 });
 
 test('适用材质单选：选另一个材质会替换当前选择', async ({ page }) => {
   await page.goto('/');
-  const side = page.getByRole('complementary', { name: '索引' });
-  const mats = side.locator('.side-sec', { has: page.getByRole('heading', { name: '适用材质' }) });
-  await mats.getByRole('button', { name: /^塑料/ }).click();
-  await mats.getByRole('button', { name: /^车漆/ }).click();
+  const mat = page.locator('.bar .mat-pick select');
+  await mat.selectOption('plastic');
+  await mat.selectOption('paint');
   await expect(page).toHaveURL(/[?&]material=paint(&|$)/);
-  await expect(mats.locator('button[aria-pressed="true"]')).toHaveCount(1);
-  await expect(mats.locator('button[aria-pressed="true"] .ind')).toHaveCount(1);
+  await expect(mat).toHaveValue('paint');
+  await expect(page.locator('.bar .mat-pick')).toHaveClass(/\bon\b/);
   await expect(page.locator('.active-filters')).toContainText('材质：车漆');
   await expect(page.locator('.active-filters')).not.toContainText('塑料');
-  await mats.getByRole('button', { name: /^全部/ }).click();
+  await mat.selectOption('');
   await expect(page).not.toHaveURL(/material=/);
 });
 
@@ -231,6 +225,12 @@ test('离线刷新带筛选参数的页面，收藏详情可交互且能返回',
   await page.goBack();
   await expect(page.locator('main .card')).toHaveCount(1);
   await expect(page.locator('.offline-status')).toBeVisible();
+  // 键盘打开同一收藏也应走 HTML 缓存，并携带当前筛选条件。
+  const search = page.getByRole('searchbox');
+  await search.fill('Reset');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/\/p\/C-reset\?category=fav&q=Reset$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Reset' })).toBeVisible();
 });
 
 test('未缓存详情离线有明确回退，RSC 缓存不会返回 HTML', async ({ page, context }) => {
@@ -272,4 +272,41 @@ test('重新载入列表以后，前进到旧的产品记录仍显示正确详�
   await page.goForward();
   await expect(page).toHaveURL(new URL(href!, page.url()).href);
   await expect(page.locator('.sh-name:visible')).toHaveText(name);
+});
+
+test('考赫官方瓶身缩写可直接搜到对应产品并排在首位，卡片、详情与流程均有展示', async ({ page }) => {
+  await page.goto('/');
+  const search = page.getByRole('searchbox');
+  for (const [query, id, code, name] of [
+    ['Po', 'K-pol-star', 'Po', 'Pol Star'],
+    ['H9₀₂', 'K-heavy-cut-h902', 'H9.02', 'Heavy Cut H9.02'],
+    ['Cg₀₁', 'K-ceramic-glass-cg001', 'Cg0.01', 'Ceramic Glass Cg0.01'],
+    ['S0.02', 'K-spray-sealant', 'S0.02', 'Spray Sealant'],
+    ['s003', 'K-hydro-foam-sealant', 'S0.03', 'Hydro Foam Sealant'],
+    ['Gs', 'K-green-star', 'Gs', 'Green Star'],
+    ['Gla', 'K-glas-star', 'Gla', 'Glas Star'],
+    ['Mzr', 'K-mehrzweckreiniger', 'Mzr', 'Mehrzweckreiniger'],
+    ['Qs+', 'K-quick-shine-plus', 'Qs+', 'Quick & Shine +'],
+  ] as const) {
+    await search.fill(query);
+    const first = page.locator('.results .card').first();
+    await expect(first, query).toHaveAttribute('href', new RegExp(`^/p/${id}\\?`));
+    await expect(first.locator('.code'), query).toHaveText(code);
+    if (code === 'Po') await expect(first).toHaveAccessibleName(/Koch Po Pol Star/);
+    if (code === 'H9.02') await expect(first).toHaveAccessibleName(/Koch Heavy Cut H9\.02/);
+    await expect(first.locator('.nm'), query).toHaveText(name);
+  }
+  await page.locator('.results .card').first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.sh-tag .code')).toHaveText('Qs+');
+  await expect(dialog.locator('.sh-name')).toHaveText('Quick & Shine +');
+  await page.goto('/flows?q=S0.02');
+  const flow = page.locator('article#f-k-ceramic');
+  await expect(flow).toBeVisible();
+  await expect(flow.locator('.pc[href^="/p/K-spray-sealant"] .code')).toHaveText('S0.02');
+  await search.fill('Po');
+  await expect(page.locator('#f-k-int .pc[href^="/p/K-pol-star"] .code').first()).toHaveText('Po');
+  await page.goto('/p/K-pol-star');
+  await expect(page).toHaveTitle(/^Pol Star \(Po\)/);
 });
