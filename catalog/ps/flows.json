@@ -1,0 +1,293 @@
+{
+  "brand": "P",
+  "flows": [
+    {
+      "id": "f-p-interior",
+      "name": "地毯与织物三步清洁（Double Black 内饰清洁系统）",
+      "en": "P&S Double Black Interior Cleaning System",
+      "scene": "int",
+      "tags": ["地毯", "除味"],
+      "summary": "官方标签写明的三步系统：Terminator 酶清洁先处理污渍 → Carpet Bomber 1:5 – 1:8 整片清洁 → Finisher 过氧化物除味除渍，最后吸尘或抽洗。",
+      "steps": [
+        { "phase": "准备", "extras": ["地毯刷", "吸尘器"], "how": "先干刷、吸尘地毯和座椅。" },
+        {
+          "phase": "Step 1 污渍",
+          "products": ["P-terminator"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "直接喷在污渍上，再处理整片区域。"
+        },
+        {
+          "phase": "Step 2 整片清洁",
+          "products": ["P-carpet-bomber"],
+          "ratio": {
+            "originalText": "1:5 – 1:8",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 5, "toWater": 8} }
+            ]
+          },
+          "how": "在 Terminator 之后轻喷一层，至少作用 3 分钟，用蒸汽机或地毯刷刷洗，然后吸尘或抽洗。"
+        },
+        {
+          "phase": "Step 3 除味",
+          "products": ["P-finisher"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在织物上作用 5–10 分钟，不需要冲洗。"
+        }
+      ],
+      "notes": ["Terminator 和 Carpet Bomber 也可以单独使用。"],
+      "url": "https://psdetailproducts.com/products/carpet-bomber-carpet-doubleblack-collection"
+    },
+    {
+      "id": "f-p-leather",
+      "name": "皮革 / 塑料内饰清洁与保养",
+      "en": "P&S Interior Leather & Trim",
+      "scene": "int",
+      "tags": ["皮革"],
+      "summary": "Xpress Interior Cleaner 标签的做法：原液或 1:1 喷到起泡，刷洗后用湿毛巾擦净，再上 Leather Treatment；平时用 Swift 一步清洁上光。",
+      "steps": [
+        {
+          "phase": "清洁",
+          "products": ["P-xpress", "P-side-kick"],
+          "ratio": {
+            "originalText": "原液 – 1:1",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": "neat", "toWater": 1} }
+            ]
+          },
+          "how": "喷足量直到起泡，用刷洗垫、软毛刷或毛巾刷洗，再用拧湿的毛巾擦净。"
+        },
+        {
+          "phase": "保养",
+          "products": ["P-leather-treatment", "P-natural-finish"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "皮革用 Leather Treatment，人造革和橡胶也可用 Natural Finish；涂匀后渗入几分钟，擦掉多余的。"
+        },
+        {
+          "phase": "日常维护",
+          "products": ["P-swift"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "摇匀，喷在表面或刷洗垫上，擦到干净并留下上光效果。"
+        }
+      ],
+      "notes": ["先在不显眼处测试。"],
+      "url": "https://psdetailproducts.com/products/xpress-interior-cleaner-doubleblack-collection"
+    },
+    {
+      "id": "f-p-wash",
+      "name": "日常洗车 + Bead Maker 封体",
+      "en": "P&S Wash & Protect",
+      "scene": "daily",
+      "tags": ["保护"],
+      "summary": "按各瓶身标签的顺序：Bug Off 预处理虫尸 → Pearl 洗车（每加仑水 1 oz）→ 需要时 Paint Gloss + 黏土 → Bead Maker 喷涂擦掉，至少固化 8 小时。",
+      "steps": [
+        {
+          "phase": "虫尸预处理（需要时）",
+          "products": ["P-bug-off"],
+          "ratio": {
+            "originalText": "原液 – 1:5",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": "neat", "toWater": 5} }
+            ]
+          },
+          "how": "喷在前脸，停留 1 分钟以上，不要干掉。"
+        },
+        { "phase": "预洗（可选）", "products": ["P-frostbite"], "how": "PA壶喷满，停留 3–5 分钟后冲净。" },
+        {
+          "phase": "洗车",
+          "products": ["P-pearl"],
+          "ratio": { "originalText": "1:128", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 128}}] },
+          "how": "每加仑水 1 oz，洗车手套清洗后彻底冲净。"
+        },
+        {
+          "phase": "黏土（需要时）",
+          "products": ["P-paint-gloss", "P-perfect-putty"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "多喷 Paint Gloss 当润滑液，用黏土或黏土手套除染。"
+        },
+        {
+          "phase": "封体",
+          "products": ["P-bead-maker"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "湿车或干车都可以喷，用超纤布擦掉；干车施工效果更好。"
+        },
+        { "phase": "擦干", "products": ["P-refine"], "how": "湿车施工时最后擦干。" }
+      ],
+      "notes": ["Bead Maker 至少固化 8 小时效果最好。", "不要在阳光直射下洗车。"],
+      "url": "https://psdetailproducts.com/products/beadmaker-paint-protectant-doubleblack-collection"
+    },
+    {
+      "id": "f-p-wheel",
+      "name": "轮毂轮胎清洁与轮胎油",
+      "en": "P&S Wheels & Tires",
+      "scene": "wheel",
+      "tags": ["轮胎"],
+      "summary": "Brake Buster 清洁轮毂和轮胎 → Iron Buster 去铁粉（变紫）→ 轮胎再用 Undressed 去旧轮胎油 → Dressed 或 Shine All 上光。",
+      "steps": [
+        {
+          "phase": "轮毂轮胎清洁",
+          "products": ["P-brake-buster"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "轮毂冷却时大量喷涂，停留 1 分钟以上，刷洗后用强水流冲净。"
+        },
+        {
+          "phase": "除铁（需要时）",
+          "products": ["P-iron-buster"],
+          "pH": "acid",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷涂后停留 2–5 分钟，不要干掉，冲净。"
+        },
+        {
+          "phase": "轮胎深度清洁",
+          "products": ["P-undressed"],
+          "ratio": {
+            "originalText": "原液 – 1:10",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": "neat", "toWater": 10} }
+            ]
+          },
+          "how": "喷在轮胎上，作用后刷洗，冲净并擦干。"
+        },
+        {
+          "phase": "轮胎上光",
+          "products": ["P-dressed", "P-shine-all"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "Dressed 用刷子涂效果最好；Shine All 喷或手涂，干后擦掉多余的。"
+        }
+      ],
+      "notes": ["每次使用 Brake Buster、Iron Buster 前先在轮毂上做局部测试。"],
+      "url": "https://psdetailproducts.com/products/brake-buster-doubleblack-collection"
+    },
+    {
+      "id": "f-p-correction",
+      "name": "漆面抛光（Recovery / Double Black 研磨系列）",
+      "en": "P&S Paint Correction",
+      "scene": "tfr",
+      "tags": ["镀膜前"],
+      "summary": "两条官方系列：Recovery 系列 Intervention 切削 → Rehab 中间步 → Therapy 收光；Double Black 系列 Ego Maker 切削 → Deep Finish 整平 → Envy 珠宝级收光。完成后用 Paint Coating Surface Prep 脱脂。",
+      "steps": [
+        { "phase": "除染", "products": ["P-iron-buster", "P-paint-gloss"], "how": "先除铁，再用 Paint Gloss + 黏土处理。" },
+        {
+          "phase": "切削",
+          "variants": [
+            {
+              "name": "Recovery 系列",
+              "products": ["P-intervention"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "4–5 小滴，轻到中等压力，每次 60 × 60 cm。"
+            },
+            {
+              "name": "Double Black 系列",
+              "products": ["P-ego-maker"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "配强制旋转或旋转机，去砂纸痕和划痕。"
+            }
+          ]
+        },
+        {
+          "phase": "整平（需要时）",
+          "products": ["P-rehab", "P-deep-finish"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "去掉切削留下的细痕。"
+        },
+        {
+          "phase": "收光",
+          "products": ["P-therapy", "P-envy"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "收光盘、轻压，抛出最高光泽。"
+        },
+        {
+          "phase": "脱脂",
+          "products": ["P-paint-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷湿漆面，停留 30 秒后用超纤布擦净，勤翻毛巾。"
+        }
+      ],
+      "notes": ["Ego Maker、Deep Finish 不含蜡和硅油，钣喷车间可用。"],
+      "url": "https://psdetailproducts.com/products/paint-coating-surface-prep-doubleblack-collection"
+    },
+    {
+      "id": "f-p-coat",
+      "name": "Inspiration 镀膜与维护",
+      "en": "P&S Inspiration Coating",
+      "scene": "coated",
+      "tags": ["镀膜前"],
+      "summary": "官方商城和 inspirationcoating.com 的流程：完成抛光 → Paint Coating Surface Prep 清洁 → 涂 Inspiration Classic 或 STOUT → 至少 1 小时后可罩 SOLE 或 Defender → 2–3 小时内不要淋雨，48–72 小时完全固化；日常用 Radiance 洗车。",
+      "steps": [
+        {
+          "phase": "抛光",
+          "products": ["P-rehab", "P-deep-finish"],
+          "alt": true,
+          "how": "按漆面状况完成抛光（见「漆面抛光」流程）。"
+        },
+        {
+          "phase": "脱脂",
+          "products": ["P-paint-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷湿漆面，停留 30 秒后擦净，镀膜前仔细检查。"
+        },
+        {
+          "phase": "镀膜",
+          "products": ["P-inspiration-classic", "P-stout", "P-applicator"],
+          "how": "Classic 或 STOUT 任选，按包装说明施工；STOUT 闪干 30 秒–2 分钟后用两块布流平。"
+        },
+        {
+          "phase": "面层（可选）",
+          "products": ["P-sole", "P-defender"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "镀膜定型后（至少 1 小时）再罩；Defender 喷上抹开，稍等后翻面擦亮。"
+        },
+        {
+          "phase": "日常维护",
+          "products": ["P-radiance"],
+          "ratio": { "originalText": "1:21", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 21}}] },
+          "how": "每加仑水 6 oz 洗车，冲净擦干，补强镀膜。"
+        }
+      ],
+      "notes": ["镀膜后至少 2–3 小时不要让车淋雨，48–72 小时完全固化。", "Inspiration 官方定位为专业产品，建议由认证施工店施工。"],
+      "url": "https://inspirationcoating.com/process/"
+    },
+    {
+      "id": "f-p-glass",
+      "name": "玻璃研磨与 VUE 玻璃镀膜",
+      "en": "P&S Glass Restoration & VUE",
+      "scene": "coated",
+      "tags": ["玻璃"],
+      "summary": "VUE 产品页推荐的组合：Clarity Creme 研磨玻璃 → Paint Coating Surface Prep 清洁 → VUE 玻璃镀膜；平时用 True Vue 或 REFLECT 清洁。",
+      "steps": [
+        {
+          "phase": "玻璃研磨",
+          "products": ["P-clarity"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "轻度手工、中度以上用机器配海绵或羊毛盘，重叠研磨，干成雾状后擦亮。"
+        },
+        {
+          "phase": "清洁",
+          "products": ["P-paint-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷湿玻璃后擦净。"
+        },
+        {
+          "phase": "玻璃镀膜",
+          "products": ["P-vue"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "用附带的施工块涂抹。"
+        },
+        {
+          "phase": "日常清洁",
+          "products": ["P-true-vue", "P-reflect"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷上后用玻璃布擦净、擦亮；REFLECT 同时补一层 SiO₂ 保护。"
+        }
+      ],
+      "notes": ["VUE 约可保持 6 个月以上。"],
+      "url": "https://psdetailproducts.com/products/inspiration-vue-glass-coating-doubleblack-collection"
+    }
+  ],
+  "combos": []
+}

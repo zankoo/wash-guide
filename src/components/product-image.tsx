@@ -47,9 +47,9 @@ export function Placeholder({ name, brand }: { name: string; brand: BrandId }) {
   );
 }
 
-/** 流程步骤里的小图 */
+/** 流程小图旁已有完整名称，读屏时只播报一次。 */
 export function ProductThumb({ src, name, brand }: { src: string | undefined; name: string; brand: BrandId }) {
   const [failed, setFailed] = useState(false);
-  if (!src || failed) return <i className={`ph-mini ${brand}`}>{name.slice(0, 2)}</i>;
-  return <Image src={src} alt={name} width={32} height={32} onError={() => setFailed(true)} />;
+  if (!src || failed) return <i className={`ph-mini ${brand}`} aria-hidden="true">{name.slice(0, 2)}</i>;
+  return <Image src={src} alt="" width={32} height={32} onError={() => setFailed(true)} />;
 }

@@ -1,0 +1,351 @@
+{
+  "brand": "L",
+  "flows": [
+    {
+      "id": "f-3ph-wash",
+      "name": "3pH® 维护 / 保护洗车",
+      "en": "3pH Combined Wash Cycle",
+      "scene": "daily",
+      "tags": ["保护 / 镀膜车", "水垢 / 水斑"],
+      "summary": "官方核心洗车流程。碱性去有机污垢，酸性去无机污垢，中性配合手洗去静态污垢，三种 pH 依次作用，去污彻底又不伤已施工的蜡、封体或镀膜。",
+      "steps": [
+        {
+          "phase": "碱性预洗",
+          "products": ["L-primus"],
+          "pH": "alk",
+          "ratio": {
+            "originalText": "3pH 预洗：冬季 1:30 · 夏季 1:50（设备未注明）",
+            "parts": [
+              { "context": "3pH 预洗 · 冬季", "recipe": {"kind": "ratio", "concentrate": 1, "water": 30} },
+              { "context": "3pH 预洗 · 夏季", "recipe": {"kind": "ratio", "concentrate": 1, "water": 50} }
+            ]
+          },
+          "how": "官方 3pH 流程给出冬季 1:30、夏季 1:50，但未细分设备。PRÌMUS 2.0 产品页另列 PA壶冬季 1:5、夏季 1:10；喷雾壶中污 1:80、重污 1:50。请按实际工具查看产品稀释表，不要把流程比例直接当作 PA壶配比。门板下部、后备箱下沿和车头飞虫等重污区域，先用 1:5 或 1:10 局部预处理。"
+        },
+        {
+          "phase": "酸性除染",
+          "products": ["L-purifica"],
+          "pH": "acid",
+          "ratio": {
+            "originalText": "1:60（泡沫）· 局部 1:10",
+            "parts": [
+              { "context": "泡沫", "recipe": {"kind": "ratio", "concentrate": 1, "water": 60} },
+              { "context": "局部", "recipe": {"kind": "ratio", "concentrate": 1, "water": 10} }
+            ]
+          },
+          "how": "预洗后，用泡沫方式施用 1:60 的 PURÌFICA，由下往上。冬季盐分、水渍集中的门板下部和后备箱下沿可用 1:10 局部预处理。也可在水桶中按 1:60 作为香波使用。"
+        },
+        {
+          "phase": "中性手洗",
+          "variants": [
+            {
+              "name": "SÈMPER 手洗",
+              "products": ["L-semper"],
+              "pH": "neu",
+              "ratio": { "originalText": "1:1000", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 1000}}] },
+              "how": "机械清洗阶段用 SÈMPER 1:1000 手洗，中性 pH 不会影响前一步 PURÌFICA 的除染效果。不含蜡和增亮剂，也可用于玻璃。"
+            },
+            {
+              "name": "REVÌTAX 保护收尾",
+              "products": ["L-revitax"],
+              "pH": "neu",
+              "ratio": { "originalText": "1:100", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 100}}] },
+              "how": "需要保护时以 REVÌTAX 1:100 收尾：可泡沫喷涂、Nebula 压力喷壶或水桶施用，再用手套或海绵推开。推开时用软海绵附着最快；夏季高温附着太快，改用超纤手套更安全。"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "REVÌTAX 在未做保护的车上可提供至少 3 个月、相当于纳米封体的光泽和保护。",
+        "本流程的比例取自 3pH® 官方页面，与单品页（如 PRÌMUS PA壶 1:5–1:10）数值不同，因为施用方式和设备不同。"
+      ],
+      "url": "https://www.labocosmetica.com/3ph-labocosmetica/"
+    },
+    {
+      "id": "f-3ph-rim",
+      "name": "3pH® 轮毂清洗",
+      "en": "3pH Rim Wash",
+      "scene": "wheel",
+      "tags": [],
+      "summary": "先碱性去刹车油污、烟尘等有机污垢，再酸性去水垢和酸雨残留，并焕新轮毂上的蜡或封体。",
+      "steps": [
+        {
+          "phase": "碱性",
+          "products": ["L-primus"],
+          "pH": "alk",
+          "ratio": { "originalText": "1:5", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 5}}] },
+          "how": "泡沫或喷雾施用，由下往上均匀覆盖。顺带清洁轮胎肩部和轮拱上沿，这两处常被漏掉。"
+        },
+        {
+          "phase": "酸性",
+          "products": ["L-purifica"],
+          "pH": "acid",
+          "ratio": {
+            "originalText": "1:10（泡沫）",
+            "parts": [
+              { "context": "泡沫", "recipe": {"kind": "ratio", "concentrate": 1, "water": 10} }
+            ]
+          },
+          "how": "泡沫方式施用，附着时间更长；配合软毛刷刷洗，让化学和机械作用一步完成。"
+        }
+      ],
+      "notes": ["轮毂装在车上清洗时，用专用刷子才能清洁到所有部位。", "铁粉明显时，可另用 SIDERO（原液至 1:4）除铁。"],
+      "url": "https://www.labocosmetica.com/3ph-labocosmetica/"
+    },
+    {
+      "id": "f-3ph-engine",
+      "name": "3pH® 发动机舱清洗",
+      "en": "3pH Engine Wash",
+      "scene": "engine",
+      "tags": [],
+      "summary": "先用 180 °C 饱和蒸汽配合碱性清洁剂去油污，顽固油渍用溶剂型产品，最后用酸性产品去除水垢。",
+      "steps": [
+        {
+          "phase": "碱性去油",
+          "products": ["L-ductile"],
+          "extras": ["180 °C 饱和蒸汽枪（如 Geyser）"],
+          "pH": "alk",
+          "ratio": { "originalText": "1:3", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 3}}] },
+          "how": "施用后用中软毛刷推开，再用蒸汽冲走多余产品，超纤布擦净。"
+        },
+        {
+          "phase": "顽固油渍",
+          "extras": ["DECAFLASH（溶剂型）"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "摇匀后喷在相应部位，用中软毛刷刷洗，再用蒸汽和超纤布去除残余。"
+        },
+        {
+          "phase": "酸性去水垢",
+          "products": ["L-energo"],
+          "pH": "acid",
+          "ratio": { "originalText": "1:3", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 3}}] },
+          "how": "用中软毛刷把稀释液涂在积水处或水垢处，停留几分钟，用蒸汽和超纤布去除。"
+        }
+      ],
+      "notes": ["全程以温和为原则，靠合适的工具和产品，不要用力擦洗。", "DECAFLASH 未列入本页产品库。"],
+      "url": "https://www.labocosmetica.com/3ph-labocosmetica/"
+    },
+    {
+      "id": "f-2ph-plus",
+      "name": "2pH+ 洗车循环（TFR）",
+      "en": "2pH+ Wash · LIBERA + RENOVA",
+      "scene": "tfr",
+      "tags": ["PPF / 改色膜", "白车发灰"],
+      "summary": "先用碱性 TFR 溶解交通膜和油污，再用酸性 TFR 去除矿物与水垢。适合交通膜严重、白车发灰，以及贴 PPF 前的深度清洁。",
+      "steps": [
+        {
+          "phase": "碱性 TFR",
+          "products": ["L-libera"],
+          "pH": "alk",
+          "ratio": {
+            "originalText": "1:5 – 1:20",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 5, "toWater": 20} }
+            ]
+          },
+          "how": "车辆在阴凉处、车身冷却。用压力喷壶以雾状喷在干燥车身上（不要当泡沫预洗用），由下往上，停留 3–6 分钟且不要干掉，高压水由下往上冲洗。"
+        },
+        {
+          "phase": "第二遍清洁",
+          "variants": [
+            {
+              "name": "RENOVA 酸性 TFR",
+              "products": ["L-renova"],
+              "pH": "acid",
+              "ratio": {
+                "originalText": "手洗 1:50 · 局部 1:10",
+                "parts": [
+                  { "context": "手洗", "recipe": {"kind": "ratio", "concentrate": 1, "water": 50} },
+                  { "context": "局部", "recipe": {"kind": "ratio", "concentrate": 1, "water": 10} }
+                ]
+              },
+              "how": "针对矿物与无机污染，去除水垢和硬水斑，恢复表面 pH 和光泽。官方建议作为抛光或贴膜前的最后清洁步骤。"
+            },
+            {
+              "name": "LIBERA 手套二次预洗",
+              "products": ["L-libera"],
+              "pH": "alk",
+              "ratio": { "originalText": "1:20", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 20}}] },
+              "how": "不用酸性产品时，用手套以 LIBERA 1:20 再洗一遍。车标、轮毂等复杂部位用软毛刷。"
+            }
+          ]
+        }
+      ],
+      "branch": {
+        "name": "贴 PPF 前追加",
+        "steps": [
+          { "phase": "干燥与检查", "how": "擦干后逐面检查，为 PPF 施工做准备。" },
+          {
+            "phase": "贴膜润滑",
+            "products": ["L-lubrifica"],
+            "ratio": { "originalText": "1:15", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 15}}] },
+            "how": "车身表面和膜的胶面都要喷。"
+          }
+        ]
+      },
+      "notes": [
+        "RENOVA 在 1:5–1:50 时本身就是 2 合 1，可不先做碱性预洗（日常用法见下方「PPF / 改色膜日常养护」组合）。",
+        "PRÌMUS 2.0 可作为较温和的替代：喷雾模式也能处理部分交通膜，更适合轻度或维护性脏污。"
+      ],
+      "url": "https://www.labocosmetica.com/product/libera/"
+    },
+    {
+      "id": "f-2ph-int",
+      "name": "2pH® 内饰织物清洁",
+      "en": "2pH Interior Cycle",
+      "scene": "int",
+      "tags": [],
+      "summary": "GLICO（乙醇酸）和 DÙCTILE（碱性 APC）组成的内饰双 pH 流程，官方称可将工时减半。适合很脏的座椅和地毯。",
+      "steps": [
+        {
+          "phase": "刷尘与判断",
+          "products": ["L-floor-carpet-brush", "L-fabric-seat-brush"],
+          "how": "用 2pH 刷先刷出灰尘，让污渍显形，据此判断用 GLICO 还是 DÙCTILE。"
+        },
+        {
+          "phase": "酸性",
+          "products": ["L-glico"],
+          "pH": "acid",
+          "ratio": { "originalText": "1:5", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 5}}] },
+          "how": "喷满整个区域并刷开，停留 2–3 分钟。"
+        },
+        {
+          "phase": "碱性（不冲洗直接接上）",
+          "products": ["L-ductile"],
+          "pH": "alk",
+          "ratio": { "originalText": "1:10", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 10}}] },
+          "how": "不要先冲洗，直接喷 DÙCTILE 并刷洗。"
+        },
+        {
+          "phase": "吸尘与清理",
+          "extras": ["吸尘器", "喷抽机 / 蒸汽机 / 湿布"],
+          "how": "在出现皂化的位置吸尘，最后用喷抽机、蒸汽机或湿布清理。"
+        }
+      ],
+      "notes": ["单独使用或日常维护时，GLICO 1:10 即可。", "传统清洁后用 GLICO 1:50 作最后过水，可去除碱性表面活性剂的残留。"],
+      "url": "https://www.labocosmetica.com/product/glico/"
+    }
+  ],
+  "combos": [
+    {
+      "id": "c-coat",
+      "base": "f-3ph-wash",
+      "at": "替换第 3 步「中性手洗」",
+      "name": "镀膜 / 封体车保护叠加",
+      "scene": "coated",
+      "tags": [],
+      "summary": "REVÌTAX、BENEFÌCIA、CUPÌDO 使用同一种母粒子，可以层叠施工。",
+      "steps": [
+        {
+          "phase": "镀膜香波",
+          "products": ["L-revitax"],
+          "pH": "neu",
+          "ratio": {
+            "originalText": "桶洗 1:100–1:150 · PA壶 1:10",
+            "parts": [
+              { "tool": "bucket", "recipe": {"kind": "range", "concentrate": 1, "fromWater": 100, "toWater": 150} },
+              { "tool": "foam", "recipe": {"kind": "ratio", "concentrate": 1, "water": 10} }
+            ]
+          },
+          "how": "镀膜或封体车维护最高可稀释到 1:150。施工 8 小时后保护最强。"
+        },
+        {
+          "phase": "喷涂即冲",
+          "products": ["L-beneficia"],
+          "ratio": {
+            "originalText": "冬季原液 · 夏季 1:1",
+            "parts": [
+              { "context": "冬季", "recipe": {"kind": "neat"} },
+              { "context": "夏季", "recipe": {"kind": "ratio", "concentrate": 1, "water": 1} }
+            ]
+          },
+          "how": "车身湿润时逐板距离 40–60 cm 由下往上喷，数到 5 后立即冲洗；可水膜法或吹干。"
+        },
+        {
+          "phase": "干燥 / 补强",
+          "products": ["L-perfecta", "L-perfecta-sio2", "L-cupido"],
+          "alt": true,
+          "how": "干燥时有残留用 PERFÈCTA 2.0 去除；镀膜车可用 PERFÈCTA SiO2 作面层；或在干车上施工 CUPÌDO。"
+        }
+      ],
+      "notes": [
+        "VÉNERE 作 CUPÌDO 的底剂时，维护周期可由 4 个月延长到 9 个月。",
+        "检查镀膜状态：洗后车身湿润时，距离 60 cm 喷 VÈRITAS 在引擎盖上，再用水冲。"
+      ],
+      "url": "https://www.labocosmetica.com/product/revitax-best-sio2-shampoo-maintenance-ceramic-coated-car/"
+    },
+    {
+      "id": "c-ppf",
+      "base": "f-2ph-plus",
+      "at": "日常维护版（无需碱性预洗）",
+      "name": "PPF / 改色膜日常养护",
+      "scene": "ppf",
+      "tags": ["哑光"],
+      "summary": "日常单独用 RENOVA 1:200 维护洗，膜面发灰或有水垢时再用 1:50 深度清洁；哑光膜可改用 SÀTINO；定期用 LIMPIA 深层清洁膜孔。",
+      "steps": [
+        {
+          "phase": "维护洗",
+          "products": ["L-renova", "L-satino"],
+          "alt": true,
+          "pH": "acid",
+          "ratio": {
+            "originalText": "RENOVA 1:200（深度清洁 1:50） · SÀTINO 1:60",
+            "parts": [
+              { "context": "RENOVA", "recipe": {"kind": "ratio", "concentrate": 1, "water": 200} },
+              { "context": "RENOVA · 深度清洁", "recipe": {"kind": "ratio", "concentrate": 1, "water": 50} },
+              { "context": "SÀTINO", "recipe": {"kind": "ratio", "concentrate": 1, "water": 60} }
+            ]
+          },
+          "how": "PPF 用 RENOVA 1:200，在已湿润的表面用手套或海绵均匀清洗后彻底冲洗。哑光漆或改色膜可改用 SÀTINO 水桶 1:60（PA壶 1:5），并留下至少 2 周的抗 UV 保护。"
+        },
+        {
+          "phase": "季节性深层清洁",
+          "products": ["L-limpia"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷上后用超纤布擦拭，无需冲水。适合 PPF 发灰发闷，或清理膜孔内积累的污垢。"
+        }
+      ],
+      "notes": ["RENOVA 和 PURÌFICA 都是酸性：PURÌFICA 让外观焕新，RENOVA 深入 PPF 内部去除渗入的污垢。"],
+      "url": "https://www.labocosmetica.com/product/renova/"
+    },
+    {
+      "id": "c-rinseless",
+      "base": "f-3ph-wash",
+      "at": "无高压水时替代整套水洗",
+      "name": "免冲洗 / 无水洗体系",
+      "scene": "nowater",
+      "tags": [],
+      "summary": "先按污垢性质用 PRELUDIO 预浸，再用 IDROSAVE 免冲洗清洗。",
+      "steps": [
+        {
+          "phase": "预浸",
+          "products": ["L-preludio-alkaline", "L-preludio-acidic"],
+          "alt": true,
+          "ratio": {
+            "originalText": "碱性 1:5–1:20 · 酸性 1:5–1:50",
+            "parts": [
+              { "context": "碱性", "recipe": {"kind": "range", "concentrate": 1, "fromWater": 5, "toWater": 20} },
+              { "context": "酸性", "recipe": {"kind": "range", "concentrate": 1, "fromWater": 5, "toWater": 50} }
+            ]
+          },
+          "how": "虫尸、刹车粉、交通膜等有机污垢用 ALKALINE；水垢、沙尘雨等无机污垢用 ACIDIC。喷在污染区，停留约 1 分钟。"
+        },
+        {
+          "phase": "免冲洗清洗",
+          "products": ["L-idrosave"],
+          "pH": "neu",
+          "ratio": {
+            "originalText": "桶洗 1:250 · 无水洗 1:100",
+            "parts": [
+              { "tool": "bucket", "recipe": {"kind": "ratio", "concentrate": 1, "water": 250} },
+              { "context": "无水洗", "recipe": {"kind": "ratio", "concentrate": 1, "water": 100} }
+            ]
+          },
+          "how": "带隔砂网的水桶按 1:250 调配，喷雾壶先喷湿板块。超纤手套浸湿拧干后不加压轻擦，用柔软超纤布擦干，一次一个板块。"
+        }
+      ],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/idrosave-polymer-rinseless-wash-neutral-ph/"
+    }
+  ]
+}

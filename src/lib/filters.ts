@@ -17,3 +17,13 @@ export function parseFilters(search: string): Filters {
     scene: SCENES.find(([s]) => s === params.get('scene'))?.[0] ?? '',
   };
 }
+
+/** 只接收目录用的锚点标识。分享链接可能被截断或包含不完整的百分号编码。 */
+export function fragmentId(hash: string): string {
+  try {
+    const id = decodeURIComponent(hash.replace(/^#/, ''));
+    return /^[a-zA-Z0-9_-]+$/.test(id) ? id : '';
+  } catch {
+    return '';
+  }
+}

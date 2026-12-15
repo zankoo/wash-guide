@@ -1,6 +1,6 @@
-/** 搜索用的归一化：去掉重音（PRÌMUS → primus）、全角冒号转半角（1：10 → 1:10）、转小写 */
+/** 索引和输入共用兼容分解，统一重音、全角符号和瓶身下标（PRÌMUS、１：１０、Cg₀₁）。 */
 export function fold(s: string): string {
-  return s.normalize('NFD').replace(/\p{M}/gu, '').replace(/：/g, ':').toLowerCase();
+  return s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
 /**
@@ -15,8 +15,29 @@ export function initials(name: string): string[] {
   return [...new Set(variants)].filter((a) => a.length >= 2);
 }
 
-/** 可以按首字母匹配的搜索词：至少 2 个字母 / 数字 */
-const isAbbrQuery = (w: string) => /^[a-z0-9]{2,}$/.test(w);
+/**
+ * 将官方瓶身缩写展开为可匹配的规范形式（如 S0.02 → s0.02 / s002 / s02、Qs+ → qs+ / qs、Hlp1 / Hlp2 → hlp1 / hlp2）。
+ * 既支持原样输入，也支持省略小数点或末尾 + 的常见写法（如 Cg0.01 瓶身印作 Cg₀₁）。
+ */
+export function codeTokens(code?: string): string[] {
+  if (!code) return [];
+  const out = new Set<string>();
+  for (const part of fold(code).split(/\s*\/\s*/)) {
+    const t = part.trim();
+    if (!t) continue;
+    out.add(t);
+    if (t.includes('.')) {
+      out.add(t.replace(/\./g, ''));
+      const compactZero = t.replace(/^([a-z]+)0\.(\d+)$/, '$1$2');
+      if (compactZero !== t) out.add(compactZero);
+    }
+    if (t.endsWith('+')) out.add(t.slice(0, -1));
+  }
+  return [...out];
+}
+
+/** 可以按首字母 / 官方缩写匹配的搜索词：至少 2 个字符，含字母，允许小数点与末尾 +（如 gs、s0.02、qs+） */
+const isAbbrQuery = (w: string) => w.length >= 2 && /[a-z]/.test(w) && /^[a-z0-9][a-z0-9.]*\+?$/.test(w);
 
 const abbrHit = (abbr: readonly string[], w: string) => isAbbrQuery(w) && abbr.some((a) => a.startsWith(w));
 
@@ -35,12 +56,25 @@ const SYNONYMS: Record<string, string[]> = {
   '镀晶': ['镀晶', '镀膜'], '车衣': ['车衣', 'ppf'],
   '洗车泥': ['洗车泥', '清洁泥', '黏土', '粘土'], '粘土': ['粘土', '黏土', '清洁泥'],
 };
-function terms(query: string): string[][] {
-  return fold(query).split(/\s+/).filter(Boolean).map((w) => SYNONYMS[w] ?? [w]);
+
+/** 每次查询只做一次归一化和同义词扩展，产品、流程和排序共用。 */
+export function prepareQuery(input: string) {
+  const normalized = fold(input).trim().replace(/\s+/g, ' ').replace(/([a-z0-9.+]) ?\/ ?(?=[a-z])/g, '$1/');
+  // Hlp1/Hlp2 这样的复合代号按两个条件查找，不拆分 1/2 等普通数字表达式。
+  const words = normalized.split(' ').filter(Boolean).flatMap((w) =>
+    /^[a-z][a-z0-9.+]*(?:\/[a-z][a-z0-9.+]*)+$/.test(w) ? w.split('/') : [w],
+  );
+  const terms = words.map((w) => Object.hasOwn(SYNONYMS, w) ? SYNONYMS[w] : [w]);
+  return { words, terms };
 }
-export function matchesQuery(text: string, query: string, abbr: readonly string[] = []): boolean {
-  return terms(query).every((words) => words.some((w) => text.includes(w) || abbrHit(abbr, w)));
+
+type Query = string | ReturnType<typeof prepareQuery>;
+
+export function matchesQuery(text: string, query: Query, abbr: readonly string[] = [], codes: readonly string[] = []): boolean {
+  const { terms } = typeof query === 'string' ? prepareQuery(query) : query;
+  return terms.every((group) => group.some((w) => text.includes(w) || abbrHit(codes, w) || abbrHit(abbr, w)));
 }
+
 export function suggestions(query: string): string[] {
   const related = Object.entries(SYNONYMS).filter(([k]) => k.includes(query) || query.includes(k)).flatMap(([, words]) => words);
   return [...new Set(related.length ? related : ['大灯', '铁粉', '水斑', '皮革'])].slice(0, 4);
@@ -50,6 +84,8 @@ export function suggestions(query: string): string[] {
 export interface RankFields {
   /** 产品名 */
   name: string;
+  /** 官方瓶身缩写（如 gs、po、s0.02） */
+  codes?: string[];
   /** 一句话类型说明，如「铁粉去除凝胶」 */
   type: string;
   /** 分类、子分类、适用材质 */
@@ -59,21 +95,22 @@ export interface RankFields {
 }
 
 /**
- * 搜索结果的相关度，按每个搜索词累加：名称开头 6、名称其他位置 5、类型开头 4、类型其他位置 3、
- * 分类 / 材质 2、其他字段 1。这样搜「铁粉」时，类型就叫「铁粉去除剂」的产品排在只在子分类里提到铁粉的产品前面。
- * 首字母缩写命中（搜 vb 找到 Vorreiniger B）和名称开头同分。
+ * 搜索结果的相关度，按每个搜索词累加：官方缩写精确命中 8、官方缩写前缀命中 7、名称开头 / 首字母缩写 6、
+ * 名称其他位置 5、类型开头 4、类型其他位置 3、分类 / 材质 2、其他字段 1。
+ * 这样搜「gs」时 Green Star（Gs）排在 Gs9 / Gsf 和 Glas Star 前面；搜「铁粉」时铁粉去除剂排在前面。
  */
-export function relevance(f: RankFields, query: string): number {
-  return fold(query)
-    .split(/\s+/)
-    .filter(Boolean)
-    .reduce((sum, w) => {
-      if (f.name.startsWith(w)) return sum + 6;
-      if (abbrHit(f.abbr, w)) return sum + 6;
-      if (f.name.includes(w)) return sum + 5;
-      if (f.type.startsWith(w)) return sum + 4;
-      if (f.type.includes(w)) return sum + 3;
-      if (f.tags.includes(w)) return sum + 2;
-      return sum + 1;
-    }, 0);
+export function relevance(f: RankFields, query: Query): number {
+  const { words } = typeof query === 'string' ? prepareQuery(query) : query;
+  const codes = f.codes ?? [];
+  return words.reduce((sum, w) => {
+    if (isAbbrQuery(w) && codes.includes(w)) return sum + 8;
+    if (abbrHit(codes, w)) return sum + 7;
+    if (f.name.startsWith(w)) return sum + 6;
+    if (abbrHit(f.abbr, w)) return sum + 6;
+    if (f.name.includes(w)) return sum + 5;
+    if (f.type.startsWith(w)) return sum + 4;
+    if (f.type.includes(w)) return sum + 3;
+    if (f.tags.includes(w)) return sum + 2;
+    return sum + 1;
+  }, 0);
 }

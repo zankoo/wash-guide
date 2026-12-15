@@ -1,0 +1,309 @@
+{
+  "brand": "F",
+  "flows": [
+    {
+      "id": "f-f-wash",
+      "name": "双桶手工洗车",
+      "en": "MAFRA Two-Bucket Hand Wash",
+      "scene": "daily",
+      "tags": ["轮毂"],
+      "summary": "按 MAFRA 洗车桶、手套和毛巾产品页给出的做法：轮毂轮胎 → 泡沫预洗 → 双桶手洗 → 冲洗 → Fast Cleaner 辅助擦干 → 轮胎上光。",
+      "steps": [
+        {
+          "phase": "轮毂轮胎",
+          "products": ["F-cerchi-gomme"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "先喷轮胎，再抬高喷头喷轮毂，用刷子带进缝隙，停留约 1 分钟后用强水流冲洗。"
+        },
+        {
+          "phase": "泡沫预洗",
+          "products": ["F-idrowash"],
+          "extras": ["Nebula Foam 2.0 或 PA壶"],
+          "ratio": {
+            "originalText": "泡沫设备储液罐 1:1",
+            "parts": [
+              { "context": "泡沫设备储液罐", "recipe": {"kind": "ratio", "concentrate": 1, "water": 1} }
+            ]
+          },
+          "how": "由下往上喷满车身，停留不要干掉，用高压水冲洗。没有 PA壶时可用 Nebula Foam 2.0。"
+        },
+        {
+          "phase": "双桶手洗",
+          "products": ["F-shampoo-power", "F-guanto", "F-secchio-wash", "F-gritsafe"],
+          "ratio": {
+            "originalText": "1 瓶盖 / 1 L 水",
+            "parts": [
+              { "recipe": {"kind": "dose", "amount": 1, "unit": "cap", "per": {"amount": 1, "unit": "waterL"}} }
+            ]
+          },
+          "how": "Secchio Wash 装香波水，Secchio Rinse 装清水并放 Grit Safe。手套浸透香波水，由上往下轻压直线清洗，经常在清水桶的隔砂网上搓洗手套。"
+        },
+        { "phase": "冲洗", "how": "用清水彻底冲洗全车。" },
+        {
+          "phase": "擦干",
+          "products": ["F-fast-cleaner", "F-superdryer"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "在湿车身上喷 Fast Cleaner，再用 Super Dryer 短毛面平铺轻拉吸干，毛巾更顺滑、不留水痕。"
+        },
+        {
+          "phase": "轮胎上光",
+          "products": ["F-nerissimo", "F-fastblack"],
+          "alt": true,
+          "ratio": {
+            "originalText": "Nerissimo 原液或 1:1",
+            "parts": [
+              { "context": "Nerissimo", "recipe": {"kind": "choices", "concentrate": 1, "water": ["neat", 1]} }
+            ]
+          },
+          "how": "Nerissimo 用海绵涂：原液为湿润光泽，1:1 为中等光泽；或直接喷 Fast & Black 后自然干燥。"
+        }
+      ],
+      "notes": ["官方提醒：车身约 90 % 的划痕来自错误的洗车手法和配件。", "不要在阳光直射下或热的车身上洗车。"],
+      "url": "https://mafra.it/en/secchio-wash/"
+    },
+    {
+      "id": "f-f-deco",
+      "name": "漆面除染（Regénera）",
+      "en": "MAFRA Kit Regénera Carrozzeria",
+      "scene": "tfr",
+      "tags": ["抛光前"],
+      "summary": "按 Kit Regénera 和 Clay Bar 产品页：洗车 → Fallout 化学除铁 → Fast Cleaner 润滑过黏土 → 擦净 → Polish Express 封闭洗车 → Super Dryer 擦干。",
+      "steps": [
+        {
+          "phase": "洗车并擦干",
+          "products": ["F-shampoo-power"],
+          "ratio": {
+            "originalText": "1 瓶盖 / 1 L 水",
+            "parts": [
+              { "recipe": {"kind": "dose", "amount": 1, "unit": "cap", "per": {"amount": 1, "unit": "waterL"}} }
+            ]
+          },
+          "how": "正常洗车，去除表面松散污垢，擦干。"
+        },
+        {
+          "phase": "化学除铁",
+          "products": ["F-fallout"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "逐块、每次半辆车喷涂，停留 2–4 分钟变紫后冲洗；不要让它干掉，不要接触铸铁卡钳。"
+        },
+        {
+          "phase": "黏土",
+          "products": ["F-clay-soft", "F-clay-medium", "F-fast-cleaner"],
+          "how": "在阴凉处、车身冷却时，用 Fast Cleaner 持续润滑，泥块纵横轻滑到表面不再粗糙。深色车用 Clay Soft，浅色、污染重的车用 Clay Medium Soft。"
+        },
+        {
+          "phase": "擦净",
+          "products": ["F-fast-cleaner", "F-heavywork"],
+          "how": "喷 Fast Cleaner，用 Heavy Work 超纤布擦掉黏土残留。"
+        },
+        {
+          "phase": "封闭洗车",
+          "products": ["F-polish-express"],
+          "ratio": { "originalText": "按瓶身刻度", "parts": [{"recipe": {"kind": "instruction", "method": "bottleScale"}}] },
+          "how": "用 Polish Express 像香波一样再洗一遍，同时上光保护。"
+        },
+        { "phase": "擦干", "products": ["F-superdryer"], "how": "用 Super Dryer 擦干。" }
+      ],
+      "notes": ["薄塑料袋测试：洗车后隔着塑料袋轻摸车漆，粗糙就需要除染；除染后会顺滑无声。", "车身和轮毂等「较硬」部位用不同的泥块。"],
+      "url": "https://mafra.it/en/kit-regenera-carrozzeria-trattamento-decontaminante/"
+    },
+    {
+      "id": "f-f-polish",
+      "name": "机器抛光两步（Corréctor → Illúmina）",
+      "en": "MAFRA Professional Polishing",
+      "scene": "tfr",
+      "tags": ["抛光"],
+      "summary": "按 MAFRA 抛光剂和抛光盘产品页的搭配：Sherlock 检查 → Step 1 Corréctor 3.0 研磨 → Step 2 Illúmina 2.0 收光 → Spléndida 2.0 增亮收尾。",
+      "steps": [
+        { "phase": "检查漆面", "products": ["F-sherlock"], "how": "倒在超纤布上擦过车身，去掉油分后检查漆面瑕疵。" },
+        {
+          "phase": "Step 1 研磨",
+          "variants": [
+            {
+              "name": "双动机",
+              "products": ["F-corrector", "F-pad-white", "F-pad-blu", "F-microwool"],
+              "how": "1–2 档在 40×40 cm 区域抹匀，升到最高档抛到研磨剂耗尽。硬漆用 White Pad，一般用 Blu Pad，需要更强切削用 Microwool。"
+            },
+            {
+              "name": "旋转机",
+              "products": ["F-corrector", "F-eskimo-white", "F-eskimo-gold"],
+              "how": "羊毛盘：先 600–900 rpm，逐步升到 1500–1800 rpm，最后轻压 600–900 rpm 收尾。"
+            }
+          ]
+        },
+        {
+          "phase": "Step 2 收光",
+          "products": ["F-illumina", "F-pad-yellow", "F-pad-black"],
+          "how": "同样的转速 / 档位，用 Yellow Pad 或超软 Black Pad，去除研磨留下的光环；用超纤布擦掉多余。"
+        },
+        {
+          "phase": "增亮收尾",
+          "products": ["F-splendida", "F-topbuffing"],
+          "how": "用 1–2 档抛光机或手工交叉涂一层（每块钣金两小滴），用 Top Buffing 擦掉。"
+        }
+      ],
+      "notes": ["每次在盘上只加少量研磨剂。", "Corréctor 和 Illúmina 都可用于 PPF。"],
+      "url": "https://mafra.it/en/polish-corrector-3-0-1000-gr/"
+    },
+    {
+      "id": "f-f-hand-polish",
+      "name": "手工 / 双动机轻度翻新",
+      "en": "MAFRA Scratch & Swirls → Cleaner Wax → Glazing Wax",
+      "scene": "tfr",
+      "tags": ["抛光"],
+      "summary": "按 MAFRA Car Detailing 系列产品页：黏土除染 → Scratch & Swirls Remover 去划痕 → Cleaner Wax 清洁上蜡 → Glazing Wax 收尾。",
+      "steps": [
+        {
+          "phase": "除染",
+          "products": ["F-clay-soft", "F-clay-medium", "F-fast-cleaner"],
+          "how": "官方建议施工前先用黏土除染。"
+        },
+        {
+          "phase": "去划痕（需要时）",
+          "products": ["F-scratch"],
+          "how": "手工每次 30×30 cm 打圈；双动机每次约 50×50 cm，中等压力重叠走位，干掉前擦掉残留。"
+        },
+        {
+          "phase": "清洁上蜡",
+          "products": ["F-cleanerwax", "F-mfpad"],
+          "how": "去除发乌、氧化和轻微擦漆印；手工轻打圈，或双动机配细抛盘。"
+        },
+        {
+          "phase": "Glaze 收尾",
+          "products": ["F-glazing", "F-topbuffing"],
+          "how": "作为最后一步，手工打圈或双动机配软盘，干掉前用干净超纤布擦掉。"
+        }
+      ],
+      "notes": ["表面须干净、不热、在阴凉处，使用前摇匀。"],
+      "url": "https://mafra.it/en/glazing-wax-polish-lucidante-protettivo/"
+    },
+    {
+      "id": "f-f-wheel",
+      "name": "轮毂深度除铁",
+      "en": "MAFRA Rim & Tyre Cleaner + Fallout Iron Remover",
+      "scene": "wheel",
+      "tags": [],
+      "summary": "Fallout 产品页的做法：轮毂很脏时先用 Pulitore Cerchi e Gomme 清洁、冲净擦干，再用 Fallout 除铁，最后给轮胎上光。约每 3000 km 做一次。",
+      "steps": [
+        {
+          "phase": "轮毂轮胎清洁",
+          "products": ["F-cerchi-gomme", "F-splendorlega"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷涂后用刷子刷到缝隙，停留约 1 分钟，用强水流冲洗，擦干。"
+        },
+        {
+          "phase": "除铁",
+          "products": ["F-fallout", "F-regenera-rims"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在轮毂上停留 3–4 分钟，不要干掉；变紫后用轮毂刷刷辐条和缝隙，大量清水冲洗，超纤布擦干。"
+        },
+        {
+          "phase": "轮胎上光",
+          "products": ["F-nerissimo", "F-extremeblack", "F-black3"],
+          "alt": true,
+          "how": "轮胎干透后涂抹或喷涂，擦掉多余，干透再开车。"
+        }
+      ],
+      "notes": ["不要用于发热的轮毂；不要让除铁剂接触铸铁刹车卡钳。", "Fallout 不可用于阳极氧化铝轮毂。"],
+      "url": "https://mafra.it/en/fallout-iron-remover-1l-decontaminante-rapido-cerchi-e-carrozzeria/"
+    },
+    {
+      "id": "f-f-int",
+      "name": "内饰清洁与皮革护理",
+      "en": "MAFRA Interior · Pulimax + Charme",
+      "scene": "int",
+      "tags": [],
+      "summary": "按内饰产品页：Pulimax 喷雾清洁硬表面 → 3in1 Tessuti 清洁织物 → 皮革先 Charme 清洁泡沫、再 Nutrient 滋养 → 塑料养护。",
+      "steps": [
+        {
+          "phase": "硬表面清洁",
+          "products": ["F-pulimax-spray"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷涂后停留几分钟，不要让它干掉，用布擦掉污垢；座椅磨损时先测试。"
+        },
+        {
+          "phase": "织物",
+          "products": ["F-3in1-tessuti"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "3in1 Tessuti 喷涂后用软毛刷抹匀泡沫、擦干。"
+        },
+        {
+          "phase": "皮革清洁",
+          "products": ["F-charming"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "涂开后在泡沫变液体前打圈按摩，用柔软湿布擦掉。"
+        },
+        {
+          "phase": "皮革滋养",
+          "products": ["F-nutrient", "F-hydrating"],
+          "alt": true,
+          "how": "Nutrient 同方向小圈涂抹，吸收 20 分钟后擦掉多余；或喷 Hydrating 渗透几分钟后擦掉。"
+        },
+        {
+          "phase": "塑料养护",
+          "products": ["F-scic-blu", "F-plast-satin", "F-diamant-dressing"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "少量喷涂，用超纤布抹匀，再用第二条干净布收尾。"
+        }
+      ],
+      "notes": ["敞篷车夏季加强皮革护理。"],
+      "url": "https://mafra.it/en/pulire-sedili-in-pelle-nutrient/"
+    },
+    {
+      "id": "f-f-waterless",
+      "name": "无水洗车",
+      "en": "MAFRA Waterless",
+      "scene": "nowater",
+      "tags": [],
+      "summary": "Waterless 产品页的做法：一次一块板喷涂 → 折四折的超纤布单向擦 → 干净布收尾；最后可用 Last Touch Express 上光。",
+      "steps": [
+        {
+          "phase": "喷涂",
+          "products": ["F-waterless"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "一次一块板，均匀喷涂，让产品软化污垢。"
+        },
+        { "phase": "擦拭", "products": ["F-heavywork"], "how": "超纤布折成四折，直线单向擦，逐步抬起布面，每次换干净的一面。" },
+        { "phase": "收尾", "products": ["F-topbuffing"], "how": "用新的干净干燥超纤布擦净。" },
+        {
+          "phase": "上光（可选）",
+          "products": ["F-lasttouch"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "少量喷涂，用超纤布抹开，再用干布擦干。"
+        }
+      ],
+      "notes": ["准备 6–10 条超纤布。", "有厚泥沙时先正常洗车。"],
+      "url": "https://mafra.it/en/waterless-750ml-lavaggio-a-secco-auto/"
+    }
+  ],
+  "combos": [
+    {
+      "id": "c-f-wax",
+      "base": "f-f-wash",
+      "at": "替换第 5 步「擦干」",
+      "name": "洗后快速上蜡",
+      "scene": "daily",
+      "tags": ["保护"],
+      "summary": "擦干时把 Fast Cleaner 换成 Last Touch Express 2.0（干湿车都能用）或 Metal Car，洗完车顺手留下一层蜡；想要更持久的用 Carlux。",
+      "steps": [
+        {
+          "phase": "擦干并上蜡",
+          "products": ["F-lasttouch", "F-metalcar"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "在约 20 cm 外少量喷涂，用超纤布抹开，再用 Super Dryer 或另一条干布擦干。"
+        },
+        {
+          "phase": "持久保护（可选）",
+          "products": ["F-carlux", "F-mfpad"],
+          "how": "车身干燥后，用 Microfiber Pad 以直径约 40 cm 的圈轻压抹开，逐块施工后擦掉多余。"
+        }
+      ],
+      "notes": ["不要在阳光直射下施工。"],
+      "url": "https://mafra.it/en/cera-istantanea-per-lucidare-carrozzeria-last-touch-express/"
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 
 import { Fragment } from 'react';
 import { BRAND, PH_LABEL, SCENE_NAME } from '@/data/taxonomy';
-import type { FlowStep, StepVariant } from '@/data/types';
-import type { FlowView } from '@/lib/catalog';
+import type { FlowStepView, StepVariantView } from '@/data/flow-view';
+import { codeForLabel, type FlowView } from '@/lib/catalog';
 import { useCatalogData } from './catalog-state';
 import { Notes } from './notes';
 import { FlowLink } from './flow-link';
@@ -12,16 +12,18 @@ import { ProductThumb } from './product-image';
 import { VariantTabs } from './variant-tabs';
 
 function ProductChip({ id }: { id: string }) {
-  const p = useCatalogData().chips.find((p) => p.id === id)!;
+  const p = useCatalogData().chips.get(id)!;
+  const code = codeForLabel(p);
   return (
     <ProductLink className="pc" id={id}>
       <ProductThumb src={p.image} name={p.name} brand={p.brand} />
       <span>{p.name}</span>
+      {code && <span className="code">{code}</span>}
     </ProductLink>
   );
 }
 
-function StepTop({ name, x }: { name: string; x: StepVariant | FlowStep }) {
+function StepTop({ name, x }: { name: string; x: StepVariantView | FlowStepView }) {
   return (
     <div className="fs-top">
       <b>{name}</b>
@@ -31,7 +33,7 @@ function StepTop({ name, x }: { name: string; x: StepVariant | FlowStep }) {
   );
 }
 
-function StepBody({ x }: { x: StepVariant | FlowStep }) {
+function StepBody({ x }: { x: StepVariantView | FlowStepView }) {
   const ids = x.products ?? [];
   const others = 'extras' in x ? (x.extras ?? []) : [];
   const alt = 'alt' in x && x.alt;
@@ -58,7 +60,7 @@ function StepBody({ x }: { x: StepVariant | FlowStep }) {
   );
 }
 
-function Step({ x }: { x: FlowStep }) {
+function Step({ x }: { x: FlowStepView }) {
   if (!x.variants) {
     return (
       <li>
@@ -74,6 +76,7 @@ function Step({ x }: { x: FlowStep }) {
         <span className="vhint">{x.variants.length} 种选择</span>
       </div>
       <VariantTabs
+        label={x.phase}
         variants={x.variants.map((v) => ({
           label: v.name,
           content: (
@@ -96,6 +99,7 @@ export function FlowCard({ f }: { f: FlowView }) {
       <div className="fl-h">
         <div className="sh-tag">
           <span className={`br ${f.brand}`}>{BRAND[f.brand]}</span>
+          <span className="sep" aria-hidden="true">·</span>
           <span>{f.en || '产品组合'}</span>
         </div>
         <h3>{f.name}</h3>

@@ -1,11 +1,12 @@
 // 随机性质测试：每次运行用不同的种子随机生成大量输入，检查无论怎么组合都成立的规则。
 // 失败时测试名里带种子，用 EXPLORE_SEED=<种子> pnpm test 可以原样重放。
 import { describe, expect, it } from 'vitest';
+import type { Recipe } from '../data/types';
 import { flowItems, productItems } from '../data/catalog';
 import { MATERIALS } from '../data/materials';
 import { BRANDS, CATS, SCENES } from '../data/taxonomy';
 import { isDead, selectCatalog } from './catalog-results';
-import { convert, formatMl, isVolume, parseWater, ratios } from './dilution';
+import { conversionLines, convert, isVolume, parseWater, waterParts } from './dilution';
 import { parseFilters, type Filters } from './filters';
 import { rng, testSeed } from './rng';
 
@@ -137,7 +138,7 @@ describe(`随机链接参数（种子 ${SEED}）`, { timeout: 30_000 }, () => {
 });
 
 describe(`随机稀释换算（种子 ${SEED}）`, { timeout: 30_000 }, () => {
-  /** 把 formatMl 的输出换回 ml */
+  /** 从展示文本独立还原数值，避免与被测格式化函数共享舍入错误。 */
   const back = (s: string) => {
     const m = s.match(/^([\d.]+) (ml|L)$/)!;
     return Number(m[1]) * (m[2] === 'L' ? 1000 : 1);
@@ -161,20 +162,25 @@ describe(`随机稀释换算（种子 ${SEED}）`, { timeout: 30_000 }, () => {
       const a = 1 + r(500);
       const b = a + 1 + r(1000);
       const range = r(2) === 0;
-      const ratio = range ? `1:${a} – 1:${b}` : `1:${a}`;
+      const label = range ? `1:${a} – 1:${b}` : `1:${a}`;
+      const ratio: Recipe = range
+        ? { kind: 'range', concentrate: 1, fromWater: a, toWater: b }
+        : { kind: 'ratio', concentrate: 1, water: a };
       const water = r(3) === 0 ? 'auto' : 10 + r(99991);
-      const tool = pick(['PA壶', '喷雾壶', '桶洗', '海绵', '—']);
-      const w = water === 'auto' ? { PA壶: 300, 喷雾壶: 2000, 桶洗: 10000 }[tool as string] ?? 1000 : water;
-      const parts = convert(ratio, tool, water).split('　～　');
+      const tool = pick(['foam', 'sprayer', 'bucket', 'sponge', 'none'] as const);
+      const w = water === 'auto' ? { foam: 300, sprayer: 2000, bucket: 10000, sponge: 1000, none: 1000 }[tool] : water;
+      const parts = conversionLines(ratio, tool, water);
       const xs = range ? [a, b] : [a];
-      expect(parts.length, ratio).toBe(xs.length);
+      expect(parts.length, label).toBe(xs.length);
       parts.forEach((part, k) => {
         const m = part.match(/^水 (.+) \+ 原液 (.+)$/)!;
         expect(m, part).not.toBeNull();
-        expect(m[1]).toBe(formatMl(w));
+        expect(back(m[1])).toBeCloseTo(w, 8);
         const dose = back(m[2]);
-        // 显示时会四舍五入：1 L 以上保留 0.1 L，10 ml 以上取整，10 ml 以下保留 0.1 ml
-        expect(Math.abs(dose - w / xs[k]), `${ratio} ${w} → ${part}`).toBeLessThanOrEqual((w / xs[k] >= 1000 ? 50 : w / xs[k] >= 10 ? 0.5 : 0.05) + 1e-9);
+        const exact = w / xs[k];
+        const tolerance = exact < 1 ? 0.0005 : exact < 10 ? 0.05 : 0.5;
+        expect(dose).toBeGreaterThan(0);
+        expect(Math.abs(dose - exact), `${label} ${w} → ${part}`).toBeLessThanOrEqual(tolerance + 1e-9);
       });
     }
   });
@@ -182,9 +188,9 @@ describe(`随机稀释换算（种子 ${SEED}）`, { timeout: 30_000 }, () => {
   it('原液、即用和用量写法', () => {
     for (let i = 0; i < 50; i++) {
       const vol = r(2) ? 'auto' : 10 + r(99991);
-      expect(convert('原液', '—', vol)).toBe('直接用原液');
-      expect(convert(pick(['即用', '即用（喷雾瓶）']), '—', vol)).toBe('');
-      expect(ratios(`${1 + r(5)} 瓶盖 / 4 L`)).toEqual([]);
+      expect(convert({ kind: 'neat' }, 'none', vol)).toBe('直接用原液');
+      expect(convert({ kind: 'ready' }, 'none', vol)).toBe('');
+      expect(waterParts({ kind: 'dose', amount: 1 + r(5), unit: 'cap', per: { amount: 4, unit: 'waterL' } })).toEqual([]);
     }
   });
 });

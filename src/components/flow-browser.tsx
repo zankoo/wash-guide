@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef, type ReactNode } from 'react';
 import { BRAND, BRANDS, FLOW_SOURCE, SCENES } from '@/data/taxonomy';
+import { fragmentId } from '@/lib/filters';
 import type { FlowView } from '@/lib/catalog';
 import { useGuide } from './guide-state';
 import { useFilters } from './filter-state';
@@ -22,7 +23,7 @@ export function highlight(id: string): boolean {
 /** 按品牌 / 场景 / 搜索词筛选流程，按品牌分为「官方循环」和「产品组合」两层 */
 export function FlowBrowser({ cards, intro }: { cards: FlowView[]; intro: ReactNode }) {
   const { flowTarget } = useGuide();
-  const { brand, scene } = useFilters();
+  const { brand, scene, ready } = useFilters();
   const { flows: items } = useCatalogData();
   const { flows: list, query } = useCatalogResults();
   const cardById = new Map(cards.map((f) => [f.id, f]));
@@ -32,13 +33,14 @@ export function FlowBrowser({ cards, intro }: { cards: FlowView[]; intro: ReactN
   useEffect(() => {
     if (!flowTarget || flowTarget.seq === handled.current) return;
     if (highlight(flowTarget.id)) handled.current = flowTarget.seq;
-  }, [flowTarget, list.length]);
+  }, [flowTarget, list]);
 
   // 直接打开 /flows#流程id，或在本页修改 hash
   const hashHandled = useRef(false);
   useEffect(() => {
+    if (!ready) return;
     const fromHash = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
+      const id = fragmentId(location.hash);
       if (id && items.some((f) => f.id === id)) highlight(id);
     };
     if (!hashHandled.current) {
@@ -47,7 +49,7 @@ export function FlowBrowser({ cards, intro }: { cards: FlowView[]; intro: ReactN
     }
     addEventListener('hashchange', fromHash);
     return () => removeEventListener('hashchange', fromHash);
-  }, [items]);
+  }, [items, ready]);
 
   const showIntro = (!brand || brand === 'L') && !query && !scene;
 

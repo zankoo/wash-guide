@@ -1,9 +1,21 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { navigateOffline } from '@/lib/connectivity';
-import { useFilters } from './filter-state';
-import { useState, type ComponentProps } from 'react';
+import { readFilterSearch, useFilters } from './filter-state';
+import { useCallback, useState, type ComponentProps } from 'react';
+
+const productHref = (id: string, search: string) => `/p/${id}${search}`;
+
+/** 键盘搜索与卡片使用相同的详情地址，离线时交给已缓存的 HTML。 */
+export function useOpenProduct() {
+  const router = useRouter();
+  return useCallback((id: string) => {
+    const href = productHref(id, readFilterSearch());
+    if (!navigateOffline(null, href)) router.push(href, { scroll: false });
+  }, [router]);
+}
 
 /**
  * 打开产品详情的链接（Partial Prefetching 推荐写法，见 Next 文档「Hover-triggered prefetch」）：
@@ -14,13 +26,14 @@ import { useState, type ComponentProps } from 'react';
  */
 export function ProductLink({ id, ...props }: { id: string } & Omit<ComponentProps<typeof Link>, 'href' | 'prefetch'>) {
   const { filterSearch } = useFilters();
+  const href = productHref(id, filterSearch);
   const [intent, setIntent] = useState(false);
   const warm = () => setIntent(true);
   return (
     <Link
       {...props}
-      href={`/p/${id}${filterSearch}`}
-      onNavigate={(event) => navigateOffline(event, `/p/${id}${filterSearch}`)}
+      href={href}
+      onNavigate={(event) => navigateOffline(event, href)}
       scroll={false}
       prefetch={intent ? true : 'auto'}
       onPointerEnter={warm}

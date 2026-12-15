@@ -1,0 +1,2567 @@
+{
+  "brand": "L",
+  "products": [
+    {
+      "id": "L-initio",
+      "subcategory": "pre-alk",
+      "order": 150,
+      "name": "INITIO",
+      "type": "即用型碱性预洗",
+      "sizes": "1000 ml 喷雾壶",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 玻璃 · 轮毂 · 密封条",
+        "include": ["paint", "glass", "plastic", "rubber", "wheel"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "全部外部表面", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "使用前摇匀，在干燥车身上直接喷涂所有外部表面（车漆、塑料、玻璃、轮毂、密封条），由下往上均匀覆盖。",
+        "停留约 60 秒。DryShield™ 技术会减缓蒸发、提升清洁效果。",
+        "用大量高压水冲洗，同样由下往上。"
+      ],
+      "notes": ["无需稀释，面向入门用户设计。", "看似干了也会在再次冲水时恢复作用（DryShield™），可在阳光下或较热表面使用。"],
+      "url": "https://www.labocosmetica.com/product/initio/",
+      "ph": {
+        "category": "alk",
+        "value": "11.5",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-initio.pdf", "section": 9 },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EA26-01-0005）：原液碱性。",
+            "registration": "EA26-01-0005"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-initio.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/INITIO_2544_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "d68e0686f47b6b41dd1b9b20ffb262db0591dc023a2c0d0b8602c35170e7a161"
+      }
+    },
+    {
+      "id": "L-primus",
+      "subcategory": "pre-alk",
+      "order": 10,
+      "name": "PRÌMUS 2.0",
+      "type": "碱性泡沫预洗 · VDA 认证",
+      "sizes": "1000 ml · 4.5 L",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 铝 · 玻璃 · PPF · 轮毂 · 轮胎 · 发动机舱",
+        "include": ["paint", "ppf", "glass", "plastic", "rubber", "wheel", "metal"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "夏季污垢",
+          "tool": "foam",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "冬季污垢",
+          "tool": "foam",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        },
+        {
+          "scene": "中度脏污（由下往上喷）",
+          "tool": "sprayer",
+          "originalText": "1:80",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 80 }
+        },
+        {
+          "scene": "非常脏的车（由下往上喷）",
+          "tool": "sprayer",
+          "originalText": "1:50",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 50 }
+        },
+        {
+          "scene": "频繁清洗",
+          "tool": "sprayer",
+          "originalText": "1:100",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 100 }
+        },
+        {
+          "scene": "车身下部、侧裙、保险杠、去飞虫",
+          "tool": "sprayer",
+          "originalText": "1:20",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 20 }
+        },
+        {
+          "scene": "轮毂和轮胎",
+          "tool": "sprayer",
+          "originalText": "1:3 – 1:10",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 3, "toWater": 10 }
+        }
+      ],
+      "steps": [
+        "按脏污程度在 PA壶内稀释 1:5–1:15，将泡沫喷满所有漆面、车轮和轮毂。",
+        "停留 3–5 分钟后高压冲洗。",
+        "「双重作用」法：先用喷雾壶 1:5 喷车身下部（污染主要集中在此）→ 换 PA壶再覆盖整车 → 等 3–5 分钟后冲洗。"
+      ],
+      "notes": ["PA壶最终出液浓度因高压清洗机而异；官方建议使出液浓度接近喷雾壶推荐值。", "对已施工的保护层安全。"],
+      "url": "https://www.labocosmetica.com/product/primus-best-multi-purpose-foam-prewash-for-car-motocycles/",
+      "ph": {
+        "category": "alk",
+        "value": "> 11",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-PRIMUS-2.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-primus.pdf",
+        "source": "sds-db",
+        "language": "英文",
+        "hosting": "r2",
+        "originalUrl": "https://eunoffgsnusqmqgzpigj.supabase.co/storage/v1/object/public/product-media/sds/labocosmetica-primus-2-alkaline-foam-pre-wash.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2024",
+        "sha256": "aa0951ae606817190f6df592560920fd604ffc57e201278235fb776c1010c9df"
+      }
+    },
+    {
+      "id": "L-neve",
+      "subcategory": "pre-neu",
+      "order": 10,
+      "name": "NÈVE",
+      "type": "中性泡沫预洗",
+      "sizes": "1000 ml · 4.5 L",
+      "materials": {
+        "originalText": "车漆 · 铝 · 玻璃 · PPF · 哑光漆 · 改色膜",
+        "include": ["paint", "matte", "ppf", "wrap", "glass", "metal"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "PA壶",
+          "tool": "foam",
+          "originalText": "1:25 – 1:50",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 25, "toWater": 50 }
+        },
+        {
+          "scene": "Nebula 泡沫喷壶",
+          "tool": "sprayer",
+          "originalText": "1:20",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 20 }
+        },
+        {
+          "scene": "中度污垢（外部）",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "顽固污垢（外部）",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        }
+      ],
+      "steps": [
+        "按污染程度稀释，用 PA壶均匀由下往上喷涂。",
+        "等待约 5 分钟，直到泡沫开始消退。",
+        "在泡沫变干前由下往上冲洗。",
+        "根据污染程度决定是否再用洗车手套。"
+      ],
+      "notes": ["极浓缩，请严格按推荐比例。过量会让泡沫过重、反而贴不住表面。", "顽固污垢建议用喷雾模式，清洁更快。"],
+      "url": "https://www.labocosmetica.com/product/neve-best-snow-foam-prewash-neutral-shampoo-gun-detailing/",
+      "ph": {
+        "category": "neu",
+        "value": "7",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-NEVE-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-neve.pdf",
+        "source": "sds-db",
+        "language": "英文",
+        "hosting": "r2",
+        "originalUrl": "https://eunoffgsnusqmqgzpigj.supabase.co/storage/v1/object/public/product-media/sds/labocosmetica-neve-ph-neutral-foam-prewash.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2025",
+        "sha256": "c58250d4dc78ad57e5fc8ec3e8c421a03c1976a2f140f090be24d1846224f1aa"
+      }
+    },
+    {
+      "id": "L-libera",
+      "subcategory": "pre-alk",
+      "order": 140,
+      "name": "LIBERA",
+      "type": "浓缩碱性 TFR 预洗（去交通膜）",
+      "sizes": "1000 ml",
+      "materials": { "originalText": "车漆 · PPF · 镀膜车", "include": ["paint", "ppf"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "中度污垢",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "轻度预洗 / 维护",
+          "tool": "sprayer",
+          "originalText": "1:20",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 20 }
+        },
+        {
+          "scene": "白车灰膜 / 多孔漆面",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        },
+        {
+          "scene": "第二遍预洗（手套）",
+          "tool": "bucket",
+          "originalText": "1:20",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 20 }
+        },
+        {
+          "scene": "PPF 施工前准备",
+          "tool": "sprayer",
+          "originalText": "1:5 – 1:20（视脏污）",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 5, "toWater": 20 }
+        }
+      ],
+      "steps": [
+        "车辆置于阴凉处，车身冷却。",
+        "按推荐比例在压力喷壶中稀释。",
+        "以雾状喷在干燥车身上，由下往上。",
+        "停留 3–6 分钟，不要让产品干在表面。",
+        "高压水由下往上冲洗。"
+      ],
+      "notes": [
+        "必须以雾状喷涂，不要当泡沫预洗用。",
+        "更深度清洁（交通膜严重、PPF 施工前）：用手套以 1:20 做第二遍预洗，或改用酸性 RENOVA（2pH+ 洗车流程）。",
+        "车标、轮毂等复杂区域用软毛刷。"
+      ],
+      "url": "https://www.labocosmetica.com/product/libera/",
+      "ph": {
+        "category": "alk",
+        "value": "> 11.5",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-libera.pdf", "section": 9 },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-libera.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/LIBERA_2522_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "5dbf57b156510cecd373ee582bf2043b428eb468be0165e08f992c35f5080733"
+      }
+    },
+    {
+      "id": "L-semper",
+      "subcategory": "wash-neu",
+      "order": 10,
+      "name": "SÈMPER",
+      "type": "中性超浓缩洗车香波",
+      "sizes": "500 ml · 4.5 L",
+      "materials": { "originalText": "车漆 · 塑料 · 铝 · 玻璃", "include": ["paint", "glass", "plastic", "metal"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "中等污垢",
+          "tool": "bucket",
+          "originalText": "1:1000",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 1000 }
+        },
+        {
+          "scene": "轻度污垢",
+          "tool": "bucket",
+          "originalText": "1:1200",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 1200 }
+        },
+        {
+          "scene": "顽固污垢",
+          "tool": "bucket",
+          "originalText": "1:800",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 800 }
+        },
+        {
+          "scene": "最高稀释",
+          "tool": "bucket",
+          "originalText": "1:1500",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 1500, "bound": "maxWater" }
+        }
+      ],
+      "steps": [
+        "水桶先加约 4/5 的水，加入 SÈMPER。",
+        "剩余 1/5 用高压水或 Tornador 冲入，打出泡沫。",
+        "用超细纤维手套或软海绵清洗整车。",
+        "用大量清水冲洗。"
+      ],
+      "notes": [
+        "适用于中等硬度的水；水质更硬时提高浓度，或改用 SÀTINO 以便干燥、减少水垢残留。",
+        "对镀膜、封体和棕榈蜡完全安全，不含蜡和增亮剂，可用于玻璃。"
+      ],
+      "url": "https://www.labocosmetica.com/product/semper-car-detailing-shampoo-ph-neutro/",
+      "ph": {
+        "category": "neu",
+        "value": "7.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-SEMPER-2.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-semper.pdf",
+        "source": "sds-db",
+        "language": "英文",
+        "hosting": "r2",
+        "originalUrl": "https://eunoffgsnusqmqgzpigj.supabase.co/storage/v1/object/public/product-media/sds/labocosmetica-semper-ph-neutral-car-wash-soap.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2025",
+        "sha256": "84a3c5bdc4c15926c9790b6b31c1cdbc07383ee58013518af67105dce86da862"
+      }
+    },
+    {
+      "id": "L-revitax",
+      "subcategory": "wash-protect",
+      "order": 10,
+      "name": "REVÌTAX",
+      "type": "中性 Wash & Coat 镀膜香波",
+      "sizes": "500 ml · 4.5 L",
+      "materials": { "originalText": "车漆 · 铝 · PPF · 轮毂", "include": ["paint", "ppf", "wheel", "metal"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "镀膜/封体车维护",
+          "tool": "bucket",
+          "originalText": "最稀 1:150",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 150, "bound": "maxWater" }
+        },
+        {
+          "scene": "未做纳米封体的车",
+          "tool": "bucket",
+          "originalText": "1:100",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 100 }
+        },
+        {
+          "scene": "PA壶",
+          "tool": "foam",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "喷雾壶",
+          "tool": "sprayer",
+          "originalText": "1:100",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 100 }
+        }
+      ],
+      "steps": ["按推荐比例稀释，全车施用。", "用软海绵或手套清洗车身。", "用清水冲洗。"],
+      "notes": ["施工 8 小时后保护达到最强。", "与 BENEFÌCIA、CUPÌDO 同源母粒子，可层叠施工。"],
+      "url": "https://www.labocosmetica.com/product/revitax-best-sio2-shampoo-maintenance-ceramic-coated-car/",
+      "ph": {
+        "category": "neu",
+        "value": "7",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-REVITAX-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-revitax.pdf",
+        "source": "washme",
+        "language": "英文",
+        "hosting": "r2",
+        "version": "2023-07-07",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/Revitax-V4-SDS.pdf?v=1754253100",
+        "checkedAt": "2026-11-10",
+        "sha256": "c403ffec241ebad0cf8cf3d9afc5a190879704f00e18c0b26ecc7f947bf0d9c4"
+      }
+    },
+    {
+      "id": "L-purifica",
+      "subcategory": "pre-acid",
+      "order": 10,
+      "name": "PURÌFICA（升级配方）",
+      "type": "酸性除染香波",
+      "sizes": "1000 ml · 4.5 L",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 铝 · 玻璃 · PPF · 轮毂 · 哑光漆 · 改色膜",
+        "include": ["paint", "matte", "ppf", "wrap", "glass", "plastic", "wheel", "metal"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "水桶",
+          "tool": "bucket",
+          "originalText": "1:100 – 1:400",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 100, "toWater": 400 }
+        },
+        {
+          "scene": "PA壶",
+          "tool": "foam",
+          "originalText": "1:5 – 1:10",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 5, "toWater": 10 }
+        },
+        {
+          "scene": "喷雾器",
+          "tool": "sprayer",
+          "originalText": "1:100 – 1:200",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 100, "toWater": 200 }
+        },
+        {
+          "scene": "pH ≈ 5（维护洗）",
+          "tool": "none",
+          "originalText": "1:400",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 400 }
+        },
+        {
+          "scene": "pH < 4",
+          "tool": "none",
+          "originalText": "1:200 – 1:330",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 200, "toWater": 330 }
+        },
+        {
+          "scene": "pH < 3（强效）",
+          "tool": "none",
+          "originalText": "1:100 – 1:200",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 100, "toWater": 200 }
+        }
+      ],
+      "steps": ["可作手洗香波（水桶），也可作 PA壶/喷雾壶预洗。", "按需要的强度选择比例：比例越浓 pH 越低、去水垢越强。"],
+      "notes": [
+        "溶解并封闭水垢和矿物沉积，去除让车漆发闷的钙质薄膜（黑车尤其明显）。",
+        "可恢复镀膜和封体的性能；不含蜡和封体成分。保持 VDA 认证。",
+        "官网未给出分步说明。"
+      ],
+      "url": "https://www.labocosmetica.com/product/purifica-shampoo-revitalize-post-coated-car-water-spot-remover/",
+      "ph": {
+        "category": "acid",
+        "value": "2.1",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-purifica.pdf", "section": 9 },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB19-01-0316，已过期）：原液酸性。",
+            "registration": "EB19-01-0316"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-purifica.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/_PURIFICA_2127_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "70154ce2e331212dcaf61724dd5fb2e5c2154c73d2a99f385c34b76eeb3f5ce3"
+      }
+    },
+    {
+      "id": "L-satino",
+      "subcategory": "wash-film",
+      "order": 10,
+      "name": "SÀTINO",
+      "type": "哑光漆 / 改色膜香波",
+      "sizes": "500 ml",
+      "materials": { "originalText": "哑光漆 · 改色膜 · PPF · 轮毂", "include": ["matte", "ppf", "wrap", "wheel"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "水桶（约 5 L）",
+          "tool": "bucket",
+          "originalText": "1:60 – 1:100",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 60, "toWater": 100 }
+        },
+        {
+          "scene": "PA壶",
+          "tool": "foam",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        }
+      ],
+      "steps": [
+        "PA壶：泡沫喷满整车，用软手套轻轻擦洗。",
+        "水桶：按比例与约 5 L 水混合（COMODO 桶），用高压水打出泡沫，两桶法由上往下洗，经常清洗手套。",
+        "直线移动、不加压。",
+        "用冷水冲洗，超纤布擦干。"
+      ],
+      "notes": ["在车身留下至少 2 周的抗 UV 保护。"],
+      "url": "https://www.labocosmetica.com/product/satino-special-shampoo-matte-and-wrap-paint/",
+      "ph": {
+        "category": "acid",
+        "value": "3",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-SATINO-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-satino.pdf",
+        "source": "alphadetails",
+        "language": "英文",
+        "version": "2023-07-07",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0669/0707/8878/files/SATINO.pdf?v=1739492673",
+        "checkedAt": "2026-11-27",
+        "sha256": "0a5311744bda98f529eca8519859f3d56a78afdfb9c8cc7caf8adb978ed09925"
+      }
+    },
+    {
+      "id": "L-renova",
+      "subcategory": "wash-acid",
+      "order": 30,
+      "name": "RENOVA",
+      "type": "酸性 TFR 香波（PPF / 改色膜专用）",
+      "sizes": "500 ml",
+      "materials": { "originalText": "PPF · 改色膜 · 车漆 · 轮毂", "include": ["paint", "ppf", "wrap", "wheel"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "日常维护洗车",
+          "tool": "bucket",
+          "originalText": "1:200（5 ml / 1 L，50 ml / 10 L）",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 200 }
+        },
+        {
+          "scene": "深度清洁手洗（去交通膜 / 水垢）",
+          "tool": "bucket",
+          "originalText": "1:50（20 ml / 1 L）",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 50 }
+        },
+        {
+          "scene": "局部强化处理",
+          "tool": "sprayer",
+          "originalText": "1:10（100 ml / 1 L）",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "手套增效",
+          "tool": "sprayer",
+          "originalText": "1:5（200 ml / 1 L）",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        },
+        {
+          "scene": "轮毂/重点区域去油喷雾（软毛刷）",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        }
+      ],
+      "steps": [
+        "日常维护 1:200：在已湿润表面用手套或海绵均匀清洗，彻底冲洗。",
+        "深度清洁 1:50：用高润滑超纤手套，分区由上往下，彻底冲洗后擦干。",
+        "局部 1:10：施于有水垢/矿物残留的区域，最多停留 60 秒，立即冲洗。",
+        "手套增效 1:5：溶液直接倒在手套上逐区擦过，恢复疏水和光泽；不要让它干，擦完立即冲洗。",
+        "轮毂 1:5：喷在轮毂或污染区，软毛刷刷洗后彻底冲洗。"
+      ],
+      "cautions": ["test"],
+      "notes": ["日常洗车用 1:200 就够；1:50 清洁力强、用量大（10 L 水桶约 200 ml），留给膜面发灰、有水垢或疏水变差时定期做深度清洁。"],
+      "url": "https://www.labocosmetica.com/product/renova/",
+      "ph": {
+        "category": "acid",
+        "value": "< 2",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-renova.pdf", "section": 9 },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-renova.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/RENOVA_2542_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "888c663b1155bb511a58eb654181bf2a73ac0a0cd10c702e7d78c0fe83bf9306"
+      }
+    },
+    {
+      "id": "L-idrosave",
+      "subcategory": "rinseless-wash",
+      "order": 10,
+      "name": "IDROSAVE",
+      "type": "中性聚合物免冲洗洗车液",
+      "sizes": "250 ml · 1000 ml · 4.5 L",
+      "materials": { "originalText": "车身外部各表面", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "水桶（免冲洗）（隔砂网）",
+          "tool": "bucket",
+          "originalText": "1:250（20 ml / 5 L）",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 250 }
+        },
+        {
+          "scene": "无水洗 / 干燥辅助",
+          "tool": "sprayer",
+          "originalText": "1:100（10 ml / 1 L）",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 100 }
+        }
+      ],
+      "steps": [
+        "带隔砂网的水桶中按 1:250 稀释。",
+        "另装一个喷雾壶，先把溶液喷在待清洗的板块上软化污垢；有机污垢（虫尸、刹车粉）配合碱性产品、无机污垢（水垢）配合酸性产品，停留不超过 2 分钟，不要干在表面。",
+        "软超纤手套浸入水桶，拧到不滴水。",
+        "轻轻划过车身，不加压。",
+        "软超纤布擦干。",
+        "一次一个板块，重复直到全车完成。"
+      ],
+      "notes": ["无水洗用法：1:100 喷在板块上，用软超纤布擦过，必要时第二块布再擦一遍。", "可与 PRELUDIO 碱性/酸性配合使用。"],
+      "url": "https://www.labocosmetica.com/product/idrosave-polymer-rinseless-wash-neutral-ph/",
+      "ph": {
+        "category": "neu",
+        "value": "7",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-idrosave.pdf", "section": 9 },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-idrosave.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/IDROSAVE_2231_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "fd2a41ddc4c41c8f110c0819a56f85802da782eadb7d2dad7a2bdf739bffdd13"
+      }
+    },
+    {
+      "id": "L-preludio-alkaline",
+      "subcategory": "rinseless-prep",
+      "order": 10,
+      "name": "PRELUDIO ALKALINE",
+      "type": "碱性预浸液（免冲洗 / 无水洗体系）",
+      "sizes": "1000 ml",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 玻璃 · PPF · 轮毂 · 轮胎",
+        "include": ["paint", "ppf", "glass", "plastic", "rubber", "wheel"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "新鲜污垢",
+          "tool": "sprayer",
+          "originalText": "1:20",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 20 }
+        },
+        {
+          "scene": "PPF 清洁 / 白车",
+          "tool": "sprayer",
+          "originalText": "1:15",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 15 }
+        },
+        {
+          "scene": "重度污垢",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "严重污垢",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        }
+      ],
+      "steps": ["按处理目的稀释。", "均匀施于污染区域。", "停留约 1 分钟，随后用无水洗或免冲洗方式去除污垢。"],
+      "notes": ["针对有机污垢：轮毂刹车粉、虫尸、尾气、交通膜、PPF 发雾、白车发黄。"],
+      "url": "https://www.labocosmetica.com/product/preludio-alkaline/",
+      "ph": {
+        "category": "alk",
+        "value": "10.8",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-preludio-alkaline.pdf", "section": 9 },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-preludio-alkaline.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/PRELUDIO-ALKALINE_2368_NO_1_1_.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "c5db3d591e5679155918e6837913ddc1126b2dad9286868438f7bf7c27f01a34"
+      }
+    },
+    {
+      "id": "L-preludio-acidic",
+      "subcategory": "rinseless-prep",
+      "order": 20,
+      "name": "PRELUDIO ACIDIC",
+      "type": "酸性预浸液（免冲洗 / 无水洗体系）",
+      "sizes": "1000 ml",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 玻璃 · PPF · 轮毂 · 轮胎",
+        "include": ["paint", "ppf", "glass", "plastic", "rubber", "wheel"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "镀膜焕新 / 车身和塑料维护",
+          "tool": "sprayer",
+          "originalText": "1:50",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 50 }
+        },
+        {
+          "scene": "沙尘雨后、重度矿物污染",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "轮毂、明显水垢",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        }
+      ],
+      "steps": ["按处理目的稀释。", "均匀施于污染区域。", "停留约 1 分钟，随后用无水洗或免冲洗方式去除。"],
+      "notes": [
+        "1:5 处理后水垢仍在，改用 ÈNERGO 等专用去水斑产品。",
+        "溶解并封闭水垢矿物，无需用布用力擦拭，更安全。",
+        "SDS 原文写「< -3」，应为「< 3」的笔误。"
+      ],
+      "url": "https://www.labocosmetica.com/product/preludio-acidic/",
+      "ph": {
+        "category": "acid",
+        "value": "< 3",
+        "basis": "raw",
+        "source": { "kind": "unrecorded" },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-preludio-acidic.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/PRELUDIO-ACIDIC_2378_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "851939d5ec0b5a6187c3275928bf6f66858d754de56f50f0237af0215d121fb0"
+      }
+    },
+    {
+      "id": "L-sidero",
+      "subcategory": "iron-clean",
+      "order": 10,
+      "name": "SIDERO",
+      "type": "铁粉去除凝胶（兼去水垢）",
+      "sizes": "500 ml · 4.5 L",
+      "materials": { "originalText": "车漆 · 铝 · 玻璃 · 轮毂", "include": ["paint", "glass", "wheel", "metal"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "日常维护（最高稀释）",
+          "tool": "sprayer",
+          "originalText": "1:4",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 4, "bound": "maxWater" }
+        },
+        {
+          "scene": "重度污染（锈斑、轨道铁粉、轮毂内圈深度清洁）",
+          "tool": "sprayer",
+          "originalText": "原液",
+          "ratio": { "kind": "neat" }
+        }
+      ],
+      "steps": ["官网未列出文字步骤。要点：干燥慢，可在阳光下更安全地作用；润滑性高，可用刷子清洁喷漆轮毂缝隙。"],
+      "notes": [
+        "遇铁粉变紫；如有水垢，颜色会由紫转为深绿至青铜色，表示钙质已被去除。",
+        "对车漆、保险杠、塑料安全，可恢复原有保护的拨水效果；也可溶解锈斑（适用于船舶）。",
+        "施工镀膜前清洁轮毂内圈必备。"
+      ],
+      "url": "https://www.labocosmetica.com/product/sidero-500ml-iron-remover-gel-anti-limescale-action/",
+      "ph": {
+        "category": "acid",
+        "value": "5.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-SIDERO-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-sidero.pdf",
+        "source": "chemcx",
+        "language": "英文",
+        "hosting": "r2",
+        "originalUrl": "https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/labocosmetica-sidero-iron-remover-gel/sds.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2024",
+        "sha256": "f2da668acb4e8e62d92a2ed9aa693a0e93b5d6224beb7d225ec78e689715ad3f"
+      }
+    },
+    {
+      "id": "L-energo",
+      "subcategory": "ws-spot",
+      "order": 10,
+      "name": "ÈNERGO",
+      "type": "矿物水斑去除剂",
+      "sizes": "—",
+      "materials": { "originalText": "车漆 · 玻璃 · 发动机舱 · 排气", "include": ["paint", "glass", "metal"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "轻度",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "中度",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        },
+        { "scene": "重度（棉片）", "tool": "sprayer", "originalText": "原液", "ratio": {"kind": "neat"} }
+      ],
+      "steps": ["按污垢程度加水稀释。", "喷在需要的区域，用施工棉或软毛刷涂开，作用 2–3 分钟。", "清水冲洗。"],
+      "notes": [
+        "PURÌFICA 去不掉的大面积水垢：原液至 1:5 倒在手套上，在湿车上逐板擦拭（避开阳光），随即冲洗。",
+        "仍有残留：原液点涂，或浸湿棉片贴在车身上作用 5 分钟并打圈按摩，再用湿超纤布擦去。",
+        "软漆、单工序漆须谨慎，避免用原液以防出现光晕。"
+      ],
+      "url": "https://www.labocosmetica.com/product/energo-clean-acid-rain-water-stain-mineral-remover-car-detailing/",
+      "ph": {
+        "category": "acid",
+        "value": "1",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-ENERGO-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-energo.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/_ENERGO_788_NO_5_2.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "310951025df07d366b6e9e8f7eebf1385c75d9f6a1e70929492f056bf5ea8c5c"
+      },
+      "hazard": { "ingredient": "氟化氢铵 3–5%", "sdsSection": 3, "siteWarning": true }
+    },
+    {
+      "id": "L-lubrifica",
+      "subcategory": "ws-lube",
+      "order": 10,
+      "name": "LUBRIFICA",
+      "type": "粘土 / 打磨 / 抛光润滑液",
+      "sizes": "500 ml · 4.5 L",
+      "materials": { "originalText": "车漆 · 玻璃 · PPF · 改色膜", "include": ["paint", "ppf", "wrap", "glass"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "粘土棒（Clay Bar）",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "粘土块（Clay Block）",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        },
+        {
+          "scene": "PPF 施工",
+          "tool": "sprayer",
+          "originalText": "1:15",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 15 }
+        },
+        {
+          "scene": "玻璃隔热膜 / 贴纸",
+          "tool": "sprayer",
+          "originalText": "1:20",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 20 }
+        }
+      ],
+      "steps": [
+        "直接喷在需要过泥或打磨的表面，或抛光前喷在抛光盘上。",
+        "过泥时持续喷洒，保持表面润滑。",
+        "用后以布擦净，无需冲洗。",
+        "贴 PPF 或隔热膜：表面和膜的胶面都要喷。"
+      ],
+      "notes": ["掉在地上的粘土必须丢弃。", "过泥时不要加压，避免阳光直射（润滑液干得太快）。"],
+      "url": "https://www.labocosmetica.com/product/lubricant-for-claying-and-sanding-500ml/",
+      "ph": {
+        "category": "neu",
+        "value": "7",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-LUBIRIFCA-3.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-lubrifica.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2022-03-17",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/LubrificaMSDS.pdf?v=1724876883",
+        "checkedAt": "2026-11-27",
+        "sha256": "cf0f5388ee0d3525408909628e2f81ca6d279bc878fc8f3ea2bd726361119166"
+      }
+    },
+    {
+      "id": "L-cronos",
+      "subcategory": "ws-special",
+      "order": 10,
+      "name": "CRÒNOS",
+      "type": "排气尾喉除碳剂",
+      "sizes": "250 ml",
+      "materials": { "originalText": "排气尾喉（金属）", "include": ["metal"], "exclude": [] },
+      "dilutions": [
+        { "scene": "尾喉（中软毛刷 / 超纤）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "少量 CRÒNOS 倒在中软毛刷上清洁尾喉。",
+        "冲水并擦干。残留处把少量产品倒在超纤块上反复擦，直至完全去除。",
+        "再冲水，用超纤布擦干。"
+      ],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/cronos-rapid-decarbonizer-exhaust-tailpipes-car-detailing/",
+      "ph": {
+        "category": "alk",
+        "value": "> 12.0",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-CRONOS-3.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-cronos.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2023-07-07",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/CronosSDS.pdf?v=1724874813",
+        "checkedAt": "2026-11-27",
+        "sha256": "3a4a3694dcd176fa0e570150dcbbf66e574aeabd45696a4f46cd06f66816e64e"
+      }
+    },
+    {
+      "id": "L-limpia",
+      "subcategory": "ws-special",
+      "order": 20,
+      "name": "LIMPIA",
+      "type": "PPF / 改色膜深层清洁剂",
+      "sizes": "500 ml 喷雾壶",
+      "materials": { "originalText": "PPF · 改色膜", "include": ["ppf", "wrap"], "exclude": [] },
+      "dilutions": [
+        { "scene": "PPF / 改色膜（超纤布）", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": ["喷在膜面上。", "用超纤布擦拭并带走污垢，无需冲水。"],
+      "notes": [
+        "适用时机：季节性除染（膜孔内积累的环境污垢）；PPF 发灰发闷时恢复光泽；定期维护以保持透明度、弹性和自修复反应。",
+        "可用于已有纳米保护、蜡或镀膜的表面。"
+      ],
+      "url": "https://www.labocosmetica.com/product/limpia/",
+      "ph": {
+        "category": "alk",
+        "value": "10",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-limpia.pdf", "section": 9 },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-limpia.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/LIMPIA_2543_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "a09b751e6ea3cffb4d35aaff7cdf280f8de2290b3c08c90992511d79dc765881"
+      }
+    },
+    {
+      "id": "L-veritas",
+      "subcategory": "polish-prep",
+      "order": 10,
+      "name": "VÈRITAS",
+      "type": "镀膜前脱脂 / 去油检验剂",
+      "sizes": "1000 ml",
+      "materials": { "originalText": "车漆 · 玻璃 · 轮毂 · 织物", "include": ["paint", "glass", "wheel", "fabric"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "镀膜前脱脂（官方镀膜流程）",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        },
+        {
+          "scene": "抛光后检查",
+          "tool": "sprayer",
+          "originalText": "1:3 – 1:5",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 3, "toWater": 5 }
+        },
+        {
+          "scene": "点测（spot test）",
+          "tool": "sprayer",
+          "originalText": "1:1",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 1 }
+        },
+        {
+          "scene": "去除旧保护层 / 镀膜施工出错（超纤布）",
+          "tool": "none",
+          "originalText": "原液（喷在布上）",
+          "ratio": { "kind": "neat" }
+        }
+      ],
+      "steps": [
+        "原液：先喷在短毛超纤布上，再不加压直线擦拭，最后用布的干面收尾。不要把原液直接喷到车身。",
+        "稀释液：直接喷在表面，用超纤布不加压抹开，用干面收尾。",
+        "检查镀膜状态：洗车后车身仍湿时，距离 60 cm 喷在引擎盖上，再用水冲。"
+      ],
+      "cautions": ["hot"],
+      "notes": ["不要在热源旁使用；单工序漆、直接亮光漆面上尤其不要让产品干在表面上。"],
+      "url": "https://www.labocosmetica.com/product/veritas-alcool-ipa-verificatore-swirls-oil-wax-remover/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-VERITAS.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-veritas.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2024-01-10",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/VeritasMSDS.pdf?v=1724876625",
+        "checkedAt": "2026-11-27",
+        "sha256": "4b44f8dbe7fc88af40e06b4c6e26085ab8e4eae9e66e5c598a89108942228ce0"
+      }
+    },
+    {
+      "id": "L-audace",
+      "subcategory": "polish-heavy",
+      "order": 20,
+      "name": "AUDACE",
+      "type": "顶级切削研磨剂",
+      "sizes": "250 ml · 1000 ml",
+      "materials": { "originalText": "车漆", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "海绵盘（旋转机 / DA）",
+          "tool": "none",
+          "originalText": "3 滴",
+          "ratio": { "kind": "dose", "amount": 3, "unit": "drop" }
+        },
+        {
+          "scene": "羊毛盘（旋转机）",
+          "tool": "none",
+          "originalText": "4 滴",
+          "ratio": { "kind": "dose", "amount": 4, "unit": "drop" }
+        }
+      ],
+      "steps": [
+        "DA 偏心机：1 档在约 40×40 cm 区域抹开，升至 3 档开始切削，5 档达到最大切削，直到研磨剂耗尽。",
+        "旋转机：从 400–600 rpm 开始，升至 1000–1200 rpm（切削与收光的最佳平衡，羊毛盘也不易出现光环）。",
+        "加工中经常清洁抛光盘，发挥性能并避免起粉。"
+      ],
+      "notes": ["硬漆用 HybridPad；需要较少切削时用白色或蓝色海绵盘。", "水性配方，ColdCut 技术，低转速即可高切削。"],
+      "url": "https://www.labocosmetica.com/product/audace-supreme-cut-compound/",
+      "ph": {
+        "category": "neu",
+        "value": "7.8",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-AUDACE.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-audace.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2025-08-28",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/AUDACE_1892_GB_3.pdf?v=1776371287",
+        "checkedAt": "2026-11-27",
+        "sha256": "9d418fdca44a21fe65a3d02ef111216a9df509005b92b861075f140fadcc7331"
+      }
+    },
+    {
+      "id": "L-leale",
+      "subcategory": "polish-medium",
+      "order": 10,
+      "name": "LEALE",
+      "type": "中切研磨剂（敏感漆专用）",
+      "sizes": "250 ml · 500 ml",
+      "materials": { "originalText": "车漆", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "海绵盘（旋转机 / DA）",
+          "tool": "none",
+          "originalText": "3 滴",
+          "ratio": { "kind": "dose", "amount": 3, "unit": "drop" }
+        }
+      ],
+      "steps": [
+        "旋转机：400–600 rpm 起步，升至 1000–1200 rpm，最后用 400–600 rpm 收一遍以获得好的光洁度。",
+        "DA 偏心机：1 档在约 40×40 cm 区域抹开后加工。",
+        "加工中经常清洁抛光盘。"
+      ],
+      "notes": ["中等敏感漆：切削用 HybridPad；非常软的漆：用中蓝盘；作一步抛光用蓝盘或黄盘。", "不含石蜡和填充剂，不掩盖缺陷。"],
+      "url": "https://www.labocosmetica.com/product/leale-250gr-medium-cut-compound-special-for-sensitive-paint/",
+      "ph": {
+        "category": "neu",
+        "value": "8",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-LEALE.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-leale.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2020-02-19",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/MSDS_LEALE.pdf?v=1669984315",
+        "checkedAt": "2026-11-27",
+        "sha256": "78725413dd06b878cc7be57a09d1955357e0f5ba5a82e1adf660e037bfbb1a80"
+      }
+    },
+    {
+      "id": "L-fiero",
+      "subcategory": "polish-fine",
+      "order": 50,
+      "name": "FIERO",
+      "type": "精细收光抛光剂 / 镀膜结合底剂",
+      "sizes": "250 ml · 500 ml",
+      "materials": { "originalText": "车漆", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        { "scene": "车漆（DA 偏心机）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": ["DA 偏心机恒定 4.5 档，在 40×40 cm 区域均匀推开，直到产品耗尽。", "推荐中软黄盘或软黑盘。"],
+      "notes": ["水性，不含蜡和填充剂。"],
+      "url": "https://www.labocosmetica.com/product/fiero-super-finish-genuine-polish/",
+      "ph": {
+        "category": "neu",
+        "value": "7.8",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-FIERO.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-fiero.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2025-11-17",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/FIERO_1973_IE_3.pdf?v=1792171488",
+        "checkedAt": "2026-11-27",
+        "sha256": "ef4617ed1e41fe0c3f6fc0639c27297b7e1ccb02cfbbaba5d36db7a0894522c8"
+      }
+    },
+    {
+      "id": "L-blindo",
+      "subcategory": "coat-paint",
+      "order": 40,
+      "name": "BLINDO PLUS",
+      "type": "硬质树脂透明底层镀膜（仅套装销售）",
+      "sizes": "套装",
+      "materials": { "originalText": "车漆 · 铝", "include": ["paint", "metal"], "exclude": [] },
+      "dilutions": [
+        { "scene": "镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "表面必须彻底除染（铁粉、柏油、水垢等），无任何残留。",
+        "施工前去除旧蜡、封体或镀膜。",
+        "表面必须无浅划痕、印记和污渍，如有须先机器抛光；新车无需修复漆面时，做一次除染洗车去除运输残留。",
+        "车身必须完全脱脂：使用 VÈRITAS 1:5 擦拭。此步骤为强制要求。",
+        "只在有遮盖、无尘的室内施工，切勿户外；佩戴溶剂蒸气防护面罩，保持通风，避免阳光直射。",
+        "温度和湿度越高，可操作时间越短；每次施工区域不超过 50×50 cm。",
+        "使用反射光（灯打向墙面或天花板）检查，发现高点（残留）立即处理。",
+        "镀膜与表面初始结合只需几分钟，随后用超纤布去除残留并收尾。",
+        "12 小时内部分固化，36 小时完全固化；前 7–10 天不要洗车，避免淋雨和湿度骤变。",
+        "如有红外灯：距离 50 cm、60 °C、照射 15–20 分钟以帮助固化。"
+      ],
+      "notes": ["接触角 105°，提升抗水垢附着和耐化学性。", "不单独销售，需与 HPC PRO 组成套装。"],
+      "url": "https://www.labocosmetica.com/product/blindo-physically-ceramic-based-nano-coating-car-detailing/"
+    },
+    {
+      "id": "L-sam",
+      "subcategory": "coat-paint",
+      "order": 30,
+      "name": "SAM",
+      "type": "单层自组装镀膜（Self Assembled Monolayer）",
+      "sizes": "30 ml · 50 ml",
+      "materials": { "originalText": "车漆 · 塑料 · 铝 · PPF", "include": ["paint", "ppf", "plastic", "metal"], "exclude": [] },
+      "dilutions": [
+        { "scene": "镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "表面必须彻底除染（铁粉、柏油、水垢等），无任何残留。",
+        "施工前去除旧蜡、封体或镀膜。",
+        "表面必须无浅划痕、印记和污渍，如有须先机器抛光；新车无需修复漆面时，做一次除染洗车去除运输残留。",
+        "车身必须完全脱脂：使用 VÈRITAS 1:5 擦拭。此步骤为强制要求。",
+        "只在有遮盖、无尘的室内施工，切勿户外；佩戴溶剂蒸气防护面罩，保持通风，避免阳光直射。",
+        "温度和湿度越高，可操作时间越短；每次施工区域不超过 50×50 cm。",
+        "使用反射光（灯打向墙面或天花板）检查，发现高点（残留）立即处理。",
+        "镀膜与表面初始结合只需几分钟，随后用超纤布去除残留并收尾。",
+        "12 小时内部分固化，36 小时完全固化；前 7–10 天不要洗车，避免淋雨和湿度骤变。",
+        "如有红外灯：距离 50 cm、60 °C、照射 15–20 分钟以帮助固化。"
+      ],
+      "notes": ["80% 化学 + 20% 物理镀膜，单层即可施工。", "最低耐久 30,000 km 或 2 年（官方测试折算约 15,000 km/年）。"],
+      "url": "https://www.labocosmetica.com/product/sam-ceramic-hydrophobic-coat-stand-alone/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB21-07-0816，已过期）：不适用。",
+            "registration": "EB21-07-0816"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-sam.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/SAM_1745_NO_2.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "b9febb4408e14c4e0cfec6ff72b7c8abda6e039e7b15b235c23e4ec86abd30ee"
+      }
+    },
+    {
+      "id": "L-stc",
+      "subcategory": "coat-paint",
+      "order": 50,
+      "name": "STC",
+      "type": "永久纳米镀膜（仅授权施工商）",
+      "sizes": "50 ml",
+      "materials": { "originalText": "车漆 · 塑料 · 铝", "include": ["paint", "plastic", "metal"], "exclude": [] },
+      "dilutions": [
+        { "scene": "镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "表面必须彻底除染（铁粉、柏油、水垢等），无任何残留。",
+        "施工前去除旧蜡、封体或镀膜。",
+        "表面必须无浅划痕、印记和污渍，如有须先机器抛光；新车无需修复漆面时，做一次除染洗车去除运输残留。",
+        "车身必须完全脱脂：使用 VÈRITAS 1:5 擦拭。此步骤为强制要求。",
+        "只在有遮盖、无尘的室内施工，切勿户外；佩戴溶剂蒸气防护面罩，保持通风，避免阳光直射。",
+        "温度和湿度越高，可操作时间越短；每次施工区域不超过 50×50 cm。",
+        "使用反射光（灯打向墙面或天花板）检查，发现高点（残留）立即处理。",
+        "镀膜与表面初始结合只需几分钟，随后用超纤布去除残留并收尾。",
+        "12 小时内部分固化，36 小时完全固化；前 7–10 天不要洗车，避免淋雨和湿度骤变。",
+        "如有红外灯：距离 50 cm、60 °C、照射 15–20 分钟以帮助固化。"
+      ],
+      "notes": ["70% 物理 + 30% 化学镀膜，抗划、抗盐、柏油、酸雨、污染和 UV。", "仅限授权用户。"],
+      "url": "https://www.labocosmetica.com/product/stc-permanent-nano-ceramic-car-coating/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB21-07-0816，已过期）：不适用。",
+            "registration": "EB21-07-0816"
+          }
+        ],
+        "conflict": false
+      }
+    },
+    {
+      "id": "L-hpc-pro",
+      "subcategory": "coat-paint",
+      "order": 20,
+      "name": "HPC PRO",
+      "type": "混合聚硅氮烷镀膜",
+      "sizes": "30 ml · 50 ml",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 铝 · 哑光漆 · 改色膜",
+        "include": ["paint", "matte", "wrap", "plastic", "metal"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "表面必须完全清洁、无污染。",
+        "去除旧镀膜、蜡等残留。",
+        "有划痕、旋纹或光环须先机器抛光。",
+        "用 VÈRITAS 充分脱脂后再施工。",
+        "如在已施工镀膜上加一层作为面层，两层之间不要再脱脂。",
+        "按包装内说明的方法与干燥时间均匀施工。"
+      ],
+      "notes": [
+        "快速固化，当天可交车；Dust Out 技术可在开放环境施工，适合上门服务。",
+        "数小时后仍可修正施工失误；单位面积用量比上一代节省 26%。不含 PFAS。"
+      ],
+      "url": "https://www.labocosmetica.com/product/hpc-pro/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB21-07-0816，已过期）：不适用。",
+            "registration": "EB21-07-0816"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-hpc-pro.pdf",
+        "source": "washme",
+        "language": "英文",
+        "hosting": "r2",
+        "version": "2026-01-21",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/HPC_PRO_2318_GB_2.pdf?v=1781968875",
+        "checkedAt": "2026-11-10",
+        "sha256": "986bbe5d263e8b5887ccc220105e8345b40aa441e58eb9354384f29da4f7edf1"
+      }
+    },
+    {
+      "id": "L-hpc-2",
+      "subcategory": "coat-paint",
+      "order": 10,
+      "name": "HPC 2.0",
+      "type": "混合聚硅氧烷镀膜",
+      "sizes": "30 ml · 50 ml",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 铝 · PPF · 哑光漆 · 改色膜",
+        "include": ["paint", "matte", "ppf", "wrap", "plastic", "metal"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "表面必须完全清洁、无污染。",
+        "去除旧镀膜、蜡等残留。",
+        "有划痕、旋纹或光环须先机器抛光。",
+        "用 VÈRITAS 充分脱脂后再施工。",
+        "如作为面层叠加，两层之间不要再脱脂。",
+        "按包装内说明的方法与干燥时间均匀施工。"
+      ],
+      "notes": ["保护最长 24 个月或 30,000 km；超疏水、丝滑手感。"],
+      "url": "https://www.labocosmetica.com/product/hpc-2-0/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB21-07-0816，已过期）：不适用。",
+            "registration": "EB21-07-0816"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-hpc-2.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2024-06-12",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/HPC20SDS.pdf?v=1720190040",
+        "checkedAt": "2026-11-27",
+        "sha256": "b0ff87b05b6943d68f9ecce2b9a7b19aa12a4c4aacaccfbda7a040c40c18b0fd"
+      }
+    },
+    {
+      "id": "L-kit-sam",
+      "subcategory": "coat-kit",
+      "order": 10,
+      "name": "SAM + HPC 2.0",
+      "type": "镀膜套装",
+      "sizes": "套装",
+      "materials": {
+        "originalText": "车漆 · 塑料 · 铝 · PPF · 轮毂",
+        "include": ["paint", "ppf", "plastic", "wheel", "metal"],
+        "exclude": []
+      },
+      "dilutions": [
+        { "scene": "镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "表面必须彻底除染（铁粉、柏油、水垢等），无任何残留。",
+        "施工前去除旧蜡、封体或镀膜。",
+        "表面必须无浅划痕、印记和污渍，如有须先机器抛光；新车无需修复漆面时，做一次除染洗车去除运输残留。",
+        "车身必须完全脱脂：使用 VÈRITAS 1:5 擦拭。此步骤为强制要求。",
+        "只在有遮盖、无尘的室内施工，切勿户外；佩戴溶剂蒸气防护面罩，保持通风，避免阳光直射。",
+        "温度和湿度越高，可操作时间越短；每次施工区域不超过 50×50 cm。",
+        "使用反射光（灯打向墙面或天花板）检查，发现高点（残留）立即处理。",
+        "镀膜与表面初始结合只需几分钟，随后用超纤布去除残留并收尾。",
+        "12 小时内部分固化，36 小时完全固化；前 7–10 天不要洗车，避免淋雨和湿度骤变。",
+        "如有红外灯：距离 50 cm、60 °C、照射 15–20 分钟以帮助固化。"
+      ],
+      "notes": ["组合后耐久最长 4 年或 60,000 km。不含 PFAS。"],
+      "url": "https://www.labocosmetica.com/product/kit-coating-sam-hpc-high-2-0-hydrophobic-nano-ceramic-shield/"
+    },
+    {
+      "id": "L-kit-blindo",
+      "subcategory": "coat-kit",
+      "order": 20,
+      "name": "BLINDO PLUS + HPC PRO",
+      "type": "镀膜套装",
+      "sizes": "套装",
+      "materials": { "originalText": "车漆 · 铝", "include": ["paint", "metal"], "exclude": [] },
+      "dilutions": [
+        { "scene": "镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "表面必须彻底除染（铁粉、柏油、水垢等），无任何残留。",
+        "施工前去除旧蜡、封体或镀膜。",
+        "表面必须无浅划痕、印记和污渍，如有须先机器抛光；新车无需修复漆面时，做一次除染洗车去除运输残留。",
+        "车身必须完全脱脂：使用 VÈRITAS 1:5 擦拭。此步骤为强制要求。",
+        "只在有遮盖、无尘的室内施工，切勿户外；佩戴溶剂蒸气防护面罩，保持通风，避免阳光直射。",
+        "温度和湿度越高，可操作时间越短；每次施工区域不超过 50×50 cm。",
+        "使用反射光（灯打向墙面或天花板）检查，发现高点（残留）立即处理。",
+        "镀膜与表面初始结合只需几分钟，随后用超纤布去除残留并收尾。",
+        "12 小时内部分固化，36 小时完全固化；前 7–10 天不要洗车，避免淋雨和湿度骤变。",
+        "如有红外灯：距离 50 cm、60 °C、照射 15–20 分钟以帮助固化。"
+      ],
+      "notes": ["BLINDO PLUS 打底、HPC PRO 作面层，强化抗水垢与抗污染。"],
+      "url": "https://www.labocosmetica.com/product/kit-coating-blindo-hpc-glass-shield-protection-hydrophobic-scratch-resistence/"
+    },
+    {
+      "id": "L-kit-stc",
+      "subcategory": "coat-kit",
+      "order": 30,
+      "name": "STC + HPC PRO",
+      "type": "镀膜套装（仅授权施工商）",
+      "sizes": "套装",
+      "materials": { "originalText": "车漆 · 塑料 · 铝", "include": ["paint", "plastic", "metal"], "exclude": [] },
+      "dilutions": [
+        { "scene": "镀膜", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "表面必须彻底除染（铁粉、柏油、水垢等），无任何残留。",
+        "施工前去除旧蜡、封体或镀膜。",
+        "表面必须无浅划痕、印记和污渍，如有须先机器抛光；新车无需修复漆面时，做一次除染洗车去除运输残留。",
+        "车身必须完全脱脂：使用 VÈRITAS 1:5 擦拭。此步骤为强制要求。",
+        "只在有遮盖、无尘的室内施工，切勿户外；佩戴溶剂蒸气防护面罩，保持通风，避免阳光直射。",
+        "温度和湿度越高，可操作时间越短；每次施工区域不超过 50×50 cm。",
+        "使用反射光（灯打向墙面或天花板）检查，发现高点（残留）立即处理。",
+        "镀膜与表面初始结合只需几分钟，随后用超纤布去除残留并收尾。",
+        "12 小时内部分固化，36 小时完全固化；前 7–10 天不要洗车，避免淋雨和湿度骤变。",
+        "如有红外灯：距离 50 cm、60 °C、照射 15–20 分钟以帮助固化。"
+      ],
+      "notes": ["HPC 与 SAM/BLINDO/STC 组合，耐久再增加 20,000–30,000 km。"],
+      "url": "https://www.labocosmetica.com/product/kit-coating-stc-hpc-pro-nano-hybrid-ceramic-car-paint-protection/"
+    },
+    {
+      "id": "L-beneficia",
+      "subcategory": "seal-wet",
+      "order": 10,
+      "name": "BENEFÌCIA",
+      "type": "Wet Coat 喷涂即冲镀膜增强剂",
+      "sizes": "1000 ml",
+      "materials": { "originalText": "车漆 · PPF", "include": ["paint", "ppf"], "exclude": [] },
+      "dilutions": [
+        { "scene": "冬季", "tool": "sprayer", "originalText": "原液", "ratio": {"kind": "neat"} },
+        {
+          "scene": "夏季 / 高温",
+          "tool": "sprayer",
+          "originalText": "1:1",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 1 }
+        }
+      ],
+      "steps": [
+        "洗车后车身清洁、湿润，引擎盖不能太热。",
+        "一次一个板块，距离 40–60 cm 由下往上喷，形成尽量宽而均匀的雾面。",
+        "数到 5 后立即用水冲洗。",
+        "可用水膜法或吹干；干燥时如有残留，用 PERFÈCTA 2.0 去除。"
+      ],
+      "cautions": ["sun", "dry"],
+      "notes": ["与 REVÌTAX、CUPÌDO 同源，可层叠。"],
+      "url": "https://www.labocosmetica.com/product/beneficia-best-hydrophobicity-booster-wet-coat/",
+      "ph": {
+        "category": "neu",
+        "value": "7",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/wp-content/uploads/2022/02/EN_data-sheet-BENEFICA-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-beneficia.pdf",
+        "source": "chemcx",
+        "language": "荷兰文",
+        "hosting": "r2",
+        "originalUrl": "https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/labocosmetica-beneficia/sds.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2022",
+        "sha256": "b1f610079395b4382a4e3daa5efdc19624cf19436f8d665b685da2814b61f155"
+      }
+    },
+    {
+      "id": "L-cupido",
+      "subcategory": "seal-spray",
+      "order": 10,
+      "name": "CUPÌDO",
+      "type": "纳米复合封体",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车漆", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        { "scene": "车漆（施工棉）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "每次在 40×40 cm 区域喷 CUPÌDO。",
+        "用施工棉以十字交叉（Criss-Cross）方式推开。",
+        "用超纤布去除产品，再用 DOUBLE FACE 布去除残留。"
+      ],
+      "notes": ["可作为其他封体或纳米蜡上的维护层；与 VÉNERE 搭配可把维护周期由 4 个月延长到 9 个月。"],
+      "url": "https://www.labocosmetica.com/product/cupido-best-spray-on-sealant-sio2-paint-ceramic-coated/",
+      "ph": {
+        "category": "alk",
+        "value": "10",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-CUPIDO-3.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-cupido.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2023-07-07",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/CUPIDO_841_GB_5.pdf?v=1751479940",
+        "checkedAt": "2026-11-27",
+        "sha256": "8ffdcd7b3e992049a7ea2cf8b7b68e8e05372212b9994e9e4437bbd4478d5ea1"
+      }
+    },
+    {
+      "id": "L-venere",
+      "subcategory": "seal-spray",
+      "order": 20,
+      "name": "VÉNERE",
+      "type": "Glaze 封体 / 底剂",
+      "sizes": "250 ml",
+      "materials": { "originalText": "车漆", "include": ["paint"], "exclude": [] },
+      "dilutions": [
+        { "scene": "车漆（DA 偏心机 / 手工）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "DA 偏心机：1–3 档在漆面推开并叠加。",
+        "手工：2–3 滴在施工棉上，像固体蜡一样左右轻推一到两遍。",
+        "感觉表面略油时，用超纤布擦去。"
+      ],
+      "notes": ["作为 CUPÌDO 的底剂：帮助 CUPÌDO 完全附着，维护保护期由 4 个月延长至 9 个月。"],
+      "url": "https://www.labocosmetica.com/product/venere-primer-sealant-paint-glaze-best-gloss/",
+      "ph": {
+        "category": "neu",
+        "value": "7",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-VENERE-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-venere.pdf",
+        "source": "car-wash-gr",
+        "language": "希腊文",
+        "version": "2023-05-11",
+        "hosting": "r2",
+        "originalUrl": "https://www.car-wash.gr/image/data/MSDS/Labocosmetica/VENERE_840_GR_4.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "cf3514d9af957fad8577acf86e7ab57461340918df7419e3f04560171f47f63f"
+      }
+    },
+    {
+      "id": "L-perfecta",
+      "subcategory": "seal-qd",
+      "order": 10,
+      "name": "PERFÉCTA 2.0",
+      "type": "光泽快速美容剂（Quick Detailer）",
+      "sizes": "500 ml · 4.5 L",
+      "materials": { "originalText": "车漆 · 塑料 · 铝 · PPF · 镀铬", "include": ["paint", "ppf", "plastic", "metal"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "车门",
+          "tool": "none",
+          "originalText": "2 喷",
+          "ratio": { "kind": "dose", "amount": 2, "unit": "spray" }
+        },
+        {
+          "scene": "引擎盖",
+          "tool": "none",
+          "originalText": "4 喷",
+          "ratio": { "kind": "dose", "amount": 4, "unit": "spray" }
+        },
+        {
+          "scene": "车顶",
+          "tool": "none",
+          "originalText": "6 喷",
+          "ratio": { "kind": "dose", "amount": 6, "unit": "spray" }
+        }
+      ],
+      "steps": [
+        "湿车：在仍湿的板块上喷少量，用 SUPERDRYER 超纤布一次性把产品和水擦干。",
+        "干车（方式一）：喷在短毛超纤布上抹开，再用干净的长毛超纤布收尾。",
+        "干车（方式二）：直接喷在车身，用短毛超纤布轻抹，再用长毛超纤布擦干。"
+      ],
+      "notes": ["干燥阶段可降低硬水斑风险。", "出现条纹只会是用量过多，或用了湿用途的超纤布。", "保质期 3 年。"],
+      "url": "https://www.labocosmetica.com/product/perfecta/",
+      "ph": {
+        "category": "acid",
+        "value": "4.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-PERFECTA-2.0-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-perfecta.pdf",
+        "source": "chemcx",
+        "language": "荷兰文",
+        "hosting": "r2",
+        "originalUrl": "https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/labocosmetica-perfecta-2-0-quick-detailer/sds.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2022",
+        "sha256": "7145ebf88cd3f88ec7c51539c0fd04b4eb5a056ab44c35a902e84f097105fede"
+      }
+    },
+    {
+      "id": "L-perfecta-sio2",
+      "subcategory": "seal-qd",
+      "order": 20,
+      "name": "PERFÉCTA SiO2",
+      "type": "陶瓷快速美容剂",
+      "sizes": "500 ml",
+      "materials": { "originalText": "车漆 · 塑料 · 铝 · PPF", "include": ["paint", "ppf", "plastic", "metal"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "湿车每区域（SUPER DRYER）",
+          "tool": "none",
+          "originalText": "2–3 喷（小区域不超过 2 喷）",
+          "ratio": { "kind": "dose", "amount": 2, "maxAmount": 3, "unit": "spray" }
+        }
+      ],
+      "steps": [
+        "准备：彻底洗车，用 SIDERO 去除铁粉等沉积。",
+        "摇匀，湿车或干车均可，每次处理不超过约半平方米。",
+        "干车：喷在短毛超纤布或车身上抹开，用干净的长毛超纤布收尾。",
+        "湿车：直接喷在漆面，用 SUPER DRYER 超纤布擦开。",
+        "用高质量超纤布擦至镜面后再处理下一区域。"
+      ],
+      "cautions": ["sun", "hot"],
+      "notes": ["第二层须间隔 24 小时；完全固化 12 小时。", "最佳施工温度 25 °C 以下；干车效果最佳。"],
+      "url": "https://www.labocosmetica.com/product/perfecta-sio2/",
+      "ph": {
+        "category": "neu",
+        "value": "7",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/05/EN_data-sheet-PERFECTA-SiO2-2.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-perfecta-sio2.pdf",
+        "source": "sds-db",
+        "language": "英文",
+        "hosting": "r2",
+        "originalUrl": "https://eunoffgsnusqmqgzpigj.supabase.co/storage/v1/object/public/product-media/sds/labocosmetica-perfecta-sio2-ceramic-booster.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2022",
+        "sha256": "0545617b398fb3a6b42afc61468a9faa23fafdcf715696f2c0eab07d396c30c6"
+      }
+    },
+    {
+      "id": "L-hydra",
+      "subcategory": "trim-care",
+      "order": 10,
+      "name": "HYDRA",
+      "type": "塑料 / 轮胎超级上光封体",
+      "sizes": "100 ml · 500 ml",
+      "materials": { "originalText": "内外饰塑料 · 轮胎", "include": ["plastic", "rubber"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "外部塑料（海绵 / 超纤施工棉）",
+          "tool": "none",
+          "originalText": "1:1",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 1 }
+        },
+        {
+          "scene": "内饰塑料（海绵 / 超纤施工棉）",
+          "tool": "none",
+          "originalText": "1:3 – 1:5",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 3, "toWater": 5 }
+        },
+        { "scene": "轮胎", "tool": "sprayer", "originalText": "原液", "ratio": {"kind": "neat"} }
+      ],
+      "steps": [
+        "在已清洁、脱脂的表面上，用海绵或超纤施工棉涂抹原液或稀释液。",
+        "均匀推开，再用干超纤布去除多余部分。",
+        "第二层可进一步加强效果。",
+        "轮胎要更亮：直接喷在轮胎肩部，待其自然干燥。"
+      ],
+      "notes": ["光泽和保护程度可通过稀释比例调节。"],
+      "url": "https://www.labocosmetica.com/product/hydra-best-plastic-hyper-dressing-sealant-plastich-car-detailing/",
+      "ph": {
+        "category": "neu",
+        "value": "6.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-HYDRA.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-hydra.pdf",
+        "source": "washme",
+        "language": "英文",
+        "hosting": "r2",
+        "version": "2020-09-04",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/HYDRA-SDS_745_GB_4.pdf?v=1708379545",
+        "checkedAt": "2026-11-10",
+        "sha256": "3c9e9413d446df2566dd1f0267b082a81ead0311ed9cfb12563fcb861b526669"
+      }
+    },
+    {
+      "id": "L-nero",
+      "subcategory": "tyre-seal",
+      "order": 10,
+      "name": "NERO",
+      "type": "即用型轮胎上光凝胶",
+      "sizes": "500 ml",
+      "materials": { "originalText": "轮胎", "include": ["rubber"], "exclude": [] },
+      "dilutions": [
+        { "scene": "轮胎（超纤施工棉）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": ["把产品挤在超纤施工棉上。", "在轮胎表面均匀涂开。", "让产品在表面自然干燥。"],
+      "notes": ["不油腻。"],
+      "url": "https://www.labocosmetica.com/product/nero/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB23-06-0179）：不适用。",
+            "registration": "EB23-06-0179"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-nero.pdf",
+        "source": "chemcx",
+        "language": "英文",
+        "hosting": "r2",
+        "originalUrl": "https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/labocosmetica-nero-tire-dressing-gel/sds.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2023",
+        "sha256": "7edccb5c778a6dec76276d65b4d537842a3e684d020b3cd77a5b704d83d9363a"
+      }
+    },
+    {
+      "id": "L-tpr",
+      "subcategory": "trim-restore",
+      "order": 10,
+      "name": "TPR",
+      "type": "外饰塑料修复（Trim Plastic Restore）",
+      "sizes": "—",
+      "materials": { "originalText": "外饰塑料", "include": ["plastic"], "exclude": [] },
+      "dilutions": [
+        { "scene": "外饰塑料（海绵 / 超纤施工棉）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "清洁：视污垢用 DÙCTILE 或 LIBERA，再用 VÈRITAS 彻底脱脂，超纤布完全擦干。",
+        "施工：少量倒在海绵或施工棉上，小区域施工，推开至完全吸收。",
+        "收尾：停留约 1 分钟，用干布去除多余。",
+        "至少 24 小时不要接触水；7 天后再洗车或淋雨效果最佳。",
+        "维护：用 Labocosmetica 3pH 洗车流程；每 12–24 个月重涂。"
+      ],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/tpr/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-tpr.pdf", "section": 9 },
+        "evidence": [
+          { "kind": "statement", "source": "sds", "text": "SDS 第 9 节：混合物不溶于水，pH 不适用。" }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-tpr.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/TPR_TRIM_PLASTIC_RESTORER_2506_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "6a1310765020616139fba0508c28ba6db3902909374cdc1b76f05d703d8e88a3"
+      }
+    },
+    {
+      "id": "L-aquavelox",
+      "subcategory": "glass-coat",
+      "order": 10,
+      "name": "AQUAVÈLOX",
+      "type": "玻璃纳米封体（驱水）",
+      "sizes": "100 ml",
+      "materials": { "originalText": "玻璃", "include": ["glass"], "exclude": [] },
+      "dilutions": [
+        { "scene": "玻璃（麂皮超纤布）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "前处理：用 ÈNERGO 配合粘土去除玻璃水垢，严重时用玻璃研磨剂；如有洗车房蜡残留，用 VÈRITAS。",
+        "在完全干燥的玻璃上距离 20–25 cm 均匀喷涂。",
+        "用干净干燥的麂皮超纤布横竖推开，直到覆盖整块玻璃。",
+        "用干超纤布收尾。"
+      ],
+      "notes": ["20 分钟后可上第二层，效果更强。", "8 小时完全激活；官方建议给 12 小时固化以获得最佳性能。"],
+      "url": "https://www.labocosmetica.com/product/aquavelox-best-strong-glass-hydrophobic-water-repellant-anti-rain/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-AQUAVELOX.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-aquavelox.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2022-09-19",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/AQUAVELOX_839_GB_3.pdf?v=1781906454",
+        "checkedAt": "2026-11-27",
+        "sha256": "3570e9a404bbc72574de8ad876a0f32b252959b7486113ac7306733b9caa7dad"
+      }
+    },
+    {
+      "id": "L-nitido",
+      "subcategory": "glass-clean",
+      "order": 10,
+      "name": "NITIDO",
+      "type": "高透玻璃清洁剂",
+      "sizes": "500 ml",
+      "materials": { "originalText": "玻璃", "include": ["glass"], "exclude": [] },
+      "dilutions": [
+        { "scene": "玻璃（超纤布）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": ["直接喷在玻璃上。", "用干净超纤布擦拭。", "用另一块干净干布擦到完全干爽无痕。"],
+      "cautions": ["sunOk"],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/nitido-high-clarity-glass-cleaner/",
+      "ph": {
+        "category": "neu",
+        "value": "8",
+        "basis": "raw",
+        "source": { "kind": "sds", "url": "https://sds.kokoda.fun/L-nitido.pdf", "section": 9 },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB24-01-0296）：原液中性。",
+            "registration": "EB24-01-0296"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-nitido.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/NITIDO_2184_NO_2.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "016689e0ad692d765c939ece182dd261e471801520f015b0a89a2685b2a97e37"
+      }
+    },
+    {
+      "id": "L-vitreo",
+      "subcategory": "glass-polish",
+      "order": 10,
+      "name": "VITREO",
+      "type": "玻璃研磨剂（去划痕/氧化/腐蚀）",
+      "sizes": "250 ml",
+      "materials": { "originalText": "玻璃", "include": ["glass"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "玻璃（旋转机 + 毛毡盘 / 手工超纤施工棉）",
+          "tool": "none",
+          "originalText": "即用",
+          "ratio": { "kind": "ready" }
+        }
+      ],
+      "steps": [
+        "用胶带遮蔽橡胶条、塑料等敏感部位。",
+        "每次处理约 20×20 cm。",
+        "湿润薄毛毡盘，均匀涂抹产品。",
+        "加工中喷水或 LUBRIFICA，避免过热产生微划痕。",
+        "去划痕：旋转机最高 1000 RPM，建议软背盘以减少毛毡震动；不要过度加压。",
+        "用干净、湿润的软超纤布去除残余（表面较热，用干布会留斑）。"
+      ],
+      "notes": [
+        "同一区域连续不超过 2 遍；需要再处理时先换区域，待表面冷却后再继续。",
+        "去水垢或作为 AQUAVÈLOX 等驱水剂的前处理：可用 DA 偏心机或手工超纤施工棉；精抛用人造丝毛毡盘。"
+      ],
+      "url": "https://www.labocosmetica.com/product/vitreo-glass-polish-removes-slight-scratches-oxidation-and-corrosion-on-car-glass-250g/",
+      "ph": {
+        "category": "na",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-VITREO-2.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-vitreo.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2022-12-22",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/VitreoSDS.pdf?v=1738879744",
+        "checkedAt": "2026-11-27",
+        "sha256": "0414b86a3ff47c1b7c375d0a57da5db9db6642e7d09abf63465ce9be288c32bf"
+      }
+    },
+    {
+      "id": "L-ductile",
+      "subcategory": "apc-conc",
+      "order": 40,
+      "name": "DÙCTILE",
+      "type": "浓缩多功能清洁剂 APC",
+      "sizes": "500 ml · 4.5 L",
+      "materials": {
+        "originalText": "织物 · 地毯 · 皮革 · 塑料 · Alcantara · 车漆 · 玻璃 · 发动机舱",
+        "include": ["paint", "glass", "plastic", "leather", "fabric", "alcantara"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "塑料（刷）",
+          "tool": "sprayer",
+          "originalText": "1:20",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 20 }
+        },
+        {
+          "scene": "织物和地毯（刷）",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "门槛 / 预洗",
+          "tool": "sprayer",
+          "originalText": "1:20 – 1:30",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": 20, "toWater": 30 }
+        },
+        {
+          "scene": "发动机、合金轮毂、轮拱（刷）",
+          "tool": "sprayer",
+          "originalText": "1:3",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 3 }
+        }
+      ],
+      "steps": ["按污垢程度稀释，均匀喷涂。", "用干净的刷子清除污垢。", "最后用干净的布或刷子清理所有处理过的部位。"],
+      "notes": ["无残留，易冲洗。", "与 GLICO 组成 2pH 内饰清洁流程（见 GLICO）。"],
+      "url": "https://www.labocosmetica.com/product/ductile-best-apc-all-purpose-cleaner-all-around-detailing/",
+      "ph": {
+        "category": "alk",
+        "value": "< 11.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-DUCTILE-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-ductile.pdf",
+        "source": "chemcx",
+        "language": "英文",
+        "hosting": "r2",
+        "originalUrl": "https://gaoazdxztmpb4haq.public.blob.vercel-storage.com/products/labocosmetica-ductile-all-purpose-cleaner/sds.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2023",
+        "sha256": "f77fbdf5c8bfab132e571ba980448e77b63f9795a6f214c0b27d7fa88b129475"
+      }
+    },
+    {
+      "id": "L-varius",
+      "subcategory": "apc-rtu",
+      "order": 10,
+      "name": "VARIUS",
+      "type": "即用型多功能清洁剂",
+      "sizes": "500 ml",
+      "materials": { "originalText": "内外饰各类表面", "include": ["plastic"], "exclude": [] },
+      "dilutions": [
+        { "scene": "内外饰（超纤布）", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": ["直接喷在待处理表面或超纤布上。", "直线擦拭去除污垢。"],
+      "notes": ["顽固污垢用刷子辅助。", "也可喷在布上做快速维护；适合配合 Tornador。", "一般无需过水，接触食品的表面等特殊情况除外。"],
+      "url": "https://www.labocosmetica.com/product/varius/",
+      "ph": {
+        "category": "alk",
+        "basis": "raw",
+        "source": { "kind": "korean-registration" },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB26-02-0009）：原液弱碱性。",
+            "registration": "EB26-02-0009"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-varius.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/VARIUS_2563_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "a97b8d8fcd72d7f9841d0890c6ed0767072f8a3a2304934f62cc25829714df39"
+      }
+    },
+    {
+      "id": "L-omnia",
+      "subcategory": "int-clean",
+      "order": 10,
+      "name": "OMNÌA 2.0",
+      "type": "内饰清洁剂",
+      "sizes": "500 ml · 4.5 L",
+      "materials": {
+        "originalText": "塑料 · 皮革 · 织物 · 地毯 · Alcantara · 铝",
+        "include": ["plastic", "metal", "leather", "fabric", "alcantara"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "日常 / 维护清洁（超纤布）",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "快速内饰清洁（超纤布）",
+          "tool": "sprayer",
+          "originalText": "1:15",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 15 }
+        },
+        {
+          "scene": "深度清洁（刷）",
+          "tool": "sprayer",
+          "originalText": "1:2",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 2 }
+        },
+        {
+          "scene": "顽固污垢（刷）",
+          "tool": "sprayer",
+          "originalText": "原液 – 1:1",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": "neat", "toWater": 1 }
+        },
+        {
+          "scene": "皮革",
+          "tool": "sprayer",
+          "originalText": "1:4",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 4 }
+        },
+        {
+          "scene": "修复被强力 APC 伤害或晒褪色的塑料（刷）",
+          "tool": "none",
+          "originalText": "原液 – 1:1",
+          "ratio": { "kind": "range", "concentrate": 1, "fromWater": "neat", "toWater": 1 }
+        },
+        {
+          "scene": "Tornador / Rotorjet（气动清洗枪）",
+          "tool": "none",
+          "originalText": "1:7",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 7 }
+        }
+      ],
+      "steps": [
+        "深度清洁：喷在表面，用刷子或软毛刷打出细密泡沫，最后用干超纤布擦去。",
+        "日常维护：喷在表面后用超纤布擦拭。",
+        "提升塑料自然质感：喷上后停留 5 分钟，再用干超纤布擦去。",
+        "老车或洗坏的塑料：原液或最多 1:1，用刷子推开，停留约 10 分钟至干，先用湿超纤布擦，再用干净干布擦干。"
+      ],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/omnia-2-0-500ml-interior-cleaner/",
+      "ph": {
+        "category": "alk",
+        "value": "10.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-OMNIA-2.0-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-omnia.pdf",
+        "source": "sds-db",
+        "language": "英文",
+        "hosting": "r2",
+        "originalUrl": "https://eunoffgsnusqmqgzpigj.supabase.co/storage/v1/object/public/product-media/sds/labocosmetica-omnia-2-interior-cleaner.pdf",
+        "checkedAt": "2026-11-27",
+        "version": "2025",
+        "sha256": "0bdfb7ac13449c57cae4613977d82693473cfb0bdd8f2b6324bce41d8ce91858"
+      }
+    },
+    {
+      "id": "L-glico",
+      "subcategory": "int-fabric",
+      "order": 10,
+      "name": "GLICO",
+      "type": "乙醇酸织物清洁剂（专利配方）",
+      "sizes": "500 ml · 4.5 L",
+      "materials": {
+        "originalText": "织物 · 地毯 · Alcantara · 塑料 · 铝",
+        "include": ["plastic", "metal", "fabric", "alcantara"],
+        "exclude": []
+      },
+      "dilutions": [
+        {
+          "scene": "单独使用 / 维护（刷）",
+          "tool": "sprayer",
+          "originalText": "1:10",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 10 }
+        },
+        {
+          "scene": "重度脏污组合（COMBO）（刷）",
+          "tool": "sprayer",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        },
+        {
+          "scene": "传统清洁后的最后过水",
+          "tool": "none",
+          "originalText": "1:50",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 50 }
+        },
+        {
+          "scene": "刷子浸泡软化（浸泡约 1 小时）",
+          "tool": "none",
+          "originalText": "1:5",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 5 }
+        }
+      ],
+      "steps": [
+        "单独使用：1:10 喷满整个区域并刷开，停留 2–3 分钟，用干净超纤布擦拭后吸尘。",
+        "COMBO（很脏的座椅）：GLICO 1:5 喷涂并刷开，停留 2–3 分钟；不要冲洗，接着喷 DÙCTILE 1:10 再刷。",
+        "在出现皂化的地方吸尘，最后用喷抽机、蒸汽机或湿布清理。"
+      ],
+      "notes": [
+        "Luminol 效果：喷涂时会让肉眼看不到的污渍显形。",
+        "误喷到 Alcantara、塑料、皮革、金属、碳纤维、凯夫拉上也安全。",
+        "用 1:50 作最后过水，可去除之前碱性表面活性剂的残留。"
+      ],
+      "url": "https://www.labocosmetica.com/product/glico/",
+      "ph": {
+        "category": "acid",
+        "value": "2.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/05/EN_data-sheet-GLICO-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-glico.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2024-05-08",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/GlicoMSDS.pdf?v=1724875788",
+        "checkedAt": "2026-11-27",
+        "sha256": "4c155632b642de11058985b7b63f96d1a4255bbc8f534753fbc979b71396a4b1"
+      }
+    },
+    {
+      "id": "L-texia",
+      "subcategory": "int-fabric",
+      "order": 20,
+      "name": "TEXIA",
+      "type": "即用型织物清洁剂",
+      "sizes": "500 ml",
+      "materials": { "originalText": "织物", "include": ["fabric"], "exclude": [] },
+      "dilutions": [
+        { "scene": "织物", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": ["摇匀后直接喷在表面。", "等待 30–60 秒渗透，然后视污垢用布、刷子、DUO 刷垫或喷抽机处理。", "用干净布擦干或吸尘。"],
+      "notes": ["不含阴离子表面活性剂和酶，泡沫少。"],
+      "url": "https://www.labocosmetica.com/product/texia/",
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-texia.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/TEXIA_2601_NO_1.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "d58ca3fb4958a0b637769996e0d3a63d353b5f0be70fe1528a22c5c71f51f512"
+      }
+    },
+    {
+      "id": "L-igea",
+      "subcategory": "int-clean",
+      "order": 20,
+      "name": "IGEA",
+      "type": "乙醇酸内饰快速焕新清洁剂",
+      "sizes": "500 ml",
+      "materials": { "originalText": "内饰各类表面（黑色面板效果好）", "include": ["plastic"], "exclude": [] },
+      "dilutions": [
+        { "scene": "内饰（喷在超纤布上）", "tool": "sprayer", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": ["摇匀，喷在超纤布上（不要直接喷在表面）。", "直线、重叠地擦拭。", "需要时用第二块干布收尾。"],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/igea/",
+      "ph": {
+        "category": "acid",
+        "value": "1.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://www.puliveneta.com/public/files/scheda-tecnica-igea-labocosmetica.pdf"
+        },
+        "evidence": [
+          {
+            "kind": "statement",
+            "source": "technical-sheet",
+            "text": "厂商技术资料表写 pH 1.50（20 °C）；资料表为 2025-07-10 Rev. 2，由经销商托管。"
+          },
+          {
+            "kind": "statement",
+            "source": "korean-registration",
+            "text": "韩国生活化学品申报（申报号 EB26-01-0017）：原液弱酸性。",
+            "registration": "EB26-01-0017"
+          }
+        ],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-igea.pdf",
+        "source": "bilnerden",
+        "language": "挪威文",
+        "hosting": "r2",
+        "originalUrl": "https://bilnerden.no/media/wysiwyg/Sikkerhetsdatablad/Labocosmetica/IGEA_2562_NO_2.pdf",
+        "checkedAt": "2026-11-27",
+        "sha256": "433525ee73e5f4f8cf07244032da39bac289df4112495bc2636f60a3d3a02eff"
+      }
+    },
+    {
+      "id": "L-derma-cleaner",
+      "subcategory": "int-leather",
+      "order": 10,
+      "name": "DÈRMA CLEANER 2.0",
+      "type": "皮革清洁剂",
+      "sizes": "500 ml · 4.5 L",
+      "materials": { "originalText": "皮革", "include": ["leather"], "exclude": [] },
+      "dilutions": [
+        {
+          "scene": "维护清洁（超纤布）",
+          "tool": "sprayer",
+          "originalText": "1:1",
+          "ratio": { "kind": "ratio", "concentrate": 1, "water": 1 }
+        },
+        { "scene": "深度清洁（软毛刷）", "tool": "none", "originalText": "原液", "ratio": {"kind": "neat"} }
+      ],
+      "steps": [
+        "先用吸尘器去除灰尘和粗颗粒。",
+        "产品直接施于表面或软毛刷上。",
+        "用刷子刷到起泡。",
+        "用柔软超纤布擦去产品。",
+        "维护：喷上稀释液，用干净干燥的超纤布擦拭。"
+      ],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/derma-cleaner-2-0-500ml-hydrating-purifying-leather-cleaner/",
+      "ph": {
+        "category": "alk",
+        "value": "10.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-DERMA-CLEANER-2.0-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-derma-cleaner.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2026-09-23",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/DERMA_CLEANER_2.0_1711_IE_6.pdf?v=1792087725",
+        "checkedAt": "2026-11-27",
+        "sha256": "fda47c36f3788e31627e1c1d1adc2c7fd650788f9d97766d52a51496e5bc12f3"
+      }
+    },
+    {
+      "id": "L-derma-sealant",
+      "subcategory": "int-leather",
+      "order": 40,
+      "name": "DÈRMA SEALANT",
+      "type": "皮革保护封体",
+      "sizes": "250 ml",
+      "materials": { "originalText": "皮革", "include": ["leather"], "exclude": [] },
+      "dilutions": [
+        { "scene": "皮革（软超纤施工棉）", "tool": "none", "originalText": "即用", "ratio": {"kind": "ready"} }
+      ],
+      "steps": [
+        "先用 DÈRMA CLEANER 2.0 清洁皮革。",
+        "表面清洁干燥后摇匀，把 DÈRMA SEALANT 倒在软超纤施工棉上。",
+        "以轻柔的小圈按摩皮革。",
+        "用干超纤布收尾。"
+      ],
+      "notes": ["保持皮革柔软、透气和原厂质感。"],
+      "url": "https://www.labocosmetica.com/product/derma-best-leather-sealant-nano-coating-protection/",
+      "ph": {
+        "category": "acid",
+        "value": "4.5",
+        "basis": "raw",
+        "source": {
+          "kind": "technical-sheet",
+          "url": "https://labocosmetica.com/ENG/wp-content/uploads/2022/02/EN_data-sheet-DERMA-SEALANT-1.pdf"
+        },
+        "evidence": [],
+        "conflict": false
+      },
+      "sds": {
+        "url": "https://sds.kokoda.fun/L-derma-sealant.pdf",
+        "source": "washme",
+        "language": "英文",
+        "version": "2026-01-21",
+        "hosting": "r2",
+        "originalUrl": "https://cdn.shopify.com/s/files/1/0409/2021/9812/files/DERMA_SEALANT_1740_IE_4.pdf?v=1792088949",
+        "checkedAt": "2026-11-27",
+        "sha256": "74e3e60f5741456681302e6519345486cbefe0c8c25bcc19dd785495897155da"
+      }
+    },
+    {
+      "id": "L-bottle",
+      "subcategory": "acc-other",
+      "order": 10,
+      "form": "tool",
+      "name": "刻度喷瓶",
+      "type": "500 ml 专业扳机喷瓶",
+      "sizes": "500 ml",
+      "materials": { "originalText": "—", "include": [], "exclude": [] },
+      "dilutions": [],
+      "steps": ["按瓶身刻度调配稀释液。"],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/graduated-bottle-with-professional-trigger/"
+    },
+    {
+      "id": "L-duo-scrub-pad",
+      "subcategory": "acc-brush",
+      "order": 10,
+      "form": "tool",
+      "name": "DUO Scrub Pad",
+      "type": "塑料 / 织物 / 皮革双面刷垫",
+      "sizes": "—",
+      "materials": { "originalText": "塑料 · 织物 · 皮革", "include": ["plastic", "leather", "fabric"], "exclude": [] },
+      "dilutions": [],
+      "steps": [
+        "使用前先去除表面灰尘和碎屑。",
+        "短纤维面（100% 聚酰胺）：处理塑料和门槛上的顽固污垢。",
+        "长纤维面（85% 聚酯 / 15% 聚酰胺）：处理织物和车顶内衬。",
+        "用后以温水冲洗，完全晾干再收纳。"
+      ],
+      "notes": ["定期 30 °C 轻柔洗衣机清洗，勿用漂白剂和柔顺剂。"],
+      "url": "https://www.labocosmetica.com/product/duo-scrub-pad/"
+    },
+    {
+      "id": "L-fabric-seat-brush",
+      "subcategory": "acc-brush",
+      "order": 20,
+      "form": "tool",
+      "name": "FABRIC SEAT BRUSH",
+      "type": "织物座椅刷（2pH 流程）",
+      "sizes": "—",
+      "materials": { "originalText": "织物座椅", "include": ["fabric"], "exclude": [] },
+      "dilutions": [],
+      "steps": ["在 2pH 内饰流程中先刷出灰尘，为下一步清洁做准备。"],
+      "notes": ["波浪形四元黄铜刷毛，保护织物纤维。"],
+      "url": "https://www.labocosmetica.com/product/fabric-seat-brush/"
+    },
+    {
+      "id": "L-floor-carpet-brush",
+      "subcategory": "acc-brush",
+      "order": 30,
+      "form": "tool",
+      "name": "FLOOR CARPET BRUSH",
+      "type": "地毯刷（2pH 流程）",
+      "sizes": "—",
+      "materials": { "originalText": "地毯", "include": ["fabric"], "exclude": [] },
+      "dilutions": [],
+      "steps": ["刷出灰尘并让污渍显形，据此选择 GLICO 或 DÙCTILE。"],
+      "notes": ["蒸汽处理山毛榉木刷体，石蜡防水处理。"],
+      "url": "https://www.labocosmetica.com/product/floor-carpet-brush/"
+    },
+    {
+      "id": "L-ideale-ext",
+      "subcategory": "acc-towel",
+      "order": 10,
+      "form": "tool",
+      "name": "IDEALE for Exterior",
+      "type": "外部超纤布（Labo Weave）",
+      "sizes": "—",
+      "materials": { "originalText": "—", "include": [], "exclude": [] },
+      "dilutions": [],
+      "steps": [
+        "去除快速美容剂、蜡、研磨剂、封体、Glaze、镀膜残留。",
+        "配合无水洗 / 免冲洗产品；擦亮镀铬、金属、玻璃和镜面；清洁轮毂；擦干内外表面。"
+      ],
+      "notes": ["建议用 MICROFIBER WASH 清洗以延长寿命。"],
+      "url": "https://www.labocosmetica.com/product/ideale-for-exterior/"
+    },
+    {
+      "id": "L-ideale-int",
+      "subcategory": "acc-towel",
+      "order": 20,
+      "form": "tool",
+      "name": "IDEALE for Interior",
+      "type": "内饰超纤布（Labo Weave）",
+      "sizes": "—",
+      "materials": { "originalText": "—", "include": [], "exclude": [] },
+      "dilutions": [],
+      "steps": ["内饰清洁和收尾。"],
+      "notes": ["建议用 MICROFIBER WASH 清洗以延长寿命。"],
+      "url": "https://www.labocosmetica.com/product/ideale-for-interior/"
+    },
+    {
+      "id": "L-buffing-towel",
+      "subcategory": "acc-towel",
+      "order": 50,
+      "form": "tool",
+      "name": "BUFFING TOWEL",
+      "type": "收光布 480 gsm",
+      "sizes": "—",
+      "materials": { "originalText": "—", "include": [], "exclude": [] },
+      "dilutions": [],
+      "steps": ["用于去除产品残留和收光。"],
+      "notes": ["70% 聚酯 / 30% 聚酰胺。"],
+      "url": "https://www.labocosmetica.com/product/buffing-towel/"
+    },
+    {
+      "id": "L-drying-towel",
+      "subcategory": "acc-towel",
+      "order": 100,
+      "form": "tool",
+      "name": "DRYING TOWEL",
+      "type": "擦干布 90×70 cm",
+      "sizes": "—",
+      "materials": { "originalText": "—", "include": [], "exclude": [] },
+      "dilutions": [],
+      "steps": ["洗车后擦干车身。"],
+      "notes": ["扭纹超纤结构，可吸收自重 10 倍的水。"],
+      "url": "https://www.labocosmetica.com/product/drying-towel/"
+    },
+    {
+      "id": "L-glass-towel",
+      "subcategory": "acc-towel",
+      "order": 80,
+      "form": "tool",
+      "name": "GLASS TOWEL",
+      "type": "玻璃布",
+      "sizes": "—",
+      "materials": { "originalText": "玻璃", "include": ["glass"], "exclude": [] },
+      "dilutions": [],
+      "steps": ["湿用：玻璃准备和脱脂阶段。", "干用：收尾擦亮。"],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/glass-towel/"
+    },
+    {
+      "id": "L-multi-towel",
+      "subcategory": "acc-towel",
+      "order": 30,
+      "form": "tool",
+      "name": "MULTI TOWEL",
+      "type": "激光切边多用途超纤布",
+      "sizes": "—",
+      "materials": { "originalText": "—", "include": [], "exclude": [] },
+      "dilutions": [],
+      "steps": ["适用于日常和深度清洁的各类表面。"],
+      "notes": [],
+      "url": "https://www.labocosmetica.com/product/multi-towel/"
+    }
+  ]
+}

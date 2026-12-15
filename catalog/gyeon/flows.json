@@ -1,0 +1,442 @@
+{
+  "brand": "G",
+  "flows": [
+    {
+      "id": "f-g-coat",
+      "name": "漆面镀膜施工（Paint Coatings Manual）",
+      "en": "GYEON Paint Coatings · One / Pure / Mohs / Syncro EVO",
+      "scene": "coated",
+      "tags": ["交通膜 / 深度清洁", "新车"],
+      "summary": "官方 2025 版漆面镀膜说明书的施工顺序：Foam 预洗 → 强去油洗车 → Iron / Tar / Clay 除染 → 至少一步抛光 → 再洗一次 → Prep 脱脂等 15 分钟 → 镀膜 → 12 小时保持干燥，之后用 Cure 维护。",
+      "steps": [
+        {
+          "phase": "预洗",
+          "products": ["G-foam"],
+          "ratio": { "originalText": "1:15", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 15}}] },
+          "how": "先用 Q²M Foam 预洗车身，高压冲洗。"
+        },
+        {
+          "phase": "去油洗车",
+          "extras": ["Q²M Degrease Tabs（本站未收录）", "两个水桶"],
+          "how": "用强去油力的洗车液（官方用 Q²M Degrease Tabs）彻底手洗，去掉旧蜡和油脂。"
+        },
+        {
+          "phase": "除铁",
+          "products": ["G-iron"],
+          "pH": "neu",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在冷却的漆面上，让它反应，需要时轻轻揉开，彻底冲洗，不要干掉。"
+        },
+        {
+          "phase": "去柏油",
+          "products": ["G-tar"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "施于柏油区域，溶解后擦掉或冲掉。"
+        },
+        {
+          "phase": "黏土（需要时）",
+          "products": ["G-clay", "G-claylube"],
+          "how": "用 ClayLube 充分润滑，不加压滑动黏土，经常揉捏翻面。"
+        },
+        {
+          "phase": "抛光",
+          "products": ["G-compound-plus", "G-compound", "G-polish", "G-primer"],
+          "alt": true,
+          "extras": ["抛光盘"],
+          "how": "建议至少一步抛光去除缺陷、提升光泽。不需要修复的新车，用 Q² Primer 抛一遍去除运输保护残留。"
+        },
+        {
+          "phase": "再洗一次",
+          "extras": ["Q²M Degrease Tabs（本站未收录）", "热水"],
+          "how": "抛光后用 Q²M Degrease Tabs 加热水洗车，去除抛光残留。"
+        },
+        {
+          "phase": "脱脂",
+          "products": ["G-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "必需步骤。表面须无油、完全干燥；擦完等 15 分钟再进行下一步。"
+        },
+        {
+          "phase": "镀膜",
+          "variants": [
+            {
+              "name": "One EVO",
+              "products": ["G-one-evo"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "涂厚而均匀的一层并流平，整块板涂完后 10–30 秒内擦掉。可叠第二层，间隔至少 1 小时。"
+            },
+            {
+              "name": "Pure EVO",
+              "products": ["G-pure-evo"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "单层镀膜。擦除窗口最长约 10 分钟：炎热潮湿时立即擦，温和凉爽时 10 分钟内擦。"
+            },
+            {
+              "name": "Mohs EVO",
+              "products": ["G-mohs-evo"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "每次约一个肩宽的区域，开始「出汗」时（约 10 秒）擦掉。需要时 1 小时后上第二层（最多 2 层）。"
+            },
+            {
+              "name": "Syncro EVO",
+              "products": ["G-syncro-evo"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "先上 Mohs EVO 底层；最后一层 Mohs 后 1 小时，交叉纹路上一层厚的 Skin EVO，10–30 秒内擦掉。"
+            }
+          ]
+        },
+        {
+          "phase": "固化与维护",
+          "products": ["G-cure", "G-ceramicdetailer", "G-cancoat-evo", "G-wax"],
+          "alt": true,
+          "how": "保持干燥 12 小时；前 14 天不要用强力清洁剂洗车。室外施工的，1 小时后可上 Cure 或 CeramicDetailer。日常维护用 Cure；One / Pure / Mohs 镀膜 1 小时后可罩 CanCoat EVO；第一次洗车后（至少 14 天）可罩 Q² Wax。"
+        }
+      ],
+      "notes": [
+        "不要在阳光直射下施工；室外施工建议 15–25 °C，未来 24 小时有下雨风险时不要施工。",
+        "温度和湿度越高，镀膜闪干越快；没经验时不要等，立即擦掉。每层准备 4–6 条优质超纤布，最后用 Q²M Suede 擦一遍。",
+        "用反射光（灯照墙或天花板）检查高点。"
+      ],
+      "url": "https://gyeon.co/wp-content/uploads/2025/02/2025paintcoatingsmanual.pdf"
+    },
+    {
+      "id": "f-g-infinite",
+      "name": "INFINITE 认证镀膜施工",
+      "en": "GYEON Certified Detailer · Q² INFINITE",
+      "scene": "coated",
+      "tags": ["新车"],
+      "summary": "官方认证施工店说明书：与漆面镀膜相同的前处理，INFINITE Base 涂完全车后可立即上 TopCoat；至少在店内放 12 小时，可用红外灯加速干燥但不能代替固化。",
+      "steps": [
+        {
+          "phase": "预洗",
+          "products": ["G-foam"],
+          "ratio": { "originalText": "1:15", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 15}}] },
+          "how": "Q²M Foam 预洗，再用 Q²M Degrease Tabs 等强去油洗车液彻底手洗。"
+        },
+        { "phase": "除染", "products": ["G-iron", "G-tar", "G-clay"], "how": "Q²M Iron、Q²M Tar 除染，需要时用 Q²M Clay。" },
+        {
+          "phase": "抛光",
+          "products": ["G-compound-plus", "G-compound", "G-polish", "G-primer"],
+          "alt": true,
+          "how": "建议至少一步抛光。不需要修复的新车用 Q² Primer 抛一遍，去除运输保护残留。"
+        },
+        {
+          "phase": "再洗一次并脱脂",
+          "products": ["G-prep"],
+          "extras": ["Q²M Degrease Tabs（本站未收录）", "热水"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "用 Degrease Tabs 加热水洗车，再用 Q²M Prep 脱脂（必需），等 15 分钟。"
+        },
+        {
+          "phase": "底层镀膜",
+          "products": ["G-infinite-base-1", "G-infinite-base-2"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "厚而均匀地涂，关键是流平；每次约一个肩宽的区域，约 10 秒后擦掉（炎热时立即擦）。Type 2 擦除窗口更长。"
+        },
+        {
+          "phase": "面层（可选）",
+          "products": ["G-infinite-top-1", "G-infinite-top-2"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "全车涂完底层后立即按同样的板块顺序施工面层，立即擦掉；大板块分区。"
+        },
+        {
+          "phase": "固化",
+          "extras": ["红外灯（可选）"],
+          "how": "至少在店内放 12 小时。可在全车完成后用红外灯以 55–60 °C 表面温度加热每块板 10 分钟，层间不要用。完全固化最长约 3 周；交车时提醒客户前 14 天不要用强力清洁剂洗车。"
+        }
+      ],
+      "notes": [
+        "INFINITE 系列只供 GYEON 认证施工店使用。",
+        "Base Type 1 可作单层独立镀膜。",
+        "年度 / 半年度维护：完全除染后，如底层性能下降，可补一层 Q² CanCoat Pro EVO。"
+      ],
+      "url": "https://gyeon.co/wp-content/uploads/2025/02/2025certifieddetailercoatingsmanual.pdf"
+    },
+    {
+      "id": "f-g-matte",
+      "name": "哑光漆镀膜施工（Matte EVO）",
+      "en": "GYEON Q² Matte EVO",
+      "scene": "coated",
+      "tags": ["哑光"],
+      "summary": "官方说明书：哑光面不抛光、不过黏土，只做化学除染，Prep 脱脂后上 Matte EVO，之后用 Cure Matte 维护。",
+      "steps": [
+        {
+          "phase": "预洗与去油洗车",
+          "products": ["G-foam"],
+          "extras": ["Q²M Degrease Tabs（本站未收录）"],
+          "ratio": { "originalText": "1:15", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 15}}] },
+          "how": "Q²M Foam 预洗，再用强去油洗车液彻底手洗。"
+        },
+        { "phase": "化学除染", "products": ["G-iron", "G-tar"], "how": "用 Q²M Iron 和 Q²M Tar 去除铁粉和柏油。" },
+        {
+          "phase": "再洗一次并脱脂",
+          "products": ["G-prep"],
+          "extras": ["Q²M Degrease Tabs（本站未收录）", "热水"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "Degrease Tabs 加热水洗车，再用 Q²M Prep 脱脂（必需），等 15 分钟。"
+        },
+        {
+          "phase": "镀膜",
+          "products": ["G-matte-evo"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "摇匀，厚而均匀地涂一层，仔细流平；整块板涂完后 10–30 秒内擦掉，不留条纹。"
+        },
+        {
+          "phase": "固化与维护",
+          "products": ["G-cure-matte"],
+          "how": "保持干燥 12 小时；前 14 天不要用强力清洁剂洗车。洗车时用 Q²M Cure Matte 维护。"
+        }
+      ],
+      "notes": ["Matte EVO 也适用于哑光 PPF 和改色膜。", "洗车避免用力擦，哑光面无法像亮面一样抛光修复。"],
+      "url": "https://gyeon.co/wp-content/uploads/2025/02/2025paintcoatingsmanual.pdf"
+    },
+    {
+      "id": "f-g-ppf",
+      "name": "PPF 镀膜与维护（PPF EVO）",
+      "en": "GYEON Q² PPF EVO + PPF Maintain",
+      "scene": "ppf",
+      "tags": ["保护 / 镀膜车"],
+      "summary": "官方说明书：PPF 有划痕或氧化时先用 PPF Renew 处理，Prep 脱脂后上 PPF EVO；日常用 PPF Wash 洗车、PPF Maintain 维护。",
+      "steps": [
+        {
+          "phase": "预洗与去油洗车",
+          "products": ["G-foam"],
+          "extras": ["Q²M Degrease Tabs（本站未收录）"],
+          "ratio": { "originalText": "1:15", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 15}}] },
+          "how": "Q²M Foam 预洗，再用强去油洗车液彻底手洗。"
+        },
+        {
+          "phase": "膜面翻新（需要时）",
+          "products": ["G-ppf-renew"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "PPF 有划痕、氧化或污染时，手工或机器轻压施工 PPF Renew，擦掉残留。"
+        },
+        {
+          "phase": "脱脂",
+          "products": ["G-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "必需步骤。表面须无油、完全干燥，等 15 分钟。"
+        },
+        {
+          "phase": "镀膜",
+          "products": ["G-ppf-evo"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "摇匀，每次约一个肩宽的区域，厚而均匀地涂并流平，10–30 秒内擦掉。12 小时后完全干燥才能开车。"
+        },
+        {
+          "phase": "日常洗车",
+          "products": ["G-ppf-wash"],
+          "pH": "neu",
+          "ratio": { "originalText": "1:500", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 500}}] },
+          "how": "前 14 天不要用强力清洁剂洗车。之后用 PPF Wash 1:500 手洗或打泡沫，同时溶解轻度铁粉。"
+        },
+        {
+          "phase": "维护",
+          "products": ["G-ppf-maintain"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "洗车擦干后喷少量在膜面或毛巾上，抹开擦匀；效果 6 周以上。"
+        }
+      ],
+      "notes": ["PPF EVO 适用于亮面、缎面和哑光 PPF，不增加光泽。", "PPF Wash 和 PPF Maintain 也适用于改色膜。"],
+      "url": "https://gyeon.co/wp-content/uploads/2025/02/2025paintcoatingsmanual.pdf"
+    },
+    {
+      "id": "f-g-maint",
+      "name": "镀膜车维护洗车",
+      "en": "GYEON Maintenance Wash",
+      "scene": "coated",
+      "tags": ["日常洗车", "轮毂"],
+      "summary": "按官方说明书「先 Foam 预洗再手洗、日常用 Cure 维护」的顺序，加上各产品页的用法：轮毂 → 泡沫预洗 → Bathe 手洗 → WetCoat 湿车封体 → 擦干。",
+      "steps": [
+        {
+          "phase": "轮毂",
+          "products": ["G-iron-wheelcleaner", "G-wheelbrush"],
+          "pH": "neu",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在冷却的轮毂上，停留反应，需要时用 WheelBrush 轻刷，彻底冲洗，不要干掉。"
+        },
+        {
+          "phase": "泡沫预洗",
+          "products": ["G-foam"],
+          "ratio": { "originalText": "1:15", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 15}}] },
+          "how": "由下往上喷在干燥车身上，停留不要干掉，高压冲洗。虫尸多时先局部喷 Bug&Grime。"
+        },
+        {
+          "phase": "手洗",
+          "products": ["G-bathe", "G-bathe-plus"],
+          "alt": true,
+          "extras": ["两个水桶"],
+          "pH": "neu",
+          "ratio": { "originalText": "1:500", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 500}}] },
+          "how": "用 Smoothie 等柔软洗车手套按正确手法洗车，再彻底冲洗。Bathe+ 洗车时同时留下疏水层。"
+        },
+        {
+          "phase": "湿车封体（可选）",
+          "products": ["G-wetcoat"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "车身仍湿时逐块喷 1–2 下，立即用较强水压冲洗，不要让它干掉；最长约 12 周。"
+        },
+        { "phase": "擦干", "products": ["G-silkdryer"], "how": "平铺在湿表面上轻拉或轻拍吸水，不要加压。" },
+        {
+          "phase": "维护（可选）",
+          "products": ["G-cure", "G-ceramicdetailer"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "擦干后用 Cure 喷涂擦拭，或用 CeramicDetailer 在湿车上当擦干辅助。"
+        }
+      ],
+      "notes": ["不要在阳光直射下或热的车身上洗车。", "镀膜车用中性香波，避免强力清洁剂。"],
+      "url": "https://gyeon.co/product/bathe-2/"
+    },
+    {
+      "id": "f-g-wheel",
+      "name": "轮毂与轮胎镀膜（Rim EVO / Q² Tire）",
+      "en": "GYEON Q² Rim EVO + Q² Tire",
+      "scene": "wheel",
+      "tags": [],
+      "summary": "官方外饰镀膜说明书和产品页：Iron WheelCleaner + Tar 清洁轮毂，Tire Cleaner 洗轮胎，Prep 脱脂后上 Rim EVO，轮胎干透后上 Q² Tire。",
+      "steps": [
+        {
+          "phase": "轮毂清洁",
+          "products": ["G-iron-wheelcleaner", "G-tar"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "用 Iron WheelCleaner 和 Tar 清洁轮毂，可见杂质再用 Q²M Clay 去除。"
+        },
+        {
+          "phase": "轮胎清洁",
+          "products": ["G-tirecleaner", "G-tirebrush"],
+          "pH": "alk",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在轮胎侧壁，用硬毛刷刷洗后冲洗，重复到泡沫变白；之后让轮胎干透。"
+        },
+        {
+          "phase": "脱脂",
+          "products": ["G-prep"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "轮毂须无油、完全干燥；用 Q²M Prep（异丙醇不能完全脱脂），等 15 分钟。"
+        },
+        {
+          "phase": "轮毂镀膜",
+          "products": ["G-rim-evo"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "充分摇匀，用随附施工块厚涂一层，涂后立即擦掉；造型复杂的轮毂分区施工。"
+        },
+        {
+          "phase": "轮胎封体",
+          "products": ["G-tire", "G-tire-applicator"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "用轮胎海绵均匀涂抹，薄涂为缎面，多涂更深；擦掉多余，固化后再开车。"
+        }
+      ],
+      "notes": ["镀膜 12 小时后完全干燥。", "镀膜轮毂用中性香波清洗，避免强酸强碱清洁剂。"],
+      "url": "https://gyeon.co/wp-content/uploads/2025/02/2023exteriorcoatingsmanual.pdf"
+    },
+    {
+      "id": "f-g-leather",
+      "name": "皮革镀膜（LeatherShield EVO）",
+      "en": "GYEON Q² LeatherShield EVO",
+      "scene": "int",
+      "tags": [],
+      "summary": "官方内饰镀膜说明书：吸尘 → LeatherCleaner 清洁 → 湿毛巾擦净并晾干 → LeatherShield EVO 一次一个部件 → 3–5 分钟后擦掉 → 固化 6 小时。",
+      "steps": [
+        { "phase": "吸尘", "extras": ["吸尘器"], "how": "确保皮革上没有碎屑和灰尘。" },
+        {
+          "phase": "清洁",
+          "products": ["G-leathercleaner-strong", "G-leathercleaner-natural"],
+          "alt": true,
+          "extras": ["皮革刷"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "用 Q²M LeatherCleaner 清洁皮革（脏污重或首次镀膜用 Strong）。不要用含柔软剂的清洁剂。"
+        },
+        { "phase": "擦净并晾干", "how": "用湿毛巾擦掉清洁剂残留，检查皮革，确认完全干燥。" },
+        {
+          "phase": "镀膜",
+          "products": ["G-leathershield-evo", "G-mf-applicator"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "在施工块或 MF Applicator 上倒足量，一次做一个部件，均匀涂开；停留 3–5 分钟，检查后用 BaldWipe EVO 擦掉残留。"
+        },
+        { "phase": "固化", "how": "至少固化 6 小时再使用；24 小时后完全干燥。前 15 分钟内发现高点，补一点产品抹匀后立即擦掉。" }
+      ],
+      "notes": [
+        "只用于封闭结构的现代汽车皮革和高品质人造革；不要用于苯胺 / 半苯胺皮、老旧或翻新过的皮革。",
+        "先在不显眼处测试，检查是否变色或掉色。"
+      ],
+      "url": "https://gyeon.co/wp-content/uploads/2025/02/2023interiorcoatingsmanual.pdf"
+    }
+  ],
+  "combos": [
+    {
+      "id": "c-g-restart",
+      "base": "f-g-maint",
+      "at": "替换第 3 步「手洗」",
+      "name": "镀膜疏水恢复洗车",
+      "scene": "tfr",
+      "tags": ["保护 / 镀膜车"],
+      "summary": "镀膜车疏水变差时，把 Bathe 换成 RestartWash REDEFINED（1:500 – 1:100），洗车同时去除水垢和铁粉，让镀膜恢复原本的水珠表现；之后可接 WetCoat 补强。",
+      "steps": [
+        {
+          "phase": "除染手洗",
+          "products": ["G-restartwash"],
+          "extras": ["两个水桶"],
+          "pH": "acid",
+          "ratio": {
+            "originalText": "1:500 – 1:100",
+            "parts": [
+              { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 500, "toWater": 100} }
+            ]
+          },
+          "how": "按脏污程度稀释（轻度 1:500、标准 1:250、重度 1:100），用柔软手套从车顶开始直线清洗；也可在泡沫喷壶里用 40 ml 兑成 500 ml。彻底冲洗、不要让它干在表面，然后擦干。"
+        },
+        {
+          "phase": "补强（可选）",
+          "products": ["G-wetcoat", "G-cure"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "RestartWash REDEFINED 本身不增加保护，需要更强疏水时接 WetCoat 湿车封体或 Cure。"
+        }
+      ],
+      "notes": ["主要用于镀膜车；蜡 / 封体车先小面积测试。"],
+      "url": "https://gyeon.co/product/restartwash-redefined/"
+    },
+    {
+      "id": "c-g-ppf-daily",
+      "base": "f-g-ppf",
+      "at": "日常版（不做镀膜）",
+      "name": "PPF / 改色膜日常养护",
+      "scene": "ppf",
+      "tags": ["改色膜"],
+      "summary": "没做 PPF EVO 的膜也能用：PPF Wash 除染洗车，擦干后上 PPF Maintain；膜面发雾、氧化时用 PPF Renew 翻新。",
+      "steps": [
+        {
+          "phase": "泡沫预洗",
+          "products": ["G-foam"],
+          "ratio": { "originalText": "1:15", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 15}}] },
+          "how": "由下往上喷在干燥车身上，停留不要干掉，高压冲洗。"
+        },
+        {
+          "phase": "除染洗车",
+          "products": ["G-ppf-wash"],
+          "pH": "neu",
+          "ratio": { "originalText": "1:500", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 500}}] },
+          "how": "手洗或打泡沫，手套轻压清洗，彻底冲洗后擦干。"
+        },
+        {
+          "phase": "维护",
+          "products": ["G-ppf-maintain"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷少量抹开，擦到均匀。"
+        },
+        {
+          "phase": "定期翻新（需要时）",
+          "products": ["G-ppf-renew"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "膜面发雾、氧化时手工或机器轻压施工，擦掉残留。"
+        }
+      ],
+      "notes": ["PPF Maintain 适用于亮面和哑光 PPF 及改色膜。"],
+      "url": "https://gyeon.co/product/ppf-maintain-redefined/"
+    }
+  ]
+}

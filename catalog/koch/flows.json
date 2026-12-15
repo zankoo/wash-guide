@@ -1,0 +1,510 @@
+{
+  "brand": "K",
+  "flows": [
+    {
+      "id": "f-k-wash",
+      "name": "Gsf 雪泡 + 手洗日常洗车",
+      "en": "Koch-Chemie Snow Foam & Hand Wash",
+      "scene": "daily",
+      "tags": ["保护 / 镀膜车", "虫尸"],
+      "summary": "官方产品页给出的日常洗车做法：重污局部预处理 → Gsf 中性雪泡（重污加 Green Star 成活性泡沫）→ 两桶手洗 → 擦干收尾。pH 中性，不伤蜡和封体。",
+      "steps": [
+        {
+          "phase": "局部预处理",
+          "products": ["K-insect-dirt-remover"],
+          "pH": "alk",
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "虫尸、油污等顽固污垢处原液喷涂，作用 1–3 分钟，必要时用海绵辅助，再彻底冲洗。"
+        },
+        {
+          "phase": "雪泡预洗",
+          "variants": [
+            {
+              "name": "Gsf 中性雪泡",
+              "products": ["K-gsf"],
+              "pH": "neu",
+              "ratio": {
+                "originalText": "1:50（20 ml / 1 L）",
+                "parts": [
+                  { "recipe": {"kind": "ratio", "concentrate": 1, "water": 50} }
+                ]
+              },
+              "how": "每升水加约 20 ml，用泡沫喷壶把整车打满泡沫，停留后冲水。不要让泡沫干掉。"
+            },
+            {
+              "name": "Gsf + Green Star 活性泡沫",
+              "products": ["K-gsf", "K-green-star"],
+              "pH": "alk",
+              "ratio": {
+                "originalText": "Gsf 1:50 + 10–30 ml Green Star",
+                "parts": [
+                  { "context": "Gsf", "recipe": {"kind": "ratio", "concentrate": 1, "water": 50} },
+                  {
+                    "context": "Green Star",
+                    "recipe": { "kind": "dose", "amount": 10, "maxAmount": 30, "unit": "ml", "additive": "Green Star" }
+                  }
+                ]
+              },
+              "how": "顽固污垢和虫尸较多时，在预混好的 Gsf 溶液中加入 10–30 ml Green Star，变成活性泡沫。"
+            }
+          ]
+        },
+        {
+          "phase": "手洗",
+          "products": ["K-nanomagic-shampoo", "K-gsf", "K-ceramic-effect-shampoo"],
+          "alt": true,
+          "extras": ["两只洗车桶（隔砂网）"],
+          "pH": "neu",
+          "ratio": {
+            "originalText": "均为 1:200（50 ml / 10 L）",
+            "parts": [
+              { "context": "均为", "recipe": {"kind": "ratio", "concentrate": 1, "water": 200} }
+            ]
+          },
+          "how": "任选其一：NanoMagic Shampoo（留下纳米拒水层）、Gsf 手洗模式，或镀膜/封体车用 Ceramic Effect Shampoo。用 Exterior Wash Mitt 清洗，经常涮洗手套，分区施工并彻底冲洗。"
+        },
+        {
+          "phase": "擦干收尾",
+          "products": ["K-pro-drying-towel", "K-allround-quick-shine"],
+          "how": "用 Pro Drying Towel 擦干；需要时喷 AllroundQuickShine，让擦干更容易并提升光泽。"
+        }
+      ],
+      "notes": [
+        "本流程由 Gsf、Insect & Dirt Remover、NanoMagic Shampoo、Ceramic Effect Shampoo 官方产品页中的步骤串联而成。",
+        "Gsf 用 PA壶时官方未给壶内比例，请按雪泡浓度调整。"
+      ],
+      "url": "https://www.koch-chemie.com/en/products/gentle_snow_foam"
+    },
+    {
+      "id": "f-k-ceramic",
+      "name": "陶瓷镀膜施工（Ceramic Body / Allround / Neo）",
+      "en": "Koch-Chemie Ceramic Coating Procedure",
+      "scene": "coated",
+      "tags": ["新车", "漆面修复"],
+      "summary": "官方镀膜产品页给出的完整施工程序：Green Star 1:10 碱性预洗 → 除染 → 机抛 → 脱脂检查 → 陶瓷镀膜 → 24 小时后上保护层，首次洗车至少等 9 天。",
+      "steps": [
+        {
+          "phase": "碱性预洗",
+          "products": ["K-green-star"],
+          "pH": "alk",
+          "ratio": { "originalText": "1:10", "parts": [{"recipe": {"kind": "ratio", "concentrate": 1, "water": 10}}] },
+          "how": "用 Green Star 1:10 彻底预洗/清洗，不要用带封体成分的香波。"
+        },
+        {
+          "phase": "除染",
+          "products": ["K-reinigungsknete-blau", "K-clay-spray", "K-teerwaesche-a"],
+          "how": "树脂、锈斑、柏油等重污染用清洁泥（配 Clay Spray）或 Teerwäsche A 处理。"
+        },
+        {
+          "phase": "机抛",
+          "products": ["K-heavy-cut-h902", "K-fine-cut-f601", "K-micro-cut-m302"],
+          "how": "重度至中度氧化：Heavy Cut 或 Fine Cut；轻度氧化/去太阳纹：Micro Cut，偏心机强制转动模式（如 Makita PO5000C）。之后用 Polish & Sealing Towel 去除全部抛光残留。"
+        },
+        {
+          "phase": "脱脂与检查",
+          "products": ["K-silicon-wachsentferner", "K-panel-preparation-spray"],
+          "alt": true,
+          "ratio": {
+            "originalText": "原液 · 敏感漆面 1:4",
+            "parts": [
+              { "recipe": {"kind": "neat"} },
+              { "context": "敏感漆面", "recipe": {"kind": "ratio", "concentrate": 1, "water": 4} }
+            ]
+          },
+          "how": "用蘸湿的布轻压擦拭全部表面，未干前用第二块干净布擦净；单层素色漆把 Silicon- & Wachsentferner 用蒸馏水 1:4 稀释防发哑。良好光线下确认无划痕、无太阳纹，之后全程戴手套。"
+        },
+        {
+          "phase": "镀膜",
+          "variants": [
+            {
+              "name": "Ceramic Body Cb0.01（36 个月+）",
+              "products": ["K-ceramic-body-cb001", "K-application-sponge", "K-coating-towel"],
+              "ratio": {
+                "originalText": "原液 · 整车约 15–30 ml",
+                "parts": [
+                  { "recipe": {"kind": "neat"} },
+                  {
+                    "context": "整车",
+                    "recipe": {
+                      "kind": "dose",
+                      "amount": 15,
+                      "maxAmount": 30,
+                      "unit": "ml",
+                      "per": { "amount": 1, "unit": "car" },
+                      "approximate": true
+                    }
+                  }
+                ]
+              },
+              "how": "用 Application Sponge 逐块两道十字交叉涂抹成薄而连续的液膜；闪干（20 °C / 43% 约 6 分钟）后先去除多余，再用 Coating Towel 干净面不加压画圈擦拭，检查高点。第二层间隔约 30 分钟。",
+              "src": "https://www.koch-chemie.com/en/products/ceramic_body_cb001"
+            },
+            {
+              "name": "Ceramic Allround C0.02（漆面 + 塑料 + 轮毂）",
+              "products": ["K-ceramic-allround-c002", "K-coating-towel"],
+              "ratio": {
+                "originalText": "原液 · 整车约 15–30 ml",
+                "parts": [
+                  { "recipe": {"kind": "neat"} },
+                  {
+                    "context": "整车",
+                    "recipe": {
+                      "kind": "dose",
+                      "amount": 15,
+                      "maxAmount": 30,
+                      "unit": "ml",
+                      "per": { "amount": 1, "unit": "car" },
+                      "approximate": true
+                    }
+                  }
+                ]
+              },
+              "how": "施工块包 Application Towel，用量充足快速铺开，两道十字交叉；闪干后用 Coating Towel 擦拭。双层间隔约 45 分钟，耐久 20–24 个月（双层 26–30 个月）。",
+              "src": "https://www.koch-chemie.com/en/products/ceramic_allround_c002"
+            },
+            {
+              "name": "Ceramic Neo C0.03（KCx 2026 新品）",
+              "products": ["K-ceramic-neo-c003", "K-application-sponge", "K-coating-towel"],
+              "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+              "how": "用 Application Sponge 按部件两道十字交叉施工，闪干后用 Coating Towel 擦至无痕。",
+              "src": "https://www.koch-chemie.com/en/company/expertblog/kcx-protection-unit"
+            }
+          ]
+        },
+        {
+          "phase": "固化与保护层",
+          "products": ["K-spray-sealant", "K-hand-wax-w001"],
+          "alt": true,
+          "how": "至少 24 小时后耐候，24 小时后可用 Spray Sealant 或 Hand Wax W0.01 作保护层。首次洗车至少等 9 天；前 9 天及时、轻柔地去除鸟粪和虫尸。"
+        }
+      ],
+      "branch": {
+        "name": "同步保护玻璃与塑料（KCx Protection Unit）",
+        "steps": [
+          {
+            "phase": "玻璃镀膜",
+            "products": ["K-glass-cleaner", "K-reinigungsknete-blau", "K-ceramic-glass-cg001"],
+            "extras": ["Glass Pre Polish"],
+            "how": "Glass Cleaner 清洁（必要时蓝色清洁泥）→ Glass Pre Polish 去除被侵蚀表层 → 15–25 °C 下先做半块挡风玻璃，Application Sponge 十字交叉推开，停留 12 分钟后用 Polish & Sealing Towel 擦亮；24 小时内勿扰动，5 天完全固化。"
+          },
+          {
+            "phase": "未涂装塑料",
+            "products": ["K-plast-shield"],
+            "how": "用 Green Star 等彻底预清洁（不用溶剂型清洁剂），用 Application Sponge 均匀涂抹，停留 12 分钟，多余用 Coating Towel 擦去；24 小时内避免摩擦。"
+          }
+        ]
+      },
+      "notes": [
+        "日常避免使用 pH 低于 3 或高于 12 的清洁剂；维护见「镀膜车维护除垢」流程。",
+        "1K-Nano 前处理相同（Silicon- & Wachsentferner 脱脂），施工方式见其产品卡片。"
+      ],
+      "url": "https://www.koch-chemie.com/en/products/ceramic_body_cb001"
+    },
+    {
+      "id": "f-k-coat-maint",
+      "name": "镀膜车维护除垢",
+      "en": "Ceramic Coating Maintenance · Reactivation",
+      "scene": "coated",
+      "tags": ["水垢 / 水斑"],
+      "summary": "官方为 Koch-Chemie 陶瓷镀膜（Cb0.01 / C0.02）车辆给出的维护顺序：Green Star 碱性预洗 → Reactivation Shampoo 酸性洗车去水垢盐分 → 擦干 → Spotless Ceramic Finish 去除残余水斑。",
+      "steps": [
+        {
+          "phase": "碱性预洗",
+          "products": ["K-green-star"],
+          "pH": "alk",
+          "how": "镀膜车先用 Green Star 预洗，再用高压水去除粗污。"
+        },
+        {
+          "phase": "酸性洗车",
+          "products": ["K-reactivation-shampoo"],
+          "pH": "acid",
+          "ratio": {
+            "originalText": "1:200（50 ml / 10 L）",
+            "parts": [
+              { "recipe": {"kind": "ratio", "concentrate": 1, "water": 200} }
+            ]
+          },
+          "how": "车身仍湿时用洗车海绵清洗，彻底冲洗防止留斑，然后彻底擦干。"
+        },
+        {
+          "phase": "去水斑",
+          "products": ["K-spotless-ceramic-finish"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在超纤布上均匀擦涂成薄膜，视水斑程度停留最多 3 分钟，用专业超纤布擦亮。"
+        },
+        {
+          "phase": "洗后补强（可选）",
+          "products": ["K-hydro-foam-sealant", "K-spray-sealant"],
+          "alt": true,
+          "ratio": {
+            "originalText": "Hydro Foam Sealant 1:50 – 1:150",
+            "parts": [
+              {
+                "context": "Hydro Foam Sealant",
+                "recipe": { "kind": "range", "concentrate": 1, "fromWater": 50, "toWater": 150 }
+              }
+            ]
+          },
+          "how": "官方推荐的 Ceramic Allround 洗后养护：湿车用泡沫喷壶施用 Hydro Foam Sealant 后冲洗擦干；或干车用 Spray Sealant。"
+        }
+      ],
+      "notes": ["Spotless Ceramic Finish 不要在热表面或阳光下使用。", "Reactivation Shampoo 建议戴手套。"],
+      "url": "https://www.koch-chemie.com/en/products/spotless_ceramic_finish"
+    },
+    {
+      "id": "f-k-wheel",
+      "name": "轮毂清洁与轮毂镀膜",
+      "en": "Wheel Cleaning & Ceramic Rims",
+      "scene": "wheel",
+      "tags": ["保护 / 镀膜车"],
+      "summary": "官方 Ceramic Rims 产品页的轮毂施工顺序：Magic Wheel Cleaner 清洁 → Detail Wheel Brush 去粗污 → 脱脂 → Ceramic Rims Cr0.01 镀膜。",
+      "steps": [
+        {
+          "phase": "轮毂清洁",
+          "products": ["K-magic-wheel-cleaner"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "摇匀后喷满轮毂表面和内圈，视脏污作用 2–5 分钟（铁粉处变红），高压水彻底冲洗。不要在发热轮毂或阳光直射下使用。"
+        },
+        {
+          "phase": "机械去污",
+          "products": ["K-detail-wheel-brush"],
+          "how": "刹车粉等粗污用 Detail Wheel Brush 刷除，再冲洗擦干。"
+        },
+        {
+          "phase": "脱脂",
+          "products": ["K-panel-preparation-spray", "K-silicon-wachsentferner"],
+          "alt": true,
+          "ratio": {
+            "originalText": "原液 · Silicon- & Wachsentferner 1:4",
+            "parts": [
+              { "recipe": {"kind": "neat"} },
+              { "context": "Silicon- & Wachsentferner", "recipe": {"kind": "ratio", "concentrate": 1, "water": 4} }
+            ]
+          },
+          "how": "用 Polish & Sealing Towel 蘸取擦拭全部表面，再用干净毛巾擦干；戴手套，不要徒手触摸。"
+        },
+        {
+          "phase": "轮毂镀膜",
+          "products": ["K-ceramic-rims-cr001", "K-coating-towel"],
+          "ratio": {
+            "originalText": "每只约 5–7 ml",
+            "parts": [
+              {
+                "recipe": {
+                  "kind": "dose",
+                  "amount": 5,
+                  "maxAmount": 7,
+                  "unit": "ml",
+                  "per": { "amount": 1, "unit": "wheel" },
+                  "approximate": true
+                }
+              }
+            ]
+          },
+          "how": "15–25 °C、湿度 40–50% 下用 Application Pen 涂满并推开成薄而连续的液膜，闪干后整平并用 Coating Towel 去除多余。可在约 30 分钟后上第二层；24 小时耐候，9 天后再洗。"
+        }
+      ],
+      "notes": [
+        "不做镀膜时，只需第 1–2 步；重度刹车粉可按材质改用 Alkali Wheel Cleaner（碱性）或 Felgenreiniger K / Triple Acid Star（酸性），注意各自的材质限制。"
+      ],
+      "url": "https://www.koch-chemie.com/en/products/ceramic_rims_cr001"
+    },
+    {
+      "id": "f-k-int",
+      "name": "内饰织物 / 皮革清洁与保护",
+      "en": "Interior Textile & Leather Care",
+      "scene": "int",
+      "tags": ["皮革", "织物封体"],
+      "summary": "按官方产品页的衔接说明串联：Tinten- & Kuli-Ex 去墨渍 → Pol Star 整面清洁织物/皮革/Alcantara → 皮革用 Leather Star 养护，织物用 Allround Textile Sealant 封体。",
+      "steps": [
+        {
+          "phase": "局部去渍",
+          "products": ["K-tinten-kuli-ex"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "墨水和圆珠笔印用超纤布轻拍（不要揉），再用干燥吸水布吸走；不适用于人造革和塑料。"
+        },
+        {
+          "phase": "整面清洁",
+          "variants": [
+            {
+              "name": "Pol Star（织物 / 皮革 / Alcantara）",
+              "products": ["K-pol-star"],
+              "pH": "neu",
+              "ratio": {
+                "originalText": "1:5 – 1:20",
+                "parts": [
+                  { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 5, "toWater": 20} }
+                ]
+              },
+              "how": "喷雾壶或超纤手套施用，短暂作用后顺纤维方向用海绵或超纤布揉洗，再用湿布或干湿吸尘器带走泡沫残留。",
+              "src": "https://www.koch-chemie.com/en/products/pol_star"
+            },
+            {
+              "name": "Mehrzweckreiniger（重污耐碱织物）",
+              "products": ["K-mehrzweckreiniger"],
+              "pH": "alk",
+              "ratio": {
+                "originalText": "1:5 – 1:50",
+                "parts": [
+                  { "recipe": {"kind": "range", "concentrate": 1, "fromWater": 5, "toWater": 50} }
+                ]
+              },
+              "how": "按脏污程度稀释，施用后短暂作用，用刷子或布辅助，湿布擦或干湿吸尘器吸走残留。",
+              "src": "https://www.koch-chemie.com/en/products/mehrzweckreiniger"
+            }
+          ]
+        },
+        {
+          "phase": "皮革养护",
+          "products": ["K-leather-star"],
+          "how": "清洁后用湿布擦拭并彻底晾干，摇匀 Leather Star，用海绵或柔软超纤布大面积均匀涂抹，晾干后擦去多余。"
+        },
+        {
+          "phase": "织物封体",
+          "products": ["K-allround-textile-sealant"],
+          "how": "织物完全干燥、无残留后，遮蔽周边，用超纤海绵涂成均匀湿膜，十字交叉揉入纤维；10–40 °C 施工，最多 24 小时显效。"
+        }
+      ],
+      "notes": [
+        "使用喷抽机时，Pol Star 和 Mehrzweckreiniger 都要加 KocEntschäumer 消泡剂。",
+        "每一步的衔接（如「之后用 Pol Star 整面清洁」「先用 Pol Star 清洁再封体」）均来自对应产品页，非单独的官方流程页。"
+      ],
+      "url": "https://www.koch-chemie.com/en/products/pol_star"
+    }
+  ],
+  "combos": [
+    {
+      "id": "c-k-decon",
+      "base": "f-k-wash",
+      "at": "手洗冲水后、擦干前",
+      "name": "漆面除染加做",
+      "scene": "tfr",
+      "tags": ["铁粉", "柏油 / 胶痕"],
+      "summary": "洗车后按污染类型依次除铁粉、去柏油胶痕、过泥，为抛光或镀膜做准备。",
+      "steps": [
+        {
+          "phase": "除铁粉 / 锈斑",
+          "products": ["K-reactive-rust-remover"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "喷在表面作用 3–6 分钟，溶解后变紫，必要时用海绵辅助，彻底冲洗。不要在热表面使用。"
+        },
+        {
+          "phase": "去柏油 / 胶痕",
+          "products": ["K-teerwaesche-a", "K-eulex", "K-eulex-m"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "柏油用 Teerwäsche A（干燥表面）；胶痕、树脂、漆雾用 Eulex 布敷擦除；哑光漆用 Eulex M，作用 1–3 分钟后高压冲洗并用 NanoMagic Shampoo 补洗。PC/亚克力塑料禁用 Eulex。"
+        },
+        {
+          "phase": "过泥",
+          "products": ["K-reinigungsknete-blau", "K-reinigungsknete-rot", "K-clay-spray"],
+          "ratio": { "originalText": "Clay Spray 原液", "parts": [{"context": "Clay Spray", "recipe": {"kind": "neat"}}] },
+          "how": "喷 Clay Spray 后不加压移动清洁泥直到表面顺滑；一般用蓝色（温和），污染重时用红色（研磨型，之后可能需抛光）。"
+        }
+      ],
+      "notes": ["之后可接「陶瓷镀膜施工」流程的机抛步骤。"],
+      "url": "https://www.koch-chemie.com/en/products/reactive_rust_remover"
+    },
+    {
+      "id": "c-k-wetseal",
+      "base": "f-k-wash",
+      "at": "第 3 步手洗冲水后、擦干前插入",
+      "name": "洗车后湿式封体",
+      "scene": "daily",
+      "tags": ["保护 / 镀膜车"],
+      "summary": "车身洗净仍湿时直接上湿式封体或水蜡，冲洗后擦干，几分钟获得光泽与拒水。",
+      "steps": [
+        {
+          "phase": "湿式封体",
+          "products": ["K-hydro-foam-sealant", "K-wetgloss", "K-protectorwax"],
+          "alt": true,
+          "ratio": {
+            "originalText": "Hydro Foam 1:50 – 1:150 · WetGloss 即用 · ProtectorWax 1:33（30 ml / 1 L）",
+            "parts": [
+              {
+                "context": "Hydro Foam",
+                "recipe": { "kind": "range", "concentrate": 1, "fromWater": 50, "toWater": 150 }
+              },
+              { "context": "WetGloss", "recipe": {"kind": "ready"} },
+              { "context": "ProtectorWax", "recipe": {"kind": "ratio", "concentrate": 1, "water": 33} }
+            ]
+          },
+          "how": "Hydro Foam Sealant 或 ProtectorWax 用泡沫喷壶/压力喷壶施用在湿车身上，短暂作用后彻底冲洗；WetGloss 摇匀后直接喷在湿漆面上（整车约 250 ml）再冲洗。稀释液每次现配，不要存放。"
+        },
+        { "phase": "擦干", "products": ["K-pro-drying-towel"], "how": "彻底擦干，避免水斑。" }
+      ],
+      "notes": ["不要在热表面使用，不要让产品干在表面。"],
+      "url": "https://www.koch-chemie.com/en/products/hydro_foam_sealant"
+    },
+    {
+      "id": "c-k-tyre-trim",
+      "base": "f-k-wheel",
+      "at": "轮毂清洁、擦干后追加",
+      "name": "轮胎与外部塑料养护",
+      "scene": "wheel",
+      "tags": ["塑料饰条"],
+      "summary": "轮毂洗净后给胎侧和外部塑料上养护，按需要的光泽度选择产品。",
+      "steps": [
+        {
+          "phase": "轮胎",
+          "products": ["K-kcu-reifenschaum"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "清除轮胎所有污垢后，摇匀喷罐，距离约 20 cm 喷满胎侧，等泡沫开始消退，需要时用布揉开。不要喷到轮毂和胎面。"
+        },
+        {
+          "phase": "外部塑料 / 橡胶",
+          "products": ["K-plast-star-siliconoelfrei", "K-hydro-plast-care", "K-plast-star-96"],
+          "alt": true,
+          "ratio": {
+            "originalText": "Hydro Plast Care：原液–1:1 高光 · 1:2 中光 · 1:3 缎面 · 1:4 自然",
+            "parts": [
+              {
+                "context": "Hydro Plast Care · 高光",
+                "recipe": { "kind": "range", "concentrate": 1, "fromWater": "neat", "toWater": 1 }
+              },
+              { "context": "中光", "recipe": {"kind": "ratio", "concentrate": 1, "water": 2} },
+              { "context": "缎面", "recipe": {"kind": "ratio", "concentrate": 1, "water": 3} },
+              { "context": "自然", "recipe": {"kind": "ratio", "concentrate": 1, "water": 4} }
+            ]
+          },
+          "how": "用海绵涂在干净干燥的表面并揉入、晾干。Plast Star siliconölfrei 为半哑光、不含硅油；Hydro Plast Care 可稀释调光泽。"
+        }
+      ],
+      "notes": ["这些产品都不要用于踏板、方向盘、胎面等需要防滑的表面。"],
+      "url": "https://www.koch-chemie.com/en/products/plast_star_siliconoelfrei"
+    },
+    {
+      "id": "c-k-rinseless",
+      "base": "f-k-wash",
+      "at": "无高压水、车辆轻度脏污时替代整套水洗",
+      "name": "免冲洗 / 无水洗",
+      "scene": "nowater",
+      "tags": [],
+      "summary": "轻度脏污时用 Rapid Rinseless Wash 免冲洗，或用 Wash & Finish 即用型无水洗。",
+      "steps": [
+        {
+          "phase": "免冲洗 / 无水洗",
+          "products": ["K-rapid-rinseless-wash", "K-wash-finish"],
+          "alt": true,
+          "ratio": {
+            "originalText": "Rapid Rinseless Wash 1:250（4 ml / 1 L）· Wash & Finish 即用",
+            "parts": [
+              { "context": "Rapid Rinseless Wash", "recipe": {"kind": "ratio", "concentrate": 1, "water": 250} },
+              { "context": "Wash & Finish", "recipe": {"kind": "ready"} }
+            ]
+          },
+          "how": "在阴凉处、车身冷却时逐块施工。Rapid Rinseless Wash 可用洗车桶（海绵/毛巾涂抹）或喷雾壶 1:250，再用干净干燥的 Polish & Sealing Towel 带走污垢；Wash & Finish 直接喷涂，超纤布擦去污垢后用第二块布擦亮。"
+        },
+        {
+          "phase": "收尾",
+          "products": ["K-quick-shine-plus", "K-finish-spray-exterior"],
+          "alt": true,
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "需要更高光泽时喷 Quick & Shine +；有水垢斑时用 Finish Spray exterior（不可用于内饰和不耐酸表面）。"
+        }
+      ],
+      "notes": ["重度脏污不适合免冲洗，请回到常规水洗流程。"],
+      "url": "https://www.koch-chemie.com/en/products/rapid_rinseless_wash"
+    }
+  ]
+}

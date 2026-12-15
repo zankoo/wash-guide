@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FLOWS, FLOW_BY_ID, PRODUCTS, PRODUCT_BY_ID, SDS_SOURCES, SUBCATS, keyRatios, materialsOf, productsOfStep, stepsOf } from './index';
+import { FLOWS, FLOW_BY_ID, PRODUCTS, PRODUCT_BY_ID, SDS_SOURCES, SUBCATS, cardRatio, materialsOf, productsOfStep, stepsOf } from './index';
+import { codeTokens } from '../lib/search';
 import { SDS_R2_ORIGIN } from './sds-sources';
 import { CAT_NAME, SCENE_NAME } from './taxonomy';
 import { PRODUCT_IDS } from './product-ids';
@@ -11,7 +12,7 @@ describe('数据完整性', () => {
     expect(FLOW_BY_ID.size).toBe(FLOWS.length);
   });
 
-  it('proxy 用的产品 id 列表与产品数据一致（增删产品后同步更新 product-ids.ts）', () => {
+  it('自动生成的 proxy 产品 id 列表与产品数据一致', () => {
     expect([...PRODUCT_IDS]).toEqual(PRODUCTS.map((p) => p.id));
   });
 
@@ -41,71 +42,90 @@ describe('数据完整性', () => {
     for (const s of SUBCATS) for (const id of s.ids) expect(PRODUCT_BY_ID.get(id)?.category, `${s.id} → ${id}`).toBe(s.category);
     for (const p of PRODUCTS) expect(ids, p.id).toContain(p.id);
   });
+
+  it('官方瓶身缩写格式规范，同品牌内展开后的缩写不冲突', () => {
+    const seen = new Map<string, string>();
+    for (const p of PRODUCTS) {
+      if (!p.code) continue;
+      expect(p.code, p.id).toMatch(/^[A-Z][A-Za-z0-9.+]*(?: \/ [A-Z][A-Za-z0-9.+]*)*$/);
+      for (const token of codeTokens(p.code)) {
+        const key = `${p.brand}:${token}`;
+        expect(seen.get(key), `${p.id} 的缩写 ${token} 与 ${seen.get(key)} 冲突`).toBeUndefined();
+        seen.set(key, p.id);
+      }
+    }
+  });
 });
 
 describe('卡片比例标签', () => {
-  it('常用配比带上工具和简短场景，去掉括号注释与重复词', () => {
-    expect(keyRatios(PRODUCT_BY_ID.get('L-primus')!)).toEqual(['PA壶 · 夏季污垢 1:10']);
-    expect(keyRatios(PRODUCT_BY_ID.get('M-foam-gun-prewash')!)).toEqual(['PA壶 · 夏季污垢 1:10']);
-    expect(keyRatios(PRODUCT_BY_ID.get('C-reset')!)).toEqual(['桶洗 1:500']);
-    expect(keyRatios(PRODUCT_BY_ID.get('L-idrosave')!)).toEqual(['桶洗 1:250']);
-    expect(keyRatios(PRODUCT_BY_ID.get('M-exterior-quick-detailer')!)).toBe('ready');
-    expect(keyRatios(PRODUCT_BY_ID.get('L-audace')!)).toBe('ready');
+  const card = (id: string) => cardRatio(PRODUCT_BY_ID.get(id)!);
+
+  it('场景和配比各自保留，提示文字不参与分拆', () => {
+    for (const id of ['L-primus', 'M-foam-gun-prewash']) {
+      expect(card(id)).toEqual({ context: 'PA壶 · 夏季污垢', value: '1:10' });
+    }
+    expect(card('C-reset')).toEqual({ context: '桶洗', value: '1:500' });
+    expect(card('L-idrosave')).toEqual({ context: '桶洗', value: '1:250' });
+    expect(card('P-true-vue')).toEqual({ context: '喷雾壶 · 即用版', value: '即用' });
+    expect(card('M-exterior-quick-detailer').tone).toBe('ready');
+    expect(card('L-audace').tone).toBe('ready');
+    expect(card('P-perfect-putty-purple').tone).toBe('ready');
+    expect(card('P-reset-clay').context).toBe('配件');
+  });
+
+  it('每款产品仅提供一组非空字段，不残留注释、分隔符与重复词', () => {
     for (const p of PRODUCTS) {
-      const ratios = keyRatios(p);
-      if (Array.isArray(ratios)) {
-        expect(ratios.length, p.id).toBe(1);
-        expect(ratios[0], p.id).not.toMatch(/[（()）]/);
-        expect(ratios[0], p.id).not.toMatch(/桶洗 · (水桶|洗车桶|手洗)|视脏污|按污垢和表面|视用途/);
-      }
+      const { context, value } = cardRatio(p);
+      expect(context.trim(), p.id).toBeTruthy();
+      expect(value.trim(), p.id).toBeTruthy();
+      expect(context, p.id).not.toMatch(/[·/]\s*$|桶洗 · (水桶|洗车桶|手洗)|视脏污|按污垢和表面|视用途/);
+      expect(context + value, p.id).not.toMatch(/[（()）]/);
     }
   });
 
   it('VDA 浓度上限不会重复成第二个施工配比', () => {
-    expect(keyRatios(PRODUCT_BY_ID.get('K-super-foam')!)).toEqual(['PA壶 1:50 – 1:100']);
+    expect(card('K-super-foam')).toEqual({ context: 'PA壶', value: '1:50 – 1:100' });
   });
 
   it('同一个意思只用一种写法', () => {
     for (const p of PRODUCTS) {
-      for (const [, r] of p.dilutions) {
+      for (const { originalText: r } of p.dilutions) {
         expect(r, p.id).not.toMatch(/即用原液|水加 .*瓶盖|^最高 1:/);
         // 不需要稀释的产品写「即用」，「原液」只用在需要稀释的产品上
-        if (/^原液/.test(r)) expect(p.dilutions.some(([, x]) => /\d+\s*:\s*\d/.test(x)), p.id).toBe(true);
+        if (/^原液/.test(r)) expect(p.dilutions.some(({ ratio }) => ['range', 'ratio', 'choices'].includes(ratio.kind)), p.id).toBe(true);
       }
     }
   });
 });
 
 describe('适用材质', () => {
-  const of = (m: string) => materialsOf({ materials: m });
+  const tags = (id: string) => materialsOf(PRODUCT_BY_ID.get(id)!);
 
-  it('只收原文明确写出的材质', () => {
-    expect(of('车漆')).toEqual(['paint']);
-    expect(materialsOf(PRODUCT_BY_ID.get('L-venere')!)).not.toContain('ppf');
-    expect(materialsOf(PRODUCT_BY_ID.get('L-perfecta')!)).toEqual(['paint', 'ppf', 'plastic', 'metal']);
-    expect(of('车身外部各表面')).toEqual(['paint']);
+  it('资料未列明的材质不推断成适用或禁用', () => {
+    expect(tags('L-venere')).not.toContain('ppf');
+    expect(tags('L-perfecta')).toEqual(['paint', 'ppf', 'plastic', 'metal']);
+    expect(PRODUCT_BY_ID.get('C-multix')!.materials).toEqual({ originalText: '多种表面', include: [], exclude: [] });
   });
 
-  it('括号里的否定和提醒不算', () => {
-    expect(of('所有车漆（不可用于涂装塑料和橡胶）')).toEqual(['paint']);
-    expect(of('多种表面（不含皮革、裸铝及未涂层金属）')).toEqual([]);
-    expect(of('硬表面（漆面、皮革慎用）')).toEqual([]);
+  it('明确排除的玻璃不能生成正向筛选项', () => {
+    expect(PRODUCT_BY_ID.get('C-cq-aqua')!.materials.exclude).toEqual(['glass']);
+    expect(tags('C-cq-aqua')).toEqual(['paint']);
   });
 
-  it('轮毂的写法只算轮毂', () => {
-    expect(of('喷漆合金轮毂 · 轮胎')).toEqual(['rubber', 'wheel']);
-    expect(of('轮毂（含黑色喷漆、改色膜、Plastidip）')).toEqual(['wheel']);
-    expect(of('钢圈 · 耐碱烤漆铝圈')).toEqual(['wheel']);
+  it('过滤只依赖标签，独立于标点、措辞和括号中的提醒', () => {
+    for (const originalText of ['车漆（不可用于玻璃）', '除玻璃外', 'Paint only', '玻璃']) {
+      expect(materialsOf({ materials: { originalText, include: ['paint'], exclude: ['glass'] } })).toEqual(['paint']);
+    }
   });
 
-  it('哑光只在指漆面时算哑光漆', () => {
-    expect(of('哑光漆 · 改色膜')).toEqual(['matte', 'wrap']);
-    expect(of('哑光 / 缎面车漆')).toEqual(['paint', 'matte']);
-    expect(of('软硬塑料饰条（亮面 / 哑光）')).toEqual(['plastic']);
+  it('喷漆合金轮毂不推导出车漆或金属', () => {
+    expect(tags('M-wheel-tyre-cleaner')).toEqual(['rubber', 'wheel']);
+    expect(tags('K-magic-wheel-cleaner')).toEqual(['wheel']);
   });
 
-  it('钢琴黑是塑料，不是金属', () => {
-    expect(of('钢琴黑')).toEqual(['plastic']);
+  it('区分哑光漆和哑光塑料饰条', () => {
+    expect(tags('L-neve')).toContain('matte');
+    expect(tags('C-cq-skin')).toEqual(['ppf', 'wrap', 'plastic']);
   });
 });
 

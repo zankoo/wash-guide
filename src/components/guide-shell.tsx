@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { FilterBar } from './filter-bar';
 import { Footer, Masthead } from './hero';
+import { PageSlide } from './page-slide';
 import { Sidebar } from './sidebar';
 import { ViewTabs } from './view-tabs';
 
@@ -12,7 +13,9 @@ export function GuideShell({ children }: { children: ReactNode }) {
       <div className="main-col">
         <Masthead />
         <FilterBar />
-        <div className="wrap"><main>{children}</main></div>
+        <div className="wrap">
+          <main><PageSlide>{children}</PageSlide></main>
+        </div>
         <Footer />
       </div>
       <ViewTabs className="tabs bottom" />

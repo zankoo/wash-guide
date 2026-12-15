@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Saira_Condensed } from 'next/font/google';
+import { Geist } from 'next/font/google';
 import { FilterProvider } from '@/components/filter-state';
 import { GuideProvider } from '@/components/guide-state';
 import { OfflineSupport } from '@/components/offline-support';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const display = Saira_Condensed({
-  weight: ['500', '600'],
+const sans = Geist({
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
-  variable: '--font-display',
+  variable: '--font-sans',
 });
 
 export const metadata: Metadata = {
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#eef1f2' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c1418' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f7f8' },
+    { media: '(prefers-color-scheme: dark)', color: '#111214' },
   ],
 };
 
 export default function RootLayout({ children, modal }: LayoutProps<'/'>) {
   return (
-    <html lang="zh-CN" className={display.variable}>
+    <html lang="zh-CN" className={sans.variable}>
       <body>
         <FilterProvider><GuideProvider>
           {children}

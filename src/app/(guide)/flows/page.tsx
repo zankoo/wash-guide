@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { FlowBrowser } from '@/components/flow-browser';
-import { PageSlide } from '@/components/page-slide';
 import { FLOWS, PRODUCTS, imageSrc, productsOfStep, stepsOf } from '@/data';
+import { flowView } from '@/data/flow-view';
 import { flowItems } from '@/data/catalog';
 import { CatalogProvider } from '@/components/catalog-state';
 import { GuideShell } from '@/components/guide-shell';
 
+const cards = FLOWS.map(flowView);
 const usedIds = new Set(FLOWS.flatMap((f) => stepsOf(f).flatMap(productsOfStep)));
-const chips = PRODUCTS.filter((p) => usedIds.has(p.id)).map((p) => ({ id: p.id, name: p.name, brand: p.brand, image: imageSrc(p) }));
+const chips = PRODUCTS.filter((p) => usedIds.has(p.id)).map((p) => ({ id: p.id, name: p.name, ...(p.code ? { code: p.code } : {}), brand: p.brand, image: imageSrc(p) }));
 
 export const metadata: Metadata = {
   title: '洗车流程与组合',
@@ -36,8 +37,10 @@ const intro = (
 
 export default function FlowsPage() {
   return (
-    <CatalogProvider products={[]} flows={flowItems} chips={chips}><GuideShell><PageSlide>
-      <FlowBrowser cards={FLOWS} intro={intro} />
-    </PageSlide></GuideShell></CatalogProvider>
+    <CatalogProvider products={[]} flows={flowItems} chips={chips}>
+      <GuideShell>
+        <FlowBrowser cards={cards} intro={intro} />
+      </GuideShell>
+    </CatalogProvider>
   );
 }

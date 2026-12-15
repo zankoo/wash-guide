@@ -1,0 +1,249 @@
+{
+  "brand": "M",
+  "flows": [
+    {
+      "id": "f-m-ext",
+      "name": "外部 5 步洗车循环",
+      "en": "Maniac Line 5-Phase Exterior",
+      "scene": "daily",
+      "tags": ["轮毂", "黑车 / 改色膜", "水垢 / 水斑"],
+      "summary": "Maniac Line 官方宣传册中的外部洗车流程：预洗 → 除染 → 洗车 → 抛光与保护 → 收尾。官方建议按行驶里程每 1–2 周做一次完整洗车。第 3 步可按车况切换香波。",
+      "steps": [
+        {
+          "phase": "预洗",
+          "products": ["M-wheel-tyre-cleaner", "M-foam-gun-prewash", "M-all-purpose-cleaner"],
+          "ratio": {
+            "originalText": "轮毂 1:3–1:10 · PA壶 冬 1:5 / 夏 1:10",
+            "parts": [
+              { "context": "轮毂", "recipe": {"kind": "range", "concentrate": 1, "fromWater": 3, "toWater": 10} },
+              { "context": "冬", "tool": "foam", "recipe": {"kind": "ratio", "concentrate": 1, "water": 5} },
+              { "context": "夏", "tool": "foam", "recipe": {"kind": "ratio", "concentrate": 1, "water": 10} }
+            ]
+          },
+          "how": "先清洁轮毂轮胎，再做车身预洗：PA壶厚喷整车，由下往上，等泡沫开始下滑后冲洗。APC 1:20 可局部处理飞虫和下部重污。"
+        },
+        {
+          "phase": "除染",
+          "products": ["M-iron-remover", "M-water-spot-mineral-remover"],
+          "ratio": {
+            "originalText": "铁粉原液 / 1:1 · 水斑即用",
+            "parts": [
+              { "context": "铁粉", "recipe": {"kind": "choices", "concentrate": 1, "water": ["neat", 1]} },
+              { "context": "水斑", "recipe": {"kind": "ready"} }
+            ]
+          },
+          "how": "Iron Remover 去除轮毂、车身和玻璃上的铁粉；Water Spot Mineral Remover 去除水垢斑。"
+        },
+        {
+          "phase": "洗车",
+          "variants": [
+            {
+              "name": "日常维护",
+              "products": ["M-neutral-foam-shampoo"],
+              "pH": "neu",
+              "ratio": {
+                "originalText": "PA壶 1:10 · 桶洗 3 瓶盖 / 10 L",
+                "parts": [
+                  { "tool": "foam", "recipe": {"kind": "ratio", "concentrate": 1, "water": 10} },
+                  {
+                    "tool": "bucket",
+                    "recipe": { "kind": "dose", "amount": 3, "unit": "cap", "per": {"amount": 10, "unit": "waterL"} }
+                  }
+                ]
+              },
+              "how": "先用 PA壶 1:10 由下往上喷满，停留约 4 分钟后冲洗；再用两桶法手洗，车身湿润，由上往下，小区域、最小压力。WAX SAFE，不伤包括棕榈蜡在内的底层保护，适合每周或双周维护洗。"
+            },
+            {
+              "name": "黑车 / 改色膜 / PPF",
+              "products": ["M-black-wrap-shampoo"],
+              "ratio": {
+                "originalText": "4 瓶盖 / 8 L（约 1:300）",
+                "parts": [
+                  { "recipe": {"kind": "dose", "amount": 4, "unit": "cap", "per": {"amount": 8, "unit": "waterL"}} }
+                ]
+              },
+              "how": "两桶法，阴凉处由上往下逐板清洗；特别脏或发闷处在湿手套上再加几滴原液。含矿物螯合剂，可减少擦干时的水垢斑；擦干时喷 Exterior Quick Detailer，用 Super Dryer 擦干，车身和玻璃各用一条。"
+            },
+            {
+              "name": "洗护一步（90 天）",
+              "products": ["M-ceramic-shampoo"],
+              "ratio": {
+                "originalText": "桶洗 4 瓶盖 · 增效 1:5 / 1:3",
+                "parts": [
+                  { "tool": "bucket", "recipe": {"kind": "dose", "amount": 4, "unit": "cap"} },
+                  { "context": "增效", "recipe": {"kind": "choices", "concentrate": 1, "water": [5, 3]} }
+                ]
+              },
+              "how": "水桶加 4 瓶盖，由下往上洗（与传统香波相反）。要加强保护有两种方法：一是 1:5 喷在洗车手套上再洗一遍；二是先用 Neutral Foam Shampoo 手洗，再用 PA壶 1:3 由下往上喷满，至少停留 1 分钟后冲洗。"
+            },
+            {
+              "name": "水垢 / 水斑",
+              "products": ["M-descale-foam-shampoo"],
+              "pH": "acid",
+              "ratio": {
+                "originalText": "PA壶 1:5 / 1:10 · 桶洗 3–5 瓶盖 / 5 L",
+                "parts": [
+                  { "tool": "foam", "recipe": {"kind": "choices", "concentrate": 1, "water": [5, 10]} },
+                  {
+                    "tool": "bucket",
+                    "recipe": {
+                      "kind": "dose",
+                      "amount": 3,
+                      "maxAmount": 5,
+                      "unit": "cap",
+                      "per": { "amount": 5, "unit": "waterL" }
+                    }
+                  }
+                ]
+              },
+              "how": "Pillow Foam（泡沫垫）技术：泡沫铺满车身后不冲洗，直接用手套在泡沫上清洗。沙尘雨、雪后或擦干不当留下水斑时使用；日常可与 Neutral Foam Shampoo 交替。",
+              "src": "此款为宣传册之后推出的新品，用法取自产品页"
+            }
+          ]
+        },
+        {
+          "phase": "抛光与保护",
+          "products": ["M-exterior-quick-detailer", "M-ceramic-ultra-speed-wax"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "擦干时用 Exterior Quick Detailer 辅助，避免后视镜下、门框等处留下水垢斑；之后施工 Ceramic Ultra Speed Wax。"
+        },
+        {
+          "phase": "收尾",
+          "products": ["M-glass-cleaner-degreaser", "M-all-round-plastic-protectant"],
+          "ratio": {
+            "originalText": "玻璃即用 · 塑料 1:1 / 原液",
+            "parts": [
+              { "context": "玻璃", "recipe": {"kind": "ready"} },
+              { "context": "塑料", "recipe": {"kind": "choices", "concentrate": 1, "water": [1, "neat"]} }
+            ]
+          },
+          "how": "清洁玻璃，处理外饰塑料。"
+        }
+      ],
+      "notes": [
+        "在阴凉处洗，不要在阳光直射下；车身热时先用冷水降温。",
+        "手洗从车顶开始（最干净的部分）；用两桶法；小区域逐段洗；轮毂用能够到缝隙的刷子。"
+      ],
+      "url": "https://maniacline.com/wp-content/uploads/2023/12/mappa_fasi_lavaggio.pdf"
+    },
+    {
+      "id": "f-m-int",
+      "name": "内饰 4 步清洁",
+      "en": "Maniac Line Interior",
+      "scene": "int",
+      "tags": [],
+      "summary": "官方宣传册中的内饰流程：吸尘 → 皮革、织物和地毯清洁 → 塑料保护 → 玻璃。",
+      "steps": [
+        { "phase": "吸尘", "extras": ["吸尘器"], "how": "清空车内物品，取出脚垫单独吸尘清洗；座椅、后备箱和缝隙彻底吸尘。" },
+        {
+          "phase": "皮革 / 织物 / 地毯",
+          "products": ["M-interior-cleaner-purifier", "M-all-purpose-cleaner", "M-alcantara-cleaner"],
+          "ratio": {
+            "originalText": "ICP 1:3 / 1:1 / 原液 · APC 1:5",
+            "parts": [
+              { "context": "ICP", "recipe": {"kind": "choices", "concentrate": 1, "water": [3, 1, "neat"]} },
+              { "context": "APC", "recipe": {"kind": "ratio", "concentrate": 1, "water": 5} }
+            ]
+          },
+          "how": "按材质选用专用清洁剂，配柔软干净的超纤布。Alcantara 用专用的 Alcantara Cleaner。"
+        },
+        {
+          "phase": "塑料保护",
+          "products": ["M-all-round-plastic-protectant"],
+          "ratio": {
+            "originalText": "内饰 1:1",
+            "parts": [
+              { "context": "内饰", "recipe": {"kind": "ratio", "concentrate": 1, "water": 1} }
+            ]
+          },
+          "how": "倒在超纤施工棉上，小区域涂开，用干布收尾。"
+        },
+        {
+          "phase": "玻璃",
+          "products": ["M-glass-cleaner-degreaser"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "最后清洁玻璃。用两块超纤布：一块去污，一块收尾防止光晕。"
+        }
+      ],
+      "notes": ["定期清洁和消毒内饰表面及空调系统，有助减少过敏源，对儿童和宠物尤其重要。"],
+      "url": "https://maniacline.com/wp-content/uploads/2023/12/mappa_fasi_lavaggio.pdf"
+    },
+    {
+      "id": "f-m-self",
+      "name": "自助洗车房必备",
+      "en": "Self-Service Box",
+      "scene": "self",
+      "tags": [],
+      "summary": "官方宣传册中，在自助洗车房洗车的推荐组合。",
+      "steps": [
+        {
+          "phase": "除铁",
+          "products": ["M-iron-remover"],
+          "ratio": {
+            "originalText": "原液 / 1:1",
+            "parts": [
+              { "recipe": {"kind": "choices", "concentrate": 1, "water": ["neat", 1]} }
+            ]
+          },
+          "how": "处理轮毂和车身的铁粉污染。"
+        },
+        { "phase": "刷洗", "extras": ["Condom Wash 超纤刷套"], "how": "套在洗车房的刷子上再刷洗，避免刷毛划伤车漆。" },
+        {
+          "phase": "擦干",
+          "products": ["M-exterior-quick-detailer"],
+          "extras": ["Super Dryer 擦干布"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "用 Exterior Quick Detailer 辅助擦干，避免后视镜下、门框等处留下水垢斑。"
+        },
+        {
+          "phase": "收尾与保护",
+          "products": ["M-ceramic-ultra-speed-wax", "M-glass-cleaner-degreaser", "M-all-round-plastic-protectant"],
+          "how": "车漆上 Ceramic Ultra Speed Wax，玻璃用 Glass Cleaner & Degreaser，塑料用 All Round Plastic Protectant。"
+        }
+      ],
+      "notes": ["不想用洗车房自带的终末蜡时，可用 Wet Coat 喷涂即冲代替（见下方组合）。"],
+      "url": "https://maniacline.com/wp-content/uploads/2023/12/mappa_fasi_lavaggio.pdf"
+    }
+  ],
+  "combos": [
+    {
+      "id": "c-m-wetcoat",
+      "base": "f-m-ext",
+      "at": "第 3 步洗车后追加",
+      "name": "洗后快速疏水（Wet Coat）",
+      "scene": "coated",
+      "tags": ["自助洗车房"],
+      "summary": "无需擦拭，保护约 2 个月或 4 次洗车；也可在自助洗车房代替终末蜡。",
+      "steps": [
+        {
+          "phase": "喷涂",
+          "products": ["M-wet-coat"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "车身保持湿润，距离约 60 cm 喷涂，等待约 10 秒。"
+        },
+        { "phase": "冲洗", "how": "高压水或大量清水冲洗，水会立即成片滑落。" }
+      ],
+      "notes": ["与现有保护兼容，不叠层。"],
+      "url": "https://maniacline.com/shop/products-professional-cleaning-auto-exterior/polishing-and-protection/wet-coat/"
+    },
+    {
+      "id": "c-m-insect",
+      "base": "f-m-ext",
+      "at": "第 1 步预洗前追加",
+      "name": "虫尸预处理",
+      "scene": "daily",
+      "tags": [],
+      "summary": "夏季长途后的车头、挡风玻璃和后视镜。",
+      "steps": [
+        {
+          "phase": "软化虫尸",
+          "products": ["M-insect-remover"],
+          "ratio": { "originalText": "即用", "parts": [{"recipe": {"kind": "ready"}}] },
+          "how": "均匀喷涂，停留 30 秒（手工清洁可停留 30 秒–2 分钟），高压水冲掉；残留处喷在 Comfort Car Wash Pad 上再擦。之后按官方循环继续。"
+        }
+      ],
+      "notes": ["APC 1:20 也可用于预洗和去虫。"],
+      "url": "https://maniacline.com/shop/products-professional-cleaning-auto-exterior/prewash/insect-remover/"
+    }
+  ]
+}
