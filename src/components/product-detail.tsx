@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from 'react';
 import { BRAND, CAT_NAME, SDS_SOURCES, SUBCATS, SUB_OF, cautionTexts, flowsUsing, imageSrc, isToolAccessory, phEvidenceNotes, PH_BASIS_LABEL, PH_SOURCE_LABEL, phDisplay, type Product } from '@/data';
+import { flowHref } from '@/lib/flow-path';
 import { DilutionTable } from './dilution-table';
 import { FavButton } from './fav-button';
 import { Notes } from './notes';
@@ -24,7 +25,7 @@ export function ProductDetail({ p, standalone = false }: { p: Product; standalon
             src={imageSrc(p)}
             name={p.name}
             brand={p.brand}
-            alt={`${p.name} 产品图`}
+            alt={`${BRAND[p.brand]} ${p.name} 产品图`}
             sizes="(max-width: 760px) 120px, 220px"
             eager
           />
@@ -91,14 +92,17 @@ export function ProductDetail({ p, standalone = false }: { p: Product; standalon
           <>
             <Heading>出现在这些流程</Heading>
             <div className="rel">
-              {used.map((f) => (
-                <FlowLink key={f.id} flow={{ id: f.id, brand: f.brand, scene: f.scene }}>
-                  <b>{f.name}</b>
-                  <small>
-                    {f.kind === 'off' ? '官方循环' : '产品组合'}，{BRAND[f.brand]}
-                  </small>
-                </FlowLink>
-              ))}
+              {used.map((f) => {
+                const label = (
+                  <>
+                    <b>{f.name}</b>
+                    <small>{f.kind === 'off' ? '官方循环' : '产品组合'}，{BRAND[f.brand]}</small>
+                  </>
+                );
+                return standalone
+                  ? <a key={f.id} href={flowHref(f)}>{label}</a>
+                  : <FlowLink key={f.id} flow={{ id: f.id, brand: f.brand, scene: f.scene }}>{label}</FlowLink>;
+              })}
             </div>
           </>
         )}

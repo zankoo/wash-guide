@@ -64,6 +64,14 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ── 顶栏（窄屏与平板） ───────────────────────────── */
+.guide-heading{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:6px 0 0}
+.guide-heading h1{font-size:clamp(18px,2vw,21px);letter-spacing:-.025em}
+.guide-heading details{font-size:13px;color:var(--muted)}
+.guide-heading details[open]{display:contents}
+.guide-heading summary{padding:5px 0;cursor:pointer;user-select:none}
+.guide-heading nav{display:flex;flex-basis:100%;flex-wrap:wrap;gap:4px 16px}
+.guide-heading a{padding-block:5px;text-decoration:none;color:var(--rinse);font-weight:500}
+.guide-heading a:hover{text-decoration:underline}
 .mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px 10px}
 .mast-id{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
 /* 极简三竖条 pH 标识 */
@@ -71,7 +79,7 @@ a{color:inherit}
 .logo i{width:3.5px;height:19px;border-radius:2px;background:var(--alk)}
 .logo i:nth-child(2){background:var(--neu);transform:translateY(2.5px)}
 .logo i:nth-child(3){background:var(--acid)}
-h1{margin:0;font-size:17px;line-height:1.2;font-weight:600;letter-spacing:-.015em}
+h1,.mast-name{margin:0;font-size:17px;line-height:1.2;font-weight:600;letter-spacing:-.015em}
 .mast-id p{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
 
 .tabs{display:flex;gap:2px}
@@ -142,6 +150,7 @@ main{padding-block:8px 56px}
 .list{scroll-margin-top:calc(var(--bar-h) + 12px)}
 .sec{padding-top:28px;container-type:inline-size;scroll-margin-top:calc(var(--bar-h) + 12px)}
 .sec+.sec{padding-top:40px}
+.list .sec:first-child{padding-top:8px}
 .sec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:0 0 18px;padding:10px 0 11px;border-bottom:1px solid var(--line);position:sticky;top:calc(var(--bar-h) - 1px);z-index:3;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .sec-h h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .sec-h .n{font-size:12.5px;font-weight:450;color:var(--faint);font-variant-numeric:tabular-nums}
@@ -320,9 +329,9 @@ h3,.sh-body h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28
 
 /* 相关流程：紧致细线列表 */
 .rel{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.rel button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0;border-top:1px solid var(--line-soft);background:var(--sheet);padding:11px 14px;cursor:pointer;transition:background-color .14s}
-.rel button:first-child{border-top:0}
-.rel button:hover{background:var(--hover)}
+.rel :is(button,a){text-decoration:none;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0;border-top:1px solid var(--line-soft);background:var(--sheet);padding:11px 14px;cursor:pointer;transition:background-color .14s}
+.rel :is(button,a):first-child{border-top:0}
+.rel :is(button,a):hover{background:var(--hover)}
 .rel b{font-weight:500;font-size:13px;color:var(--ink)}
 .rel small{font-size:12px;color:var(--faint);white-space:nowrap}
 
@@ -348,6 +357,10 @@ h3,.sh-body h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28
 /* 独立产品页（直接打开 /p/[id]） */
 .page-detail{max-width:800px;margin:0 auto;padding:18px clamp(12px,3vw,24px) 56px}
 .page-nav{display:flex;justify-content:space-between;gap:12px;padding:6px 2px 16px;font-size:13px;font-weight:500;color:var(--muted)}
+.page-nav ol{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;padding:0;margin:0}
+.page-nav li{overflow-wrap:anywhere}
+.page-nav li+li::before{content:"›";margin-right:9px;color:var(--faint)}
+.page-nav>a{flex:none}
 .page-nav a{text-decoration:none;transition:color .16s}
 .page-nav a:hover{color:var(--ink)}
 .page-sheet{background:var(--sheet);border:1px solid var(--line);border-radius:18px;box-shadow:var(--lift);overflow:hidden}
@@ -409,6 +422,14 @@ h3,.sh-body h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28
 .fl-h .sh-tag{font-size:12px}
 .fl-h .sh-tag .br{color:var(--muted);font-weight:600;font-size:12px}
 .fl-h h3{margin:6px 0 4px;font-size:17px;font-weight:600;letter-spacing:-.018em}
+.fl-h h3 a,.basechip{text-decoration:none}
+.fl-h h3 a:hover,.fl-h a:focus-visible{color:var(--rinse);text-decoration:underline;text-underline-offset:3px}
+.flow-guide .fl-h h1{font-size:clamp(20px,4vw,26px);line-height:1.35;margin:6px 0 8px}
+.flow-guide>h2{font-size:18px;margin:26px 0 4px}
+.flow-guide>p{color:var(--muted);margin:0;font-size:13px}
+.flow-guide .combo{margin-top:14px}
+.flow-guide .flow:target{outline:2px solid var(--rinse);outline-offset:2px}
+.flow-guide .page-nav>a{max-width:42%;text-align:right;overflow-wrap:anywhere}
 .fl-h p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
 .scn{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
 .scn span{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1.5px 8px}

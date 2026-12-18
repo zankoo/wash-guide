@@ -12,7 +12,7 @@ const WRITES = new Map();
 
 function pageUrl(value) {
   const url = new URL(value, self.location.origin);
-  if (url.origin !== self.location.origin || !(/^\/$|^\/flows$|^\/p\/[\w-]+$/.test(url.pathname))) return null;
+  if (url.origin !== self.location.origin || !(/^\/$|^\/flows$|^\/(?:p|brands|flows)\/[\w-]+$/.test(url.pathname))) return null;
   for (const key of FILTERS) url.searchParams.delete(key);
   url.hash = '';
   return url.href;

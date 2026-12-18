@@ -19,8 +19,8 @@ export function Masthead() {
         <div className="mast-id">
           <Logo />
           <div>
-            <h1>洗车施工速查</h1>
-            <p>Labocosmetica、Maniac Line、MAFRA、Koch-Chemie、CarPro、GYEON、BolaSolution、FEYNLAB、P&S 的官方稀释比例、施工步骤和洗车流程</p>
+            <div className="mast-name">洗车施工速查</div>
+            <p>按品牌、用途和材质查产品，按工具和水量换算用量</p>
           </div>
         </div>
         <ViewTabs className="tabs top" />

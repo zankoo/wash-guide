@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { codeForLabel } from '@/lib/catalog';
 import { notFound } from 'next/navigation';
-import { DetailSuspense, ProductDetail } from '@/components/product-detail';
-import { BRAND, PRODUCTS, PRODUCT_BY_ID, imageSrc } from '@/data';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { ProductDetail } from '@/components/product-detail';
+import { BRAND, PRODUCTS, PRODUCT_BY_ID } from '@/data';
+import { brandPath } from '@/lib/brand-path';
+import { productLabel, productMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ id: p.id }));
@@ -11,37 +12,21 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<'/p/[id]'>): Promise<Metadata> {
   const p = PRODUCT_BY_ID.get((await params).id);
-  if (!p) return {};
-  const code = codeForLabel(p);
-  const title = code ? `${p.name} (${code})` : p.name;
-  const ratios = p.dilutions.slice(0, 3).map(({ scene, originalText }) => `${scene} ${originalText}`).join('；');
-  const description = `${BRAND[p.brand]} ${title}：${p.type}。${ratios ? `官方稀释比例：${ratios}。` : ''}`;
-  const image = imageSrc(p);
-  return {
-    title: `${title} · ${BRAND[p.brand]}`,
-    description,
-    openGraph: { title, description, images: image ? [image] : undefined },
-  };
+  return p ? productMetadata(p) : {};
 }
 
-async function Detail({ params }: { params: PageProps<'/p/[id]'>['params'] }) {
+/** 独立地址直接输出完整内容，列表弹窗仍使用可流式加载的骨架。 */
+export default async function ProductPage({ params }: PageProps<'/p/[id]'>) {
   const p = PRODUCT_BY_ID.get((await params).id);
   if (!p) notFound();
-  return <ProductDetail p={p} standalone />;
-}
-
-/** 直接打开或刷新 /p/[id] 时的独立产品页 */
-export default function ProductPage({ params }: PageProps<'/p/[id]'>) {
   return (
     <main className="page-detail">
-      <nav className="page-nav">
-        <Link href="/">← 产品速查</Link>
-        <Link href="/flows">洗车流程</Link>
-      </nav>
+      <Breadcrumbs items={[
+        { name: BRAND[p.brand], path: brandPath(p.brand) },
+        { name: productLabel(p), path: `/p/${p.id}` },
+      ]} />
       <article className="page-sheet">
-        <DetailSuspense>
-          <Detail params={params} />
-        </DetailSuspense>
+        <ProductDetail p={p} standalone />
       </article>
     </main>
   );

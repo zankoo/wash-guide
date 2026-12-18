@@ -18,11 +18,8 @@ interface Props {
 /** 产品图（fill 到定位容器），无图或加载失败时显示名称卡片 */
 export function ProductImage({ src, name, brand, alt = name, sizes, eager }: Props) {
   const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
   if (!src || failed) return <Placeholder name={name} brand={brand} />;
   return (
-    <>
-    {!loaded && <Placeholder name={name} brand={brand} />}
     <Image
       src={src}
       alt={alt}
@@ -30,10 +27,8 @@ export function ProductImage({ src, name, brand, alt = name, sizes, eager }: Pro
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
-      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
     />
-    </>
   );
 }
 

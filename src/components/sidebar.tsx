@@ -94,10 +94,10 @@ export function Sidebar() {
 
   return (
     <aside className="side" aria-label="索引" inert={!ready}>
-      <h1 className="side-id">
+      <div className="side-id">
         <Logo />
         <span>洗车施工速查</span>
-      </h1>
+      </div>
       <ViewTabs className="tabs side-tabs" />
 
       {!isFlows && (

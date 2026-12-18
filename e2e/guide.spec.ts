@@ -233,6 +233,19 @@ test('离线刷新带筛选参数的页面，收藏详情可交互且能返回',
   await expect(page.getByRole('heading', { level: 1, name: 'Reset' })).toBeVisible();
 });
 
+test('已访问的品牌目录和独立流程离线可读，组合锚点仍然定位到原文', async ({ page, context }) => {
+  await page.goto('/');
+  await workerReady(page);
+  await page.goto('/brands/labocosmetica');
+  await page.locator('a[href="/flows/f-3ph-wash#c-coat"]').click();
+  await expect(page.locator('#c-coat')).toBeInViewport();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#c-coat')).toBeInViewport();
+  await page.locator('.page-nav a[href="/brands/labocosmetica"]').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Labocosmetica 产品目录');
+});
+
 test('未缓存详情离线有明确回退，RSC 缓存不会返回 HTML', async ({ page, context }) => {
   await page.goto('/');
   await workerReady(page);
