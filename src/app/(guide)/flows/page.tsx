@@ -1,19 +1,20 @@
-import type { Metadata } from 'next';
+import { BreadcrumbData } from '@/components/breadcrumbs';
+import { pageMetadata } from '@/lib/seo';
 import { FlowBrowser } from '@/components/flow-browser';
-import { FLOWS, PRODUCTS, imageSrc, productsOfStep, stepsOf } from '@/data';
+import { FLOWS } from '@/data';
 import { flowView } from '@/data/flow-view';
-import { flowItems } from '@/data/catalog';
+import { flowChips, flowItems } from '@/data/catalog';
 import { CatalogProvider } from '@/components/catalog-state';
 import { GuideShell } from '@/components/guide-shell';
 
 const cards = FLOWS.map(flowView);
-const usedIds = new Set(FLOWS.flatMap((f) => stepsOf(f).flatMap(productsOfStep)));
-const chips = PRODUCTS.filter((p) => usedIds.has(p.id)).map((p) => ({ id: p.id, name: p.name, ...(p.code ? { code: p.code } : {}), brand: p.brand, image: imageSrc(p) }));
+const chips = flowChips(FLOWS);
 
-export const metadata: Metadata = {
-  title: '洗车流程与组合',
-  description: 'Labocosmetica 3pH®、Maniac Line、MAFRA、Koch-Chemie、CarPro、GYEON、BolaSolution、FEYNLAB、P&S 官方洗车流程，以及在官方流程上替换或追加步骤的产品组合。',
-};
+export const metadata = pageMetadata({
+  path: '/flows',
+  title: '洗车流程与产品组合 · 预洗、正洗和镀膜养护',
+  description: `按日常洗车、镀膜车养护、内饰清洁等场景查找 ${FLOWS.length} 套洗车流程与产品组合。对照 Labocosmetica 3pH® 等品牌流程的施工顺序、用量和注意事项。`,
+});
 
 const intro = (
   <div className="ph-explain">
@@ -38,7 +39,8 @@ const intro = (
 export default function FlowsPage() {
   return (
     <CatalogProvider products={[]} flows={flowItems} chips={chips}>
-      <GuideShell>
+      <GuideShell heading="洗车流程与产品组合">
+        <BreadcrumbData items={[{ name: '洗车流程与产品组合', path: '/flows' }]} />
         <FlowBrowser cards={cards} intro={intro} />
       </GuideShell>
     </CatalogProvider>

@@ -6,7 +6,7 @@
 
 - Next.js App Router API、React 19、TypeScript；生产使用 [vinext](https://vinext.dev/) + Vite 构建并部署到 Cloudflare Workers
 - React Compiler：自动记忆化，不需要手写 `useMemo` / `useCallback`
-- 首页、流程页和产品页在构建时预渲染，HTML / RSC 随版本保存到 Workers Static Assets；拦截路由由 Worker 处理
+- 首页、品牌目录、流程总览、独立流程页和产品页在构建时预渲染，HTML / RSC 随版本保存到 Workers Static Assets；拦截路由由 Worker 处理
 - `next/image`：产品图统一来自 `public/img/`，直接分发已有 WebP，不做在线图片转换；缺图产品使用品牌占位图
 - `next/font`：Geist 构建时下载并自托管
 - ESLint（`eslint-config-next`）、Vitest
@@ -16,10 +16,21 @@
 | 路径 | 说明 |
 | --- | --- |
 | `/` | 产品速查：品牌 / 分类 / 关键词筛选 |
-| `/flows` | 洗车流程与组合；`/flows#流程id` 会滚动并高亮该流程 |
+| `/brands/[slug]` | 品牌目录，按分类直接访问该品牌的产品、流程与组合 |
+| `/flows` | 流程总览，保留 `/flows#流程id` 的滚动定位和高亮 |
+| `/flows/[id]` | 基础流程独立页，展示所有备选方案。对应组合用 `/flows/基础流程id#组合id` 定位 |
 | `/p/[id]` | 产品详情。从列表点开时以弹出面板显示（拦截路由），直接打开或刷新时是独立页面，便于分享和搜索引擎收录 |
 
 旧版的 `/#产品id`、`/#flows`、`/#流程id` 链接会自动跳到新地址。
+
+## 搜索与收录
+
+- 首页与流程总览的「品牌目录」使用原生展开控件和普通链接。每款产品都能从首页经过品牌目录抵达，无需展开产品分类或启动 JavaScript。
+- `src/lib/seo.ts` 生成标题、摘要、规范网址和分享信息。产品摘要保留场景和计量单位，跳过认证限值与缺失值。风险标记优先于配比例子。站点名称和面包屑由 `src/components/breadcrumbs.tsx` 输出为 JSON-LD。
+- 站点地图只列完整页面和已有的产品图。筛选、搜索和跟踪参数沿用原页面的规范网址。组合与分支在对应的基础流程页展示。不存在的产品、品牌和流程返回 HTTP 404 和 `noindex`。
+- 品牌的公开路径在 `src/lib/brand-path.ts` 维护，流程链接由 `src/lib/flow-path.ts` 生成。改名时保留已发布的路径和 ID。
+- 运行 `pnpm test:e2e e2e/seo.spec.ts` 可构建并抓取整站。已有生产构建时，使用 `PLAYWRIGHT_SKIP_BUILD=1 pnpm test:e2e e2e/seo.spec.ts`。测试在预览服务上解析实际 HTML，核对站点地图、内部链接、图片与规范网址，并关闭脚本验证导航。
+- 发布后在 Google Search Console 的「站点地图」中检查 [sitemap.xml](https://wash.kokoda.fun/sitemap.xml)，用「网址检查」抽查首页、品牌、产品和流程。实际收录、展示和点击以该站点的 Search Console 数据为准。
 
 ## 目录结构
 
@@ -31,9 +42,10 @@ catalog/
 src/
   app/
     (guide)/          产品与流程路由，各自提供所需的目录投影
+    brands/[slug]/    品牌目录与局部样式
     @modal/(.)p/[id]  拦截 /p/[id]，以弹出面板显示产品详情
     p/[id]/           独立产品页（含 SEO 元数据）
-    globals.css       全部样式（颜色变量、深色模式）
+    globals.css       共享样式（颜色变量、深色模式）
   components/         卡片、详情、筛选栏等组件；带 'use client' 的是客户端组件
   data/
     schema.ts / recipe.ts 资料录入校验与配方定义，仅构建、报告和测试时执行
@@ -48,13 +60,13 @@ src/
     audit.ts              从当前产品生成资料覆盖报告
     taxonomy.ts           品牌、分类、场景
     types.ts              从校验规则推导的数据类型
-  lib/                稀释换算、搜索
+  lib/                稀释换算、搜索、规范链接与页面元数据
 public/img/           本地产品图（文件名 = 产品 id）
 scripts/              目录编译、开发监听、离线缓存与回归检查
 research/             历史核验记录，不作为当前产品数据库
 ```
 
-[目录维护指南](catalog/README.md) 说明如何增删资料及填写配比。`scripts/catalog.ts` 读取每个品牌，校验字段、排序与引用。`scripts/generate-catalog.ts` 生成产品、流程、子分类及两个轻量索引。代理只取产品 ID，浏览器导航只取分类摘要。校验库留在构建环境。
+[目录维护指南](catalog/README.md) 说明如何增删资料及填写配比。`scripts/catalog.ts` 读取每个品牌，校验字段、排序与引用。`scripts/generate-catalog.ts` 生成产品、流程、子分类、两份路由 ID 列表和分类导航摘要。代理只读取产品与基础流程 ID 及品牌路径表。校验库留在构建环境。
 
 列表首屏预渲染为静态 HTML。产品页只传一份卡片字段、材质原文和其余检索词，浏览器用 `indexProducts` 为这批数据建立索引。流程页只传流程所需的产品摘要。完整施工步骤、产品 SDS 和 pH 证据对象留在服务端详情页。
 
@@ -111,7 +123,7 @@ CI 用 GitHub Actions（`.github/workflows/ci.yml`），只在 PR 上运行，�
 
 首次部署先运行 `pnpm exec cf auth login`。之后运行 `pnpm deploy`；已构建时可以执行 `pnpm exec cf deploy --prebuilt --mode production`。不要提交登录凭据。
 
-- 正式地址为 `https://wash.kokoda.fun`；SEO、`sitemap.xml` 和 `robots.txt` 使用这个地址，可在构建时用 `SITE_URL` 覆盖。
+- 正式地址为 `https://wash.kokoda.fun`。规范网址、`sitemap.xml` 和 `robots.txt` 统一使用此来源，可通过 `SITE_URL` 覆盖协议、主机和端口。
 - `/img/*` 和哈希 JS/CSS 由 Static Assets 直接提供；SDS PDF 统一托管在纯静态 Cloudflare R2 桶（`https://sds.kokoda.fun/<id>.pdf`）。页面和 RSC 经过 Worker，私有预渲染缓存目录不会公开访问。
 - 静态页面缓存随部署替换，无需 KV 或数据库；收藏仍保存在用户浏览器。保留正式域名可以继续使用原有收藏和离线缓存更新机制。
 - Vercel Analytics / Speed Insights 已移除。运行错误和请求可在 Cloudflare Workers Logs / Traces 中查看。

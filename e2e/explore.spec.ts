@@ -2,7 +2,7 @@
 // 种子默认每次不同；失败信息里带种子和完整操作序列，用 EXPLORE_SEED=<种子> 可以原样重放。
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { productItems, flowItems } from '../src/data/catalog';
-import { BRAND, CATS, FLOWS, MATERIALS, PRODUCTS, SCENES, isToolAccessory, materialsOf, phDisplay } from '../src/data';
+import { BRAND, CATS, FLOWS, MATERIALS, PRODUCTS, SCENES, flowsUsing, isToolAccessory, materialsOf, phDisplay } from '../src/data';
 import { isDead, selectCatalog } from '../src/lib/catalog-results';
 import { parseFilters, type Filters } from '../src/lib/filters';
 import { VOLUMES } from '../src/lib/dilution';
@@ -481,12 +481,15 @@ test('探索：随机直接打开产品页、流程锚点和旧版链接', async
     expect(heads, `${where} 段落顺序`).toEqual(ORDER.filter((h) => heads.includes(h)));
     expect(await sheet.locator('.facts dt').allTextContents(), `${where} 资料栏`).toEqual(isToolAccessory(p) || !p.ph ? ['规格', '适用材质'] : ['规格', '适用材质', 'pH 依据']);
     // 从「出现在这些流程」随机跳到一个流程，目标流程出现在可视范围
-    const rel = sheet.locator('.rel button');
+    const rel = sheet.locator('.rel a');
+    await expect(rel, where).toHaveCount(flowsUsing(p.id).length);
     const n = await rel.count();
     if (n && r(2)) {
       await rel.nth(r(n)).click();
       await expect(page, where).toHaveURL(/\/flows/);
-      const id = new URL(page.url()).hash.slice(1);
+      const url = new URL(page.url());
+      const id = url.hash.slice(1) || url.pathname.split('/').at(-1)!;
+      expect(flowsUsing(p.id).map((f) => f.id)).toContain(id);
       await expect.poll(() => page.locator(`article[id="${id}"]`).evaluate((el) => el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0), { message: `${where} → 流程 ${id}` }).toBe(true);
     }
   }

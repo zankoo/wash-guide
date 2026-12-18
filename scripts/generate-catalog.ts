@@ -12,6 +12,7 @@ export function generateCatalog() {
   const artifacts = {
     products, flows, subcategories,
     'product-ids': products.map((p) => p.id),
+    'flow-ids': flows.filter((f) => f.kind === 'off').map((f) => f.id),
     navigation: subcategories.map(({ ids, ...sub }) => ({ ...sub, count: ids.length })),
   };
   for (const [name, data] of Object.entries(artifacts)) {

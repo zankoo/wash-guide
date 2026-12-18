@@ -4,6 +4,7 @@ import { Fragment } from 'react';
 import { BRAND, PH_LABEL, SCENE_NAME } from '@/data/taxonomy';
 import type { FlowStepView, StepVariantView } from '@/data/flow-view';
 import { codeForLabel, type FlowView } from '@/lib/catalog';
+import { flowHref } from '@/lib/flow-path';
 import { useCatalogData } from './catalog-state';
 import { Notes } from './notes';
 import { FlowLink } from './flow-link';
@@ -60,7 +61,7 @@ function StepBody({ x }: { x: StepVariantView | FlowStepView }) {
   );
 }
 
-function Step({ x }: { x: FlowStepView }) {
+function Step({ x, standalone }: { x: FlowStepView; standalone: boolean }) {
   if (!x.variants) {
     return (
       <li>
@@ -69,31 +70,31 @@ function Step({ x }: { x: FlowStepView }) {
       </li>
     );
   }
+  const variants = x.variants.map((v) => ({
+    label: v.name,
+    content: (
+      <>
+        <StepTop name={v.name} x={v} />
+        <StepBody x={v} />
+      </>
+    ),
+  }));
   return (
     <li>
       <div className="fs-top">
         <b>{x.phase}</b>
-        <span className="vhint">{x.variants.length} 种选择</span>
+        <span className="vhint">{variants.length} 种选择</span>
       </div>
-      <VariantTabs
-        label={x.phase}
-        variants={x.variants.map((v) => ({
-          label: v.name,
-          content: (
-            <>
-              <StepTop name={v.name} x={v} />
-              <StepBody x={v} />
-            </>
-          ),
-        }))}
-      />
+      {standalone
+        ? variants.map(({ label, content }) => <div key={label} className="vbox">{content}</div>)
+        : <VariantTabs label={x.phase} variants={variants} />}
     </li>
   );
 }
 
-export function FlowCard({ f }: { f: FlowView }) {
+export function FlowCard({ f, standalone = false }: { f: FlowView; standalone?: boolean }) {
   const { flows } = useCatalogData();
-  const base = f.kind === 'combo' ? flows.find((b) => b.id === f.base) : undefined;
+  const base = !standalone && f.kind === 'combo' ? flows.find((b) => b.id === f.base) : undefined;
   return (
     <article className={`flow ${f.brand} ${f.kind}`} id={f.id}>
       <div className="fl-h">
@@ -102,7 +103,12 @@ export function FlowCard({ f }: { f: FlowView }) {
           <span className="sep" aria-hidden="true">·</span>
           <span>{f.en || '产品组合'}</span>
         </div>
-        <h3>{f.name}</h3>
+        {standalone && f.kind === 'off'
+          ? <h1>{f.name}</h1>
+          : <h3>{standalone ? f.name : <a href={flowHref(f)}>{f.name}</a>}</h3>}
+        {standalone && f.kind === 'combo' && (
+          <a className="basechip" href={`#${f.base}`}>基础流程 <em>{f.at}</em></a>
+        )}
         {base && f.kind === 'combo' && (
           <FlowLink className="basechip" flow={{ id: base.id, brand: base.brand, scene: base.scene }}>
             套用官方：{base.name}
@@ -119,7 +125,7 @@ export function FlowCard({ f }: { f: FlowView }) {
       </div>
       <ol className="fsteps">
         {f.steps.map((x, i) => (
-          <Step key={i} x={x} />
+          <Step key={i} x={x} standalone={standalone} />
         ))}
       </ol>
       {f.branch && (
@@ -127,7 +133,7 @@ export function FlowCard({ f }: { f: FlowView }) {
           <div className="br-h">分支 · {f.branch.name}</div>
           <ol className="fsteps sub">
             {f.branch.steps.map((x, i) => (
-              <Step key={i} x={x} />
+              <Step key={i} x={x} standalone={standalone} />
             ))}
           </ol>
         </div>
