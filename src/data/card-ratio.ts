@@ -1,5 +1,5 @@
-import { isToolAccessory } from './records';
-import { TOOL_NAME } from './tools';
+import { isToolAccessory } from './records.ts';
+import { TOOL_NAME } from './tools.ts';
 import type { Product, Recipe } from './types';
 
 export interface CardRatio {

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { NAVIGATION } from '@/data/subcategories';
 import { BRAND, BRANDS, CATS, SCENES } from '@/data/taxonomy';
 import type { SceneId } from '@/data/types';
-import { highlight } from './flow-browser';
+import { highlight } from './highlight-flow';
 import { useGuide } from './guide-state';
 import { useFilters } from './filter-state';
 import { useCatalogResults } from './catalog-state';

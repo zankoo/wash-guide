@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { summarizeProducts } from '../src/data/product-view.ts';
+import { flowView, chipsFor } from '../src/data/flow-view.ts';
 import { readCatalog } from './catalog.ts';
 
 const output = fileURLToPath(new URL('../src/data/generated/', import.meta.url));
@@ -9,8 +11,15 @@ const output = fileURLToPath(new URL('../src/data/generated/', import.meta.url))
 export function generateCatalog() {
   const { products, flows, subcategories } = readCatalog();
   mkdirSync(output, { recursive: true });
+  const byId = new Map(products.map((p) => [p.id, p]));
+  const getProduct = (id: string) => byId.get(id)!;
   const artifacts = {
     products, flows, subcategories,
+    'product-summaries': summarizeProducts(subcategories, getProduct),
+    'flow-list': {
+      cards: flows.map(flowView),
+      chips: chipsFor(flows, getProduct).map((p) => ({ ...p, type: getProduct(p.id).type })),
+    },
     'product-ids': products.map((p) => p.id),
     'flow-ids': flows.filter((f) => f.kind === 'off').map((f) => f.id),
     navigation: subcategories.map(({ ids, ...sub }) => ({ ...sub, count: ids.length })),

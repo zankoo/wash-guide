@@ -5,7 +5,7 @@ import { codeForLabel } from './catalog';
 import { codeTokens, fold } from './search';
 import { productItems, productSummaries, flowItems } from '../data/catalog';
 import {
-  BRAND, CAT_EN, CAT_NAME, PRODUCT_BY_ID, SUB_OF, TOOL_NAME, cardRatio, cautionTexts, phDisplay, phEvidenceNotes, phText,
+  BRAND, CAT_EN, CAT_NAME, PRODUCT_BY_ID, SUBCATS, SUB_OF, TOOL_NAME, imageSrc, materialsOf, cardRatio, cautionTexts, phDisplay, phEvidenceNotes, phText,
 } from '../data';
 
 const select = (query: string, favorites: string[] = []) => selectCatalog(productItems, flowItems, parseFilters(query), favorites);
@@ -67,7 +67,13 @@ describe('共享目录筛选', () => {
     expect(parseFilters('?brand=bad&category=bad&scene=bad&material=unknown,rubber,plastic')).toEqual({ brand: '', category: '', scene: '', material: 'rubber', query: '' });
   });
   it('精简投影保留所有原有可搜索文本、配比和 pH 展示，不发送详情字段', () => {
+    expect(productSummaries.map((p) => p.id)).toEqual(SUBCATS.flatMap((s) => s.ids));
+    expect(productSummaries).toHaveLength(PRODUCT_BY_ID.size);
     for (const summary of productSummaries) {
+      const source = PRODUCT_BY_ID.get(summary.id)!;
+      expect(summary.image, summary.id).toBe(imageSrc(source));
+      expect(summary.materials, summary.id).toEqual(materialsOf(source));
+      expect(summary.hazard, summary.id).toBe(source.hazard?.ingredient);
       for (const key of ['text', 'rank', 'steps', 'sds', 'dilutions', 'notes']) {
         expect(summary, summary.id).not.toHaveProperty(key);
       }

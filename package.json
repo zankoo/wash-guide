@@ -6,10 +6,11 @@
     "prepare": "node scripts/generate-catalog.ts",
     "data:generate": "node scripts/generate-catalog.ts",
     "dev": "node scripts/dev.ts vite --port 3000",
-    "build": "node scripts/generate-catalog.ts && node scripts/generate-sw.mjs && vite build",
+    "build:assets": "node scripts/generate-sw.mjs",
+    "build": "pnpm build:assets && vite build",
     "start": "vite preview",
     "dev:next": "node scripts/dev.ts next",
-    "build:next": "node scripts/generate-catalog.ts && node scripts/generate-sw.mjs && next build",
+    "build:next": "pnpm build:assets && next build",
     "start:next": "next start",
     "deploy": "pnpm build && cf deploy --prebuilt --mode production",
     "lint": "eslint",
@@ -19,9 +20,9 @@
     "test:e2e": "node scripts/generate-catalog.ts && playwright test",
     "check:payload": "node scripts/check-payload.mjs",
     "dev:vinext": "node scripts/dev.ts vite --port 3001",
-    "build:vinext": "node scripts/generate-catalog.ts && node scripts/generate-sw.mjs && vite build",
+    "build:vinext": "pnpm build",
     "start:vinext": "vite preview",
-    "deploy:vinext": "node scripts/generate-catalog.ts && vinext-cloudflare deploy"
+    "deploy:vinext": "pnpm build:assets && vinext-cloudflare deploy"
   },
   "dependencies": {
     "@vinext/cloudflare": "^1.4.0",
@@ -44,6 +45,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
     "oxc-transform-react": "^0.156.0",
+    "sharp": "0.35.5",
     "typescript": "^5",
     "vite": "8.3.0",
     "vitest": "^5.0.4",

@@ -1,14 +1,8 @@
 import { BreadcrumbData } from '@/components/breadcrumbs';
 import { pageMetadata } from '@/lib/seo';
-import { FlowBrowser } from '@/components/flow-browser';
+import { FlowBrowser, FlowCatalog } from '@/components/flow-browser';
 import { FLOWS } from '@/data';
-import { flowView } from '@/data/flow-view';
-import { flowChips, flowItems } from '@/data/catalog';
-import { CatalogProvider } from '@/components/catalog-state';
 import { GuideShell } from '@/components/guide-shell';
-
-const cards = FLOWS.map(flowView);
-const chips = flowChips(FLOWS);
 
 export const metadata = pageMetadata({
   path: '/flows',
@@ -38,11 +32,11 @@ const intro = (
 
 export default function FlowsPage() {
   return (
-    <CatalogProvider products={[]} flows={flowItems} chips={chips}>
+    <FlowCatalog>
       <GuideShell heading="洗车流程与产品组合">
         <BreadcrumbData items={[{ name: '洗车流程与产品组合', path: '/flows' }]} />
-        <FlowBrowser cards={cards} intro={intro} />
+        <FlowBrowser intro={intro} />
       </GuideShell>
-    </CatalogProvider>
+    </FlowCatalog>
   );
 }

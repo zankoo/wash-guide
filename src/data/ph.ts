@@ -1,5 +1,5 @@
-import { PH_SHORT } from './taxonomy';
-import { isToolAccessory } from './records';
+import { PH_SHORT } from './taxonomy.ts';
+import { isToolAccessory } from './records.ts';
 import type { PH, PhBasis, PhEvidence, PhSourceKind, Product, ProductPh } from './types';
 
 export const PH_SOURCE_LABEL: Record<PhSourceKind, string> = {
