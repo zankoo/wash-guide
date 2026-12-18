@@ -2,6 +2,12 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { generateCatalog } from './generate-catalog.ts';
+import { generateThumbnails } from './generate-thumbnails.ts';
+
+// Cloudflare 分支预览也直接调用本脚本。先生成全部资源，再计算离线版本。
+generateCatalog();
+await generateThumbnails();
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const hash = createHash('sha256');

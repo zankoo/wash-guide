@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const pages = new URL('../dist/server/prerendered-routes/', import.meta.url);
@@ -7,6 +7,13 @@ const budgets = {
   index: { html: 23000, rsc: 8000, js: 302000 },
   flows: { html: 65000, rsc: 9500, js: 260000 },
 };
+// 以原图为准检查部署产物。只看生成目录会漏掉整批缩略图未生成的情况。
+const originals = readdirSync(new URL('../public/img/', import.meta.url)).filter((name) => /^[\w-]+\.webp$/.test(name));
+if (!originals.length) throw new Error('找不到产品原图');
+const missing = originals.filter((name) => !statSync(new URL(`thumb/${name}`, assets), { throwIfNoEntry: false })?.size);
+if (missing.length) throw new Error(`部署产物缺少 ${missing.length} 张缩略图或文件为空：${missing.slice(0, 5).join(', ')}`);
+console.log(`Verified ${originals.length} deployed product thumbnails.`);
+
 let failed = false;
 
 function check(label, raw, budget) {

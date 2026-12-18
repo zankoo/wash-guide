@@ -127,6 +127,8 @@ CI 用 GitHub Actions（`.github/workflows/ci.yml`），只在 PR 上运行，�
 
 `cloudflare.config.ts` 定义账号、Worker、静态资源路由和日志/追踪。`vite.config.ts` 配置 vinext、React Compiler 和只读预渲染缓存。使用匹配的 Cloudflare Vite 插件与 `cf` 版本，避免 Build Output 格式不兼容。
 
+分支预览在部署前直接运行 `node scripts/generate-sw.mjs`，与本地和生产构建的 `pnpm build:assets` 共用同一入口。该入口依次生成目录、缩略图和离线版本。`pnpm check:payload` 根据产品原图逐张检查部署目录中的缩略图。预览验收时还需确认手机首图的 `/thumb/` 地址返回 WebP，避免原图回退掩盖文件缺失。
+
 首次部署先运行 `pnpm exec cf auth login`。之后运行 `pnpm deploy`；已构建时可以执行 `pnpm exec cf deploy --prebuilt --mode production`。不要提交登录凭据。
 
 - 正式地址为 `https://wash.kokoda.fun`。规范网址、`sitemap.xml` 和 `robots.txt` 统一使用此来源，可通过 `SITE_URL` 覆盖协议、主机和端口。

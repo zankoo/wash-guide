@@ -6,7 +6,7 @@
     "prepare": "node scripts/generate-catalog.ts",
     "data:generate": "node scripts/generate-catalog.ts",
     "dev": "node scripts/dev.ts vite --port 3000",
-    "build:assets": "node scripts/generate-catalog.ts && node scripts/generate-thumbnails.ts && node scripts/generate-sw.mjs",
+    "build:assets": "node scripts/generate-sw.mjs",
     "build": "pnpm build:assets && vite build",
     "start": "vite preview",
     "dev:next": "node scripts/dev.ts next",

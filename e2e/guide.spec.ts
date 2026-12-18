@@ -447,6 +447,21 @@ test('手机长流程的站内目录及直接链接都能定位到目标标题',
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('从一个流程锚点直接切到另一品牌时，延迟布局后目标标题仍在可视区', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/flows#f-c-cq-maint');
+  await expect(page.getByRole('searchbox')).toBeEnabled();
+  await expect(page.locator('#f-c-cq-maint .fl-h h3')).toBeInViewport();
+  await page.goto('/flows#f-g-ppf');
+  await expect(page).toHaveURL(/\/flows#f-g-ppf$/);
+  const target = page.locator('#f-g-ppf .fl-h h3');
+  // 等目标所在行和相邻行完成首次排版，避免在浏览器刚跳到估算位置时提前通过。
+  await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+  await expect(target).toBeInViewport();
+  const barBottom = await page.locator('.bar').evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(await target.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(barBottom - 1);
+});
+
 test('含搜索词的页面仅发送来源域名，保留筛选与分享网址', async ({ page }) => {
   const response = await page.goto('/?q=Reset&brand=C');
   expect(response?.headers()['referrer-policy']).toBe('strict-origin');
