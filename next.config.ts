@@ -9,8 +9,8 @@ const nextConfig: NextConfig = {
   images: {
     // 本地 WebP 直接交给 Workers Static Assets，不依赖在线图片转换服务。
     unoptimized: true,
-    // 产品图全部在 public/img 下，不读取任何外部图床；只允许优化这个目录
-    localPatterns: [{ pathname: '/img/**', search: '' }],
+    // 仅允许本地的产品原图和构建生成的缩略图。
+    localPatterns: [{ pathname: '/img/**', search: '' }, { pathname: '/thumb/**', search: '' }],
     // 保留本地 Next.js 开发时的图片尺寸配置。
     formats: ['image/webp'],
     qualities: [75],
@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        // 同站资源的 Referer 也只发送来源域名，避免把搜索和筛选条件带进日志。
+        source: '/:path*',
+        headers: [{ key: 'Referrer-Policy', value: 'strict-origin' }],
+      },
       {
         // Service Worker 本身不能被缓存，否则更新后用户拿不到新版本
         source: '/sw.js',

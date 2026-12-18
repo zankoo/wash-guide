@@ -3,7 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { catalogDir, readCatalog } from '../../scripts/catalog';
-import { FLOWS, PRODUCTS, SUBCATS, stepsOf } from './index';
+import { FLOWS, PRODUCTS, SUBCATS, getProduct, stepsOf } from './index';
+import { cards, chips, flowItems } from './flow-list';
+import { flowChips } from './catalog';
 import { NAVIGATION } from './subcategories';
 import { flowView } from './flow-view';
 import { flowsFile, productRecord, productsFile } from './schema';
@@ -15,6 +17,12 @@ describe('目录编译', () => {
 
   it('浏览器导航只有子分类摘要，数量与服务端有序产品清单一致', () => {
     expect(NAVIGATION).toEqual(SUBCATS.map(({ ids, ...s }) => ({ ...s, count: ids.length })));
+  });
+
+  it('缓存的流程显示、检索顺序和引用产品与完整目录一致', () => {
+    expect(cards).toEqual(FLOWS.map(flowView));
+    expect(flowItems.map((f) => f.id)).toEqual(FLOWS.map((f) => f.id));
+    expect(chips).toEqual(flowChips(FLOWS).map((p) => ({ ...p, type: getProduct(p.id).type })));
   });
 
   it('流程只传原文，主步骤、分支及变体均不遗漏', () => {

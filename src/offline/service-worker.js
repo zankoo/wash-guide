@@ -9,6 +9,7 @@ const STATIC = `${PREFIX}static-v1`;
 const LIMITS = { [DOCUMENTS]: 100, [RSC]: 160, [MEDIA]: 128, [STATIC]: 256 };
 const FILTERS = ['brand', 'category', 'material', 'scene', 'q'];
 const WRITES = new Map();
+const PENDING_ASSETS = new Map();
 
 function pageUrl(value) {
   const url = new URL(value, self.location.origin);
@@ -20,7 +21,7 @@ function pageUrl(value) {
 function assetKind(url) {
   if (url.origin !== self.location.origin) return null;
   if (url.pathname.startsWith('/_next/static/')) return STATIC;
-  if (url.pathname.startsWith('/_next/image') || url.pathname.startsWith('/img/') || /^\/icon-\d+\.png$/.test(url.pathname)) return MEDIA;
+  if (url.pathname.startsWith('/_next/image') || url.pathname.startsWith('/img/') || url.pathname.startsWith('/thumb/') || /^\/icon-\d+\.png$/.test(url.pathname)) return MEDIA;
   return null;
 }
 async function store(name, key, response) {
@@ -46,7 +47,23 @@ async function fetchDocument(url) {
   await store(DOCUMENTS, url, response);
   return response;
 }
-async function cachePage(value, includeImages = true) {
+// 不同缓存任务（例如两个标签页同时收藏）复用进行中的读写，任务结束后允许重试。
+function cacheAsset(href, kind) {
+  const pending = PENDING_ASSETS.get(href);
+  if (pending) return pending;
+  const task = (async () => {
+    if (kind === STATIC) {
+      const cache = await caches.open(STATIC);
+      if (await cache.match(href, { ignoreVary: true })) return;
+    }
+    // 哈希资源可复用浏览器刚下载的版本。非哈希图片仍需验证是否有更新。
+    const response = await fetch(href, { cache: kind === STATIC ? 'default' : 'no-cache' });
+    await store(kind, href, response);
+  })().finally(() => PENDING_ASSETS.delete(href));
+  PENDING_ASSETS.set(href, task);
+  return task;
+}
+async function cachePage(value, { includeImages = true, seen = new Set() } = {}) {
   const url = pageUrl(value);
   if (!url) return;
   const response = await fetchDocument(url);
@@ -57,18 +74,21 @@ async function cachePage(value, includeImages = true) {
     const original = asset.pathname === '/_next/image' && asset.searchParams.get('url');
     return original && /^\/img\/[\w-]+\.webp$/.test(original) ? new URL(original, self.location.origin) : asset;
   });
-  await Promise.all([...new Set(urls.filter((u) => assetKind(u) === STATIC || (includeImages && assetKind(u) === MEDIA)).map((u) => u.href))].map(async (href) => {
-    const kind = assetKind(new URL(href));
-    try {
-      const cache = await caches.open(kind);
-      if (kind === STATIC && await cache.match(href)) return;
-      const asset = await fetch(href, { cache: 'no-cache' });
-      await store(kind, href, asset);
-    } catch { /* 某张图片失败不阻止其他资源缓存 */ }
-  }));
+  const assets = [];
+  for (const asset of urls) {
+    const kind = assetKind(asset);
+    if (kind !== STATIC && !(includeImages && kind === MEDIA)) continue;
+    if (seen.has(asset.href)) continue;
+    seen.add(asset.href);
+    assets.push(cacheAsset(asset.href, kind));
+  }
+  // 单个资源失败仍保留其余可用的离线内容。
+  await Promise.allSettled(assets);
 }
 self.addEventListener('install', (event) => {
-  event.waitUntil(Promise.all([cachePage('/', false), cachePage('/flows', false)]).then(() => self.skipWaiting()));
+  // 两份文档可能错开返回。即使第一次下载已经失败，同一次安装也只调度一次。
+  const batch = { includeImages: false, seen: new Set() };
+  event.waitUntil(Promise.all([cachePage('/', batch), cachePage('/flows', batch)]).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
@@ -106,8 +126,8 @@ async function networkFirst(event, name, key, isDocument) {
 }
 async function assetResponse(event, kind) {
   const cache = await caches.open(kind);
-  // 本站图片源与优化输出均为 webp；离线预存请求和 <img> 的 Accept 不同也可复用。
-  let hit = await cache.match(event.request, kind === MEDIA ? { ignoreVary: true } : undefined);
+  // 哈希资源内容唯一，产品图按 URL 区分尺寸。预存和页面请求的 Accept、编码可以不同。
+  let hit = await cache.match(event.request, { ignoreVary: true });
   const requested = new URL(event.request.url);
   const original = requested.pathname === '/_next/image' && requested.searchParams.get('url');
   if (!hit && original && /^\/img\/[\w-]+\.webp$/.test(original)) {

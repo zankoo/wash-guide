@@ -48,6 +48,7 @@ next-env.d.ts
 
 # generated offline worker and browser artifacts
 /public/sw.js
+/public/thumb/
 /test-results/
 /playwright-report/
 /dist/

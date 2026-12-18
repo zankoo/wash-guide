@@ -323,3 +323,138 @@ test('考赫官方瓶身缩写可直接搜到对应产品并排在首位，卡�
   await page.goto('/p/K-pol-star');
   await expect(page).toHaveTitle(/^Pol Star \(Po\)/);
 });
+
+test('首次离线安装合并两页共享的静态资源，断网后首页和流程均可交互', async ({ page, context }) => {
+  const installs: string[] = [];
+  context.on('request', (request) => {
+    if (request.serviceWorker() && new URL(request.url()).pathname.startsWith('/_next/static/')) {
+      installs.push(request.url());
+    }
+  });
+  await page.goto('/');
+  await workerReady(page);
+  // 统计 Worker 自身的请求，排除浏览器加载当前文档时正常发起的脚本请求。
+  expect(installs.some((url) => url.endsWith('.js'))).toBe(true);
+  expect(installs.some((url) => url.endsWith('.css'))).toBe(true);
+  expect(installs.length).toBe(new Set(installs).size);
+
+  await context.setOffline(true);
+  for (const path of ['/flows', '/']) {
+    const response = await page.goto(path);
+    expect(response?.fromServiceWorker()).toBe(true);
+    await expect(page.getByRole('searchbox')).toBeEnabled();
+    await expect(page.locator(path === '/' ? 'main .card' : 'main .flow').first()).toBeVisible();
+  }
+});
+
+test('手机首卡只请求一张高优先级缩略图，宽屏和详情使用原图', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'image') requests.push(new URL(request.url()).pathname);
+  });
+  await page.goto('/');
+  await expect(page.getByRole('searchbox')).toBeEnabled();
+  const first = page.locator('main .card img').first();
+  await expect(first).toHaveJSProperty('naturalWidth', 256);
+  await expect(first).toHaveAttribute('fetchpriority', 'high');
+  await expect(page.locator('main .card img[fetchpriority=high]')).toHaveCount(1);
+  expect(requests.filter((path) => path.endsWith('/L-primus.webp'))).toEqual(['/thumb/L-primus.webp']);
+
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await expect(first).toHaveJSProperty('naturalWidth', 720);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/p/L-primus');
+  await expect(page.locator('.sh-stage img')).toHaveJSProperty('naturalWidth', 720);
+});
+
+test('手机缩略图加载失败回退到原图，原图也失败则保留名称', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await context.route('**/thumb/L-primus.webp', (route) => route.fulfill({ status: 404 }));
+  await context.route('**/*/M-foam-gun-prewash.webp', (route) => route.fulfill({ status: 404 }));
+  await page.goto('/');
+  const first = page.locator('main .card[href="/p/L-primus"]');
+  await expect(first.locator('img')).toHaveJSProperty('naturalWidth', 720);
+  await expect(page.locator('.card[href="/p/M-foam-gun-prewash"] .ph-img')).toContainText('暂无产品图');
+  await page.goto('/flows');
+  await expect(page.locator('.pc[href="/p/L-primus"] img').first()).toHaveJSProperty('naturalWidth', 720);
+});
+
+test('预存的哈希脚本在请求头变化后仍可以离线使用', async ({ page, context }) => {
+  let cached = '';
+  await context.route('**/_next/static/**/*.js', async (route) => {
+    if (cached || !route.request().serviceWorker()) return route.continue();
+    cached = route.request().url();
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), vary: 'Accept' } });
+  });
+  await page.goto('/');
+  await workerReady(page);
+  expect(cached).toMatch(/\.js$/);
+  await context.setOffline(true);
+  const ok = await page.evaluate(async (url) => {
+    const response = await fetch(url, { headers: { Accept: 'application/javascript' }, cache: 'no-store' });
+    return response.ok && (await response.text()).length > 0;
+  }, cached);
+  expect(ok).toBe(true);
+});
+
+test('离线预存遇到单个静态资源失败，收藏时可以重试并离线复用', async ({ page, context }) => {
+  const failed = Promise.withResolvers<void>();
+  // 让流程文档在首个 CSS 失败后才返回，覆盖两个页面错开完成的情形。
+  await context.route('**/flows', async (route) => {
+    if (route.request().serviceWorker()) await failed.promise;
+    await route.continue();
+  });
+  let failedUrl = '';
+  let attempts = 0;
+  await context.route('**/_next/static/**/*.css', async (route) => {
+    const req = route.request();
+    if (!req.serviceWorker()) return route.continue();
+    failedUrl ||= req.url();
+    if (req.url() === failedUrl && ++attempts === 1) {
+      await route.fulfill({ status: 503 });
+      failed.resolve();
+      return;
+    }
+    return route.continue();
+  });
+  await page.goto('/');
+  await workerReady(page);
+  expect(attempts).toBe(1);
+  expect(await cacheFavorite(page, 'C-reset')).toEqual(['/p/C-reset']);
+  expect(attempts).toBe(2);
+  await context.setOffline(true);
+  await page.goto('/p/C-reset');
+  await expect(page.getByRole('button', { name: '自定义', exact: true })).toBeEnabled();
+  await expect(page.locator('.sh-stage')).toHaveCSS('position', 'relative');
+});
+
+test('手机长流程的站内目录及直接链接都能定位到目标标题', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/flows');
+  await expect(page.getByRole('searchbox')).toBeEnabled();
+  await page.locator('.toc summary').click();
+  const link = page.locator('.toc a').last();
+  const hash = (await link.getAttribute('href'))!;
+  const title = page.locator(`${hash} .fl-h h3`);
+  await link.click();
+  await expect(title).toBeInViewport();
+  await expect(page).toHaveURL(new RegExp(`${hash}$`));
+  await page.reload();
+  await expect(page.getByRole('searchbox')).toBeEnabled();
+  await expect(title).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('含搜索词的页面仅发送来源域名，保留筛选与分享网址', async ({ page }) => {
+  const response = await page.goto('/?q=Reset&brand=C');
+  expect(response?.headers()['referrer-policy']).toBe('strict-origin');
+  await expect(page.getByRole('searchbox')).toHaveValue('Reset');
+  const request = page.waitForRequest((req) => new URL(req.url()).pathname === '/robots.txt');
+  await page.evaluate(() => fetch('/robots.txt', { cache: 'no-store' }).then((r) => r.text()));
+  const probe = await request;
+  expect(await probe.headerValue('referer')).toBe(new URL(page.url()).origin + '/');
+  expect(new URL(page.url()).searchParams.get('brand')).toBe('C');
+  expect(new URL(page.url()).searchParams.get('q')).toBe('Reset');
+});

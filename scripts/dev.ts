@@ -5,8 +5,10 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { catalogDir } from './catalog.ts';
 import { generateCatalog } from './generate-catalog.ts';
+import { generateThumbnails } from './generate-thumbnails.ts';
 
 generateCatalog();
+await generateThumbnails();
 const require = createRequire(import.meta.url);
 const [, , engine, ...args] = process.argv;
 const bin = engine === 'next'

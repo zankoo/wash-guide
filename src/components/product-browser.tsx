@@ -1,8 +1,9 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, ViewTransition } from 'react';
+import { useEffect, ViewTransition, type ReactNode } from 'react';
 import { MATERIAL_NAME } from '@/data/materials';
+import { productSummaries } from '@/data/product-summaries';
 import { NAVIGATION } from '@/data/subcategories';
 import { BRAND, CAT_NAME } from '@/data/taxonomy';
 import type { CategoryId } from '@/data/types';
@@ -10,9 +11,14 @@ import type { ProductItem } from '@/lib/catalog';
 import { suggestions } from '@/lib/search';
 import { useGuide } from './guide-state';
 import { useFilters } from './filter-state';
-import { useCatalogData, useCatalogResults } from './catalog-state';
+import { CatalogProvider, useCatalogData, useCatalogResults } from './catalog-state';
 import { ProductCard } from './product-card';
 import { measureSectionHeader } from './sticky-height';
+
+/** 服务端和浏览器使用同一份列表，HTML 和 RSC 不再重复内联全部检索资料。 */
+export function ProductCatalog({ children }: { children: ReactNode }) {
+  return <CatalogProvider products={productSummaries} flows={[]}>{children}</CatalogProvider>;
+}
 
 /** 折叠时最多挂载四张卡片，CSS 根据实际列数展示一行。 */
 const PEEK = 4;
@@ -27,7 +33,7 @@ function ProductGrid({ items, mode = '', first }: {
   return (
     <div className={mode ? `grid ${mode}` : 'grid'}>
       {visible.map((p, i) => (
-        <ProductCard key={p.id} p={p} favorite={favoriteIds.has(p.id)} eager={first && i < PEEK} />
+        <ProductCard key={p.id} p={p} favorite={favoriteIds.has(p.id)} eager={first && i === 0} />
       ))}
     </div>
   );

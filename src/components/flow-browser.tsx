@@ -3,30 +3,25 @@
 import { Fragment, useEffect, useRef, type ReactNode } from 'react';
 import { BRAND, BRANDS, FLOW_SOURCE, SCENES } from '@/data/taxonomy';
 import { fragmentId } from '@/lib/filters';
-import type { FlowView } from '@/lib/catalog';
+import { cards, chips, flowItems } from '@/data/flow-list';
 import { useGuide } from './guide-state';
 import { useFilters } from './filter-state';
-import { useCatalogData, useCatalogResults } from './catalog-state';
+import { CatalogProvider, useCatalogData, useCatalogResults } from './catalog-state';
+import { highlight } from './highlight-flow';
 import { FlowCard } from './flow-card';
 
-export function highlight(id: string): boolean {
-  const el = document.getElementById(id);
-  if (!el) return false;
-  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-  el.classList.add('hl');
-  setTimeout(() => el.classList.remove('hl'), 2200);
-  history.replaceState(history.state, '', `#${id}`);
-  return true;
+const cardById = new Map(cards.map((f) => [f.id, f]));
+
+export function FlowCatalog({ children }: { children: ReactNode }) {
+  return <CatalogProvider products={[]} flows={flowItems} chips={chips}>{children}</CatalogProvider>;
 }
 
 /** 按品牌 / 场景 / 搜索词筛选流程，按品牌分为「官方循环」和「产品组合」两层 */
-export function FlowBrowser({ cards, intro }: { cards: FlowView[]; intro: ReactNode }) {
+export function FlowBrowser({ intro }: { intro: ReactNode }) {
   const { flowTarget } = useGuide();
   const { brand, scene, ready } = useFilters();
   const { flows: items } = useCatalogData();
   const { flows: list, query } = useCatalogResults();
-  const cardById = new Map(cards.map((f) => [f.id, f]));
 
   // 从产品详情或「套用官方」跳转过来：等目标渲染出来后滚动并高亮
   const handled = useRef(0);

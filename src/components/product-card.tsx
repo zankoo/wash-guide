@@ -5,7 +5,7 @@ import { WarnIcon } from './icons';
 import { ProductImage } from './product-image';
 import { ProductLink } from './product-link';
 
-/** eager：首屏的前几张卡片立即加载图片，避免拖慢最大内容绘制（LCP） */
+/** 目录只提高第一张卡片的请求优先级，其他图片交给浏览器按视口加载。 */
 export function ProductCard({ p, eager, favorite }: { p: ProductItem; eager?: boolean; favorite: boolean }) {
   const { ratio } = p;
   const extraCode = codeForLabel(p);
@@ -13,7 +13,7 @@ export function ProductCard({ p, eager, favorite }: { p: ProductItem; eager?: bo
   return (
     <ProductLink className="card" id={p.id}>
       <div className="stage" aria-hidden="true">
-        <ProductImage src={p.image} name={p.name} brand={p.brand} sizes="(max-width: 600px) 82px, 268px" eager={eager} />
+        <ProductImage src={p.image} name={p.name} brand={p.brand} sizes="(max-width: 600px) 82px, 268px" card eager={eager} />
         {favorite && <FavMark />}
         {p.hazard && (
           <span className="toxic-mark" title={`极危险化学品：含${p.hazard}`}>
